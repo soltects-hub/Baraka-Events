@@ -243,3 +243,33 @@ Fired by the one-shot scheduled task "Baraka Events — scheduled E2E test" at 1
   - The release chain now waits on the owner: PR #90 → #93.
   - The Vercel preview needs the owner's login (O12).
 - **Next:** Sun 29 Nov, the first weekly report (`weekly-reports/2026-11-29.md` from the data pack).
+
+
+## 2026-11-29 (Sun) — weekly review (scheduled run)
+
+- **Task:** Sunday weekly review. Ran in the home session from the 08:58 PKT scheduled task. Docs branch at start: `ee0b093`.
+- **Collectors: OK.** All 6 modules OK.
+  - GA4: `data/analytics/raw-2026-11-29.json`.
+  - seo: Search Console `seo-report/2026-11-28` shows 31 clicks, 3,623 impressions, position 21.5; 18 page-1 opportunities; 5 cannibalised queries.
+  - site-audit: 53 pages all 200; 4 length issues; **bare domain 503**.
+  - analytics: 152 human sessions, 24 WhatsApp clicks, 1 form start, 0 Maps clicks.
+  - competitors: 1,564 URLs, 3 new since 26 Nov (Tulips 2, a2z 1).
+  - aeo: 168 questions, 51 unanswered, 8 new.
+  - weekly: data pack `data/weekly/2026-11-29.md`.
+- **Report:** `ops/weekly-reports/2026-11-29.md`, all 12 sections, built from the pack and this week's log.
+  - **Email: not sent (no Gmail tool)**, checked with ToolSearch "gmail".
+  - The report was delivered with SendUserFile and the push notification.
+- **Scores (`scoring/score-history.csv`, live evidence only):**
+  - SEO 29 → **32**: S2 "event planner lahore" 21.4 → 18.8.
+  - GEO 30 → **23**: G1 now measured on all 6 test-set queries, average 4.0; this is fuller coverage, not a measured decline.
+  - Other categories unchanged (no new live evidence; nothing deployed).
+- **Measured week (vs 24 Nov baseline):** clicks 31 (31); impressions 3,623 (3,180); position 21.5 (19.2).
+- **Blockers:**
+  - O4 bare domain.
+  - The release chain waits on the owner: O5/O6/O17, then PR #90 → #93.
+  - O10 prices.
+  - O2 reviews.
+  - O13 manual AI tests.
+  - Perplexity, Gemini and AI Overviews untestable.
+  - No Gmail tool.
+- **Next:** Mon 30 Nov, SEO intelligence. Use the 5 cannibalised queries and "event planner lahore" (priority 2) for the page-ownership plan.

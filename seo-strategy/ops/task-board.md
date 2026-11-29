@@ -40,4 +40,5 @@ Updated: 25 Nov 2026 (after the scheduler tests). Status: ✅ done · 🔄 in pr
 - ✅ Thu 26 Nov (GEO): done. Baraka 0/5 in Claude. The brand query does not return barakaevents.com. Shadiyana is still missing Baraka (see the daily log).
 - ✅ Fri 27 Nov (LLMO): done. Claude 0/20. ChatGPT Q04 absent, **Q05 #4 of 7**, Q06 absent; wall on the 4th query. The brand query still does not return barakaevents.com.
 - ✅ Sat 28 Nov (content): venues article answer-first intro + capacity FAQ on `seo/content-2026-11-28` (draft PR #93, stacked on #90).
-- Sun 29 Nov: first weekly report.
+- ✅ Sun 29 Nov: first weekly report `ops/weekly-reports/2026-11-29.md` (email not sent: no Gmail tool). Scores: SEO 32, GEO 23 (see score-history.csv).
+- Mon 30 Nov (SEO): cannibalisation (5 queries) + a page-ownership plan for "event planner lahore" (18.8, 103 impr).

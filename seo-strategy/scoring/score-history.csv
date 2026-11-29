@@ -21,3 +21,5 @@ date,version,category,score,coverage_pct,status,evidence,note
 2026-11-24,v2-recheck,GEO,30,100,live,sprint-2/6-ai-visibility-tracker.csv,"Re-verified: G2 sample widened from 6 to 20 Claude web-search queries, still 0/20 -> sub-score unchanged (0). ChatGPT Q4-Q9 untested (login wall). No change."
 2026-11-24,v2-recheck,Local SEO,35,100,live,sprint-2/1-directory-listings.md,"No listing submitted yet (owner approval pending) -> L5 stays 0/8. Wezoree verified as paid/global; target set unchanged otherwise. No change."
 2026-11-24,v2-recheck,Brand trust,21,100,live,sprint-2/3-authority-outreach.md,"Outreach drafted, none sent -> B3/B4 unchanged. No change."
+2026-11-29,v2,SEO,32,100,live,data/seo/2026-11-29.json (targets: event planner lahore 18.8); scoring-framework.md §1,S2 re-measured 21.4->18.8 (band <=20: 2->4); S1/S3/S4/S5 carried from 24 Nov (not re-measured)
+2026-11-29,v2,GEO,23,100,live,sprint-2/6-ai-visibility-tracker.csv (ChatGPT Q01-Q06 24+27 Nov; Claude Q01-Q20 27 Nov); scoring-framework.md §4,G1 now all 6 test-set queries: 6/2/10/0/6/0 avg 4.0 (was 6 over 3); G2 re-measured 0/6; G3+G4 carried. Fuller measurement not a measured decline
