@@ -1,4 +1,5 @@
 import { useState, useRef } from 'react';
+import { trackLead } from '../lib/leadTracking';
 import { useSearchParams } from 'react-router-dom';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
 import RevealText from './RevealText';
@@ -182,6 +183,7 @@ export default function Contact() {
                     window.gtag?.('event', 'conversion', {
                       send_to: 'AW-18442458153/hs6BCLvMnPUcEKmohtpE',
                     });
+                    trackLead('contact_form');
                   } catch (err) {
                     console.error('[Contact] submission failed:', err);
                     setStatus('error');
