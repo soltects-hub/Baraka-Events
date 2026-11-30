@@ -9,7 +9,7 @@ Updated: 25 Nov 2026 (after the scheduler tests). Status: ✅ done · 🔄 in pr
 | O1 | Confirm true **business hours** | Blocks every directory listing and the Profile fix; conflicts today | ⏳ |
 | O2 | Start the **review routine** (`execution/review-system.md`) | ChatGPT ranks by review count; Baraka 40 vs 63–199 | ⏳ |
 | O3 | Add **Search Console TXT** record, then Verify | Business ownership of Search Console | ⏳ |
-| O4 | **Fix the bare domain** (Vercel + 2 A records) | Stale old-site pages in AI indexes; broken apex links | ⏳ |
+| O4 | **Fix the bare domain**: the apex A records point to **Framer** (31.43.160.6 / .161.6). Add `barakaevents.com` in Vercel (redirect to www), then replace the 2 A records in GreenGeeks with Vercel's apex IP | Every audit since 26 Nov: HTTP 503. AI and old links hit a dead site | ⏳ exact steps: `ops/technical-issues.md` T1 |
 | O5 | Review and **approve the Sprint 1 branch** for release | Cost guide + wedding page + booking wording + 404 fix | 📋 `seo/sprint-1-2026-11-24` |
 | O6 | Review the **AEO branch** (builds on Sprint 1) | 8 service pages: H1s, answer-first intros, owner FAQs | 📋 `seo/aeo-2026-11-25` |
 | O7 | Approve **directory listings** (Shadiyana Décor + Catering, Bing, Apple, Clutch) | Citations AI already reads | 📋 `sprint-2/1-directory-listings.md` |
@@ -23,7 +23,8 @@ Updated: 25 Nov 2026 (after the scheduler tests). Status: ✅ done · 🔄 in pr
 | O15 | Check your inbox for the **TEST** weekly-report email sent 25 Nov (subject starts "TEST — Baraka Events") | Confirms the email path; nothing else can confirm delivery | ⏳ |
 | O16 | **Do not archive** the session "Baraka Events — Daily Growth Routine (home session)" | It holds the routine's repo and connector access | ℹ️ |
 | O17 | Approve the **catering page** release candidate (then PR #93, the venues article, which stacks on it) (PR #90: Sprint 1 + AEO + `/services/catering-services`) and confirm the menu prices (O10) | "catering services lahore": 1,000 searches/mo, 0 impressions today | 📋 draft PR #90 (Vercel preview needs your Vercel login) |
-| O18 | **Tracking decision (needs approval):** send the WhatsApp button and tel: clicks to GA4 as events, not only to Google Ads | GA4 sees WhatsApp only through generic outbound clicks; calls are not measured at all | 📋 proposal only, nothing changed |
+| O18 | **Approve tracking PR #97:** GA4 `generate_lead` for WhatsApp, phone, email and form; then mark it as a key event in GA4 | Calls unmeasured; WhatsApp only as outbound clicks | 📋 draft PR #97 (browser-tested) |
+| O20 | Review **PR #96**: homepage title, descriptive anchors, money-page links, 2 FAQs, title lengths (stacked on #93) | 12 of 25 commercial keywords ranked by the homepage | 📋 draft PR #96 |
 | O19 | **GA4 bot traffic:** about 97% of recorded sessions are bot-pattern "Direct" (worldwide, no engagement). Consider a GA4 data filter or Vercel bot protection | Inflated traffic hides real performance; reports exclude Direct for now | 📋 owner decision |
 
 ## Prepared on working branches (not live)

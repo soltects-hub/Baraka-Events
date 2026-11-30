@@ -1,0 +1,15 @@
+# Changelog
+
+Newest first. One line per shipped or prepared change: date · what · where (branch/PR) · status.
+
+- 2026-11-30 · Commercial keyword tracker (`tools/keyword-tracker.mjs`, daily; `data/keyword-tracker/`, `data/keyword-history.csv`) · docs branch · live in the routine
+- 2026-11-30 · AEO intent categories in `tools/aeo-questions.mjs` · docs branch · live in the routine
+- 2026-11-30 · Keyword pass: homepage title, descriptive service anchors, catering and birthday money-page links, 4 title/meta lengths · `seo/content-2026-11-30` · draft PR #96 · awaiting approval
+- 2026-11-30 · AEO: seminar/conference FAQ (corporate) and party-planner FAQ (birthday) · `seo/content-2026-11-30` · PR #96 · awaiting approval
+- 2026-11-30 · GA4 `generate_lead` (WhatsApp, phone, email, contact form) · `tracking/ga4-lead-events-2026-11-30` · draft PR #97 · awaiting approval (tracking)
+- 2026-11-30 · Bare-domain 503 root cause found (apex A records → Framer) and the exact fix written · `ops/technical-issues.md` T1 · owner DNS action
+- 2026-11-28 · Venues article: answer-first intro and capacity FAQ · `seo/content-2026-11-28` · draft PR #93 · awaiting approval
+- 2026-11-26 · Catering services page · `seo/content-2026-11-26` · draft PR #90 · awaiting approval
+- 2026-11-26 · Growth collectors and runner · docs branch · live in the routine
+- 2026-11-25 · AEO pass on 8 service pages · `seo/aeo-2026-11-25` · in PR #90 chain · awaiting approval
+- 2026-11-24 · Sprint 1 (cost guide, wedding page, booking wording, 404 → 301) · `seo/sprint-1-2026-11-24` · in PR #90 chain · awaiting approval

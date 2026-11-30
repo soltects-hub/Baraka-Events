@@ -9,6 +9,7 @@ import { DATA_DIR, todayPKT, weekdayPKT, moduleDir } from './lib.mjs';
 
 const MODULES = {
   seo: () => import('./seo-insights.mjs'),
+  keywords: () => import('./keyword-tracker.mjs'),
   'site-audit': () => import('./site-audit.mjs'),
   competitors: () => import('./competitors.mjs'),
   aeo: () => import('./aeo-questions.mjs'),
@@ -16,7 +17,7 @@ const MODULES = {
   weekly: () => import('./weekly-pack.mjs'),
 };
 // Daily: SEO + technical/conversion/NAP crawl + leads summary. Plus the day's speciality.
-const DAILY = ['seo', 'site-audit', 'analytics'];
+const DAILY = ['seo', 'keywords', 'site-audit', 'analytics'];
 const BY_DAY = { Monday: [], Tuesday: ['competitors'], Wednesday: ['aeo'], Thursday: [], Friday: [], Saturday: [], Sunday: ['competitors', 'aeo', 'weekly'] };
 
 const date = todayPKT();

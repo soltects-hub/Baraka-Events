@@ -1,0 +1,44 @@
+# Execution backlog
+
+The daily routine executes from this list. Each run takes the **highest-priority item marked `ready`** that fits the day's mission (or the top `ready` item if the mission finishes early). It does the work on a working branch, tests it, opens or updates a draft PR, and updates the item's status and evidence here.
+
+An item is `done` only when its work is executed and verified (build, checks, rendered output), or when everything left is explicitly owner-dependent.
+
+Status values:
+- `ready`: can be executed now.
+- `in PR`: executed and waiting for owner review.
+- `owner`: blocked on the owner.
+- `measure`: released, measuring impact.
+- `done`
+
+Last updated: 30 Nov 2026.
+
+## P1: immediate
+
+| ID | Module | Item | Evidence (baseline) | Next action | Status |
+|---|---|---|---|---|---|
+| B0 | Technical | Bare domain 503 | Apex A records point to Framer (`ops/technical-issues.md` T1) | Owner: 2 DNS steps | owner (O4) |
+| B1 | Keywords | Move 12 cannibalised commercial keywords from `/` to their service pages | `data/keyword-tracker/2026-11-30.md`: 1/25 in the top 10, 12 ranked by `/` | Done so far: descriptive homepage anchors and money-page links (PR #96). Next: from each relevant blog post, add one contextual link with a descriptive anchor to `/services/wedding-planning` and `/services/event-management` (only where the post genuinely discusses it) | in PR (part 1) · ready (part 2) |
+| B2 | Keywords | "event planner in lahore" (880/mo) back into the top 10 | 9.8 → 12.1 (homepage) | Homepage title now leads with the phrase (PR #96). After release, measure 14/28 days | in PR |
+| B3 | Content | Catering page for "catering services lahore" (1,000/mo, 0 impressions) | Not visible | PR #90 · needs menu prices confirmed (O10) | in PR |
+| B4 | Conversion | GA4 `generate_lead` for WhatsApp, phone, email and form | GA4: calls unmeasured, WhatsApp only as outbound clicks | PR #97 · owner approval, then mark it as a key event | in PR (O18) |
+| B5 | Content | "event management company in lahore" (140/mo): service page at 49.2 | `/services/event-management` has 129 impressions at position 46.7 | Strengthen the page's answer-first opening and its internal links from corporate, wedding and blog pages; check the title against the query | ready |
+
+## P2: growth
+
+| ID | Module | Item | Evidence (baseline) | Next action | Status |
+|---|---|---|---|---|---|
+| B6 | Technical | Mobile LCP 5.0–5.6 s (lab) | `ops/technical-issues.md` T13 | Measured performance pass: font loading (preload, `font-display`), CSS size, hero image `fetchpriority` and dimensions. Change only what Lighthouse shows moves LCP, on a branch | ready |
+| B7 | AEO | FAQPage schema for blog posts that have an FAQ section | Posts render FAQs as paragraphs (T10). Questions the posts already answer don't qualify for rich results | Template change in `BlogPost.tsx` for posts with a "FAQs:" heading, emitting FAQPage from the existing Q/A paragraphs. Code change, so it needs approval | ready (needs approval to release) |
+| B8 | Technical | External link check | Not crawled yet | Add an external-link HEAD check to `site-audit.mjs` (weekly) | ready |
+| B9 | AEO | Remaining unanswered questions with impressions | `data/aeo/2026-11-30.md`: pricing 4, corporate 4, birthday 3, venues 2, catering 1 | Map each to an existing page; answer with published facts only. Pricing questions largely exist already (matcher false negatives), so improve the matcher before writing | ready |
+| B10 | Local | Review acquisition | ChatGPT shows 5.0 · 40 reviews vs 58–199 for the planners ranked above | `execution/review-system.md` exists. Owner starts the routine (O2); the routine tracks counts weekly | owner (O2) |
+| B11 | Local | Citations: Shadiyana décor and catering, Bing Places, Apple Business Connect | Shadiyana cited in 3/5 Claude answers; Baraka not listed | Submission packs are ready (`sprint-2/1-directory-listings.md`). Owner submits (O7) | owner (O7) |
+| B12 | GEO | Brand query `"Baraka Events" Lahore` does not return barakaevents.com in Claude | GEO 26 Nov, LLMO 27 Nov | After B0: check `sameAs` and Organization schema coverage, the About fact sheet and that the bare domain resolves. Re-test weekly | ready (after B0) |
+
+## P3: authority
+
+| ID | Module | Item | Evidence | Next action | Status |
+|---|---|---|---|---|---|
+| B13 | Authority | Outreach #1–#10 | 20 verified opportunities, 10 drafts (`sprint-2/3-authority-outreach.md`) | Owner approves one at a time (O8); the routine tracks replies and links | owner (O8) |
+| B14 | Authority | Backlink gap vs competitors | No backlink tool connected (Ahrefs connector needs authorisation) | Alternative: weekly web search for unlinked Baraka mentions and for pages linking to two or more competitors; add verified prospects to the outreach list | ready |

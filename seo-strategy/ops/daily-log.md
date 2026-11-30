@@ -331,3 +331,33 @@ Fired by the one-shot scheduled task "Baraka Events — scheduled E2E test" at 1
 - **Files:** `data/*/2026-11-30.*`, this log, `ops/task-board.md`. Docs branch only; no website change.
 - **Blockers:** O4 bare domain; the release chain waits on the owner; Keyword Planner allowance resets 1 Dec; Business Profile has no access.
 - **Next:** Tue 1 Dec, competitors. It is also the month's first run, so it includes the Keyword Planner refresh.
+
+## 2026-11-30 (Mon) — execution directive (interactive session)
+
+- **Technical (P1):**
+  - Bare-domain 503 root cause found. The apex A records `31.43.160.6` / `31.43.161.6` belong to **Framer B.V.** (RIPE RDAP); `www` is correctly CNAMEd to Vercel. The exact owner fix is in `ops/technical-issues.md` T1.
+  - Full technical check logged as T1–T16.
+  - Lighthouse 12.6 mobile (lab): `/` perf 66, LCP 5.6 s; `/services/wedding-planning` perf 72, LCP 5.0 s; CLS 0 on both. The PageSpeed API quota was exhausted.
+- **Keywords (P1):** new `tools/keyword-tracker.mjs`, added to the daily runner. It maps 25 commercial keywords to target pages, with baseline, demand, position, ranking page and status. Result: **1/25 in the top 10, 12 at 11–30, 12 ranked by the homepage instead of their service page.**
+- **Implemented on `seo/content-2026-11-30`, draft PR #96 (stacked on #93):**
+  - `ad3df94`:
+    - homepage title leads with "Event Planner in Lahore" (59 chars);
+    - descriptive homepage anchors ("wedding planner in Lahore", "corporate event planner");
+    - catering guide → catering page link, birthday guide → birthday page link;
+    - venue titles and the Sumbal Chak description shortened.
+  - `38cb537`: two AEO FAQs (corporate seminars/conferences; party planner beyond birthdays), using only published facts.
+  - Checks: lint ✅, build ✅ (56 routes), sitemap ✅ (54), rendered title/anchors/links/FAQPage verified, tracking guard ✅.
+- **Conversion (P1), `tracking/ga4-lead-events-2026-11-30` @ `5b32ede`, draft PR #97:**
+  - GA4 `generate_lead` (method: whatsapp/phone/email/contact_form) via one delegated listener; the WhatsApp button and Ads conversions are untouched.
+  - The browser test found and fixed a real gap: gtag loads on first interaction, so first clicks were lost; the listener now waits up to 5 s for gtag.
+  - Needs owner approval (tracking).
+- **AEO:** `aeo-questions.mjs` now assigns the 12 intent categories. Unanswered questions with impressions: pricing 4, corporate 4, birthday 3, venues 2, catering 1. The 26 mehndi/barat/walima questions have no impressions.
+- **System:**
+  - `ops/execution-backlog.md` (B0–B14), `ops/changelog.md`, `ops/technical-issues.md`.
+  - The routine now has an EXECUTION step: each day, the top `ready` backlog item is executed and verified on a branch.
+- **Blockers:**
+  - O4 DNS (bare domain).
+  - Approvals: PRs #90 → #93 → #96, and #97 (tracking).
+  - O10 menu prices.
+  - O2 reviews, O7 listings.
+  - No Business Profile API, no backlink tool, PageSpeed quota.

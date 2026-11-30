@@ -14,6 +14,23 @@ const QUESTION = /^(how|what|which|who|why|when|where|is|are|can|do|does|should|
 // Keep only questions an event buyer asks; drop autocomplete noise (e.g. "baratza grinder", "barat dress").
 const RELEVANT = /\b(events?|wedding|shaadi|shadi|mehndi|mehendi|barat|baraat|walima|valima|nikah|nikkah|cater(ing|er|ers)|decor(ation)?|party|planners?|planning|organi[sz]ers?|birthday|venues?|halls?|marquee|conference|seminar|exhibition|corporate|menu|reception|engagement|dholki|qawwali)\b/;
 const NOISE = /\b(dress|grinder|coffee|build|game|movie|song|lyrics|wallpaper|hairstyle|makeup|jewel|shoes|cake recipe)\b/;
+
+// Intent categories (owner brief, 30 Nov). First match wins; order matters.
+const CATEGORIES = [
+  ['Pricing and budget', /\b(price|prices|cost|costs|charges|rate|rates|budget|package|packages|per head|per person|how much|cheap|affordable)\b/],
+  ['Catering and menus', /\b(cater|caterer|caterers|catering|menu|menus|food|dish|buffet|biryani)\b/],
+  ['Venues', /\b(venue|venues|hall|halls|marquee|marquees|farmhouse|banquet|hotel|lawn|ballroom|location|locations)\b/],
+  ['Mehndi, Barat, Walima', /\b(mehndi|mehendi|barat|baraat|walima|valima|nikah|nikkah|dholki|rukhsati)\b/],
+  ['Corporate events', /\b(corporate|conference|seminar|exhibition|launch|office|company event|press)\b/],
+  ['Birthday events', /\b(birthday|party|parties|kids|anniversary)\b/],
+  ['Decoration and themes', /\b(decor|decoration|decorators|theme|themes|flowers|floral|stage|lighting)\b/],
+  ['Guest capacity', /\b(capacity|guests|people|persons|headcount|how many)\b/],
+  ['Booking process', /\b(book|booking|hire|contact|advance|deposit|reserve)\b/],
+  ['Event timelines', /\b(when|how early|how long|timeline|time|months|weeks|10 ?pm)\b/],
+  ['Event logistics', /\b(how to|logistics|plan|planning|organi[sz]e|checklist|steps)\b/],
+  ['Wedding planning', /\b(wedding|shaadi|shadi|bride|groom)\b/],
+];
+export const categorize = (q) => (CATEGORIES.find(([, re]) => re.test(q)) || ['Other'])[0];
 const STOP = new Set(['in', 'the', 'a', 'an', 'of', 'for', 'to', 'is', 'and', 'what', 'how', 'much', 'does', 'do', 'which', 'who', 'best', 'are', 'can', 'lahore', 'pakistan', 'my', 'i', 'should']);
 
 async function suggest(q) {
@@ -77,7 +94,7 @@ export async function run(date = todayPKT()) {
   const all = new Map();
   for (const q of auto) all.set(q, { question: q, source: 'autocomplete', impressions: null, position: null });
   for (const r of sc) all.set(r.q, { question: r.q, source: all.has(r.q) ? 'autocomplete+search-console' : 'search-console', impressions: r.impressions, position: r.position });
-  const rows = [...all.values()].map((r) => { const m = bestMatch(r.question, answers); return { ...r, answered: !!m, answeredBy: m ? `${m.url} (${m.kind}: ${m.text.slice(0, 60)})` : null }; });
+  const rows = [...all.values()].map((r) => { const m = bestMatch(r.question, answers); return { ...r, category: categorize(r.question), answered: !!m, answeredBy: m ? `${m.url} (${m.kind}: ${m.text.slice(0, 60)})` : null }; });
   const prev = previousSnapshot('aeo', date);
   const before = new Set((prev?.data?.questions || []).map((r) => r.question));
   const fresh = prev ? rows.filter((r) => !before.has(r.question)) : [];
@@ -91,8 +108,11 @@ Google Autocomplete (Pakistan, English): ${queries.length} requests, ${errors.le
 - Answered on the site (≥60% keyword match to an FAQ or heading): **${rows.filter((r) => r.answered).length}** of ${rows.length}
 - Unanswered: **${unanswered.length}**${prev ? `\n- New since ${prev.date}: **${fresh.length}**` : '\n- First snapshot (baseline for "new questions").'}
 
+## Unanswered questions by intent category
+${table(['Category', 'Unanswered', 'With SC impressions', 'Top question (impressions)'], [...new Set(unanswered.map((r) => r.category))].map((c) => { const g = unanswered.filter((r) => r.category === c); const top = g.find((r) => r.impressions) || g[0]; return [c, g.length, g.filter((r) => r.impressions).length, `${top.question}${top.impressions ? ` (${top.impressions})` : ''}`]; }).sort((a, b) => b[2] - a[2] || b[1] - a[1]))}
+
 ## Unanswered questions (Search Console impressions first)
-${table(['Question', 'Source', 'SC impressions', 'SC position'], unanswered.slice(0, 40).map((r) => [r.question, r.source, r.impressions ?? '—', r.position ?? '—']))}
+${table(['Question', 'Category', 'Source', 'SC impressions', 'SC position'], unanswered.slice(0, 40).map((r) => [r.question, r.category, r.source, r.impressions ?? '—', r.position ?? '—']))}
 ${fresh.length ? `\n## New since ${prev.date}\n${fresh.map((r) => `- ${r.question} (${r.source})`).join('\n')}` : ''}
 
 ## Already answered (sample)
