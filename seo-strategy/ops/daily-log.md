@@ -361,3 +361,13 @@ Fired by the one-shot scheduled task "Baraka Events — scheduled E2E test" at 1
   - O10 menu prices.
   - O2 reviews, O7 listings.
   - No Business Profile API, no backlink tool, PageSpeed quota.
+
+## 2026-11-30 — Google visibility investigation (interactive)
+
+- **Verdict:**
+  - Indexed: Search Console URL Inspection shows 42/42 `PASS · Submitted and indexed`; the sitemap has 0 errors.
+  - Brand findable: "baraka events" position 3.0, "baraka events lahore" 1.0.
+  - Not deindexing. It's a ranking and authority problem, plus a broken bare domain (apex DNS → Framer) and a brand collision with "Al Baraka Events" (Sheikhupura).
+- **Live Google results:** not recordable; google.com returned its CAPTCHA to every automated query (not bypassed). Positions come from Search Console.
+- **Fix executed:** `/index.html` → `/` 301 on PR #96 (`3b55cd0`).
+- **Write-up:** full evidence and the P0–P3 plan in `ops/google-visibility-investigation-2026-11-30.md`. Technical log gained T17–T18.

@@ -19,6 +19,8 @@ Every issue has evidence, a status and an owner. Status: ✅ verified OK · 🔧
 | T13 | Performance / Core Web Vitals | Lighthouse 12.6 mobile (lab, 30 Nov): `/` perf 66, LCP 5.6 s, FCP 4.5 s, CLS 0, TBT 60 ms; `/services/wedding-planning` perf 72, LCP 5.0 s, FCP 4.0 s, CLS 0, TBT 0. LCP element is the hero image. Render-blocking CSS ~0.3 s, ~48 KiB unused JS, two web fonts ~88 KiB. Server response 30 ms. PageSpeed API (field data) quota exhausted | 📋 B6 | Measured performance pass |
 | T14 | Commercial pages internally linked | All 11 service pages are linked from the navbar, footer and /services. Catering had 0 blog links and birthday 1 | 🔧 PR #96 | Owner approval |
 | T15 | Duplicate / thin content | No duplicate titles found. Service pages run ~500–660 words; venue pages are the thinnest (public facts only, by design) | ✅ | — |
+| T17 | `/index.html` duplicate of the homepage | `https://www.barakaevents.com/index.html` returned 200 (30 Nov) | 🔧 PR #96 (`3b55cd0`, 301 → `/`) | Owner approval |
+| T18 | Google shows the bare domain as a result | Search Console 31 Oct–27 Nov: `http://barakaevents.com/` with 1 impression at position 4. The click lands on the Framer error | ⛔ via T1 | Owner DNS |
 | T16 | Cannibalisation | 12 of 25 tracked commercial keywords are answered by `/` instead of their service page (`data/keyword-tracker/2026-11-30.md`) | 🔧 PR #96 (anchors), 📋 B1 | — |
 
 ## T1 root cause and the exact fix
