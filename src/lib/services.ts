@@ -214,6 +214,7 @@ export const services: Service[] = [
     ],
     faqs: [
       { q: 'What size of corporate events do you handle in Lahore?', a: 'Send the expected headcount range and the venue, or your shortlist of venues. We will say whether the format suits that number and what changes at the small end (a private room, a simpler stage) and at the large end (a bigger hall, more screens, more suppliers).' },
+      { q: 'Do you plan seminars and conferences in Lahore?', a: 'Yes. A conference or seminar is planned from the delegate list outward: registration, seating, the session running order and the AV it needs, with stage, sound and screens itemised in the proposal. Dealer and sales conferences follow the same approach.' },
       { q: 'How should AV and technical production appear in a corporate proposal?', a: 'Staging, sound, lighting and screens should appear as separate lines, with the supplier for each named, so you can see who is responsible for what and what is included. If you or the venue already have a preferred AV supplier, tell us at the start so the proposal states clearly who supplies what.' },
       { q: 'What does a hybrid or live-broadcast corporate event need?', a: 'A hybrid or live-broadcast event adds a second audience, so the brief needs the streaming platform, camera positions, audio feed and presenter schedule agreed up front. Tell us the format and the proposal will state who is responsible for each part, including any specialist streaming supplier.' },
       { q: 'Do you work with corporate procurement and issue formal quotations?', a: 'Proposals are itemised so finance can review each line. Tell us your purchase-order and invoicing requirements at the start, such as PO number, invoice format and payment terms, and the proposal will confirm whether we can meet them.' },
@@ -487,6 +488,7 @@ export const services: Service[] = [
     ],
     faqs: [
       { q: 'Do you plan birthdays for both kids and adults?', a: 'Yes, from children’s themed parties to milestone adult birthdays.' },
+      { q: 'Are you a party planner only for birthdays?', a: 'No. Alongside birthdays we plan anniversaries, aqeeqahs, family mehfils and other private celebrations in Lahore, at home, on a rooftop, in a garden or at a venue, sized to the actual guest list.' },
       { q: 'What is the minimum guest count you take on?', a: 'We plan intimate, family-scale birthdays as well as larger celebrations — there’s no fixed minimum.' },
       { q: 'Can decor be customized around a theme?', a: 'Yes, decor, cake and activities can all be built around a chosen theme.' },
       { q: 'How much does a birthday party cost in Lahore?', a: 'It varies widely with venue and whether decor is themed and custom-printed or colour-led using stock materials. Balloon-based setups sit well below floral ones. We quote decor, venue, catering and entertainment separately so a smaller budget can be pointed at the parts guests actually notice.' },

@@ -85,11 +85,11 @@ const keywordPassLastmod = '2026-11-30';
 const SERVICE_LASTMOD_OVERRIDES: Record<string, string> = {
   'catering-services': contentLastmod,
   'event-management': aeoLastmod,
-  'corporate-events': aeoLastmod,
+  'corporate-events': keywordPassLastmod,
   'wedding-planning': sprint1Lastmod,
   'mehndi-events': aeoLastmod,
   'event-decoration': aeoLastmod,
-  'birthday-events': aeoLastmod,
+  'birthday-events': keywordPassLastmod,
   'nikkah-events': aeoLastmod,
   'barat-events': aeoLastmod,
   'walima-events': contentLastmod,
