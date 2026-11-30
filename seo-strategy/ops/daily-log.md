@@ -273,3 +273,61 @@ Fired by the one-shot scheduled task "Baraka Events — scheduled E2E test" at 1
   - Perplexity, Gemini and AI Overviews untestable.
   - No Gmail tool.
 - **Next:** Mon 30 Nov, SEO intelligence. Use the 5 cannibalised queries and "event planner lahore" (priority 2) for the page-ownership plan.
+
+
+## 2026-11-30 (Mon) — SEO intelligence (scheduled run)
+
+- **Task:** Monday SEO intelligence. Ran in the home session from the 08:58 PKT scheduled task. Docs branch at start: `fe78d87`.
+- **Collectors: OK.**
+  - GA4: `data/analytics/raw-2026-11-30.json`.
+  - seo, site-audit, analytics all OK.
+  - Search Console `seo-report/2026-11-29` (window 30 Oct–26 Nov) compared with the `seo-report/2026-11-22` snapshot.
+- **Movement (week over week, measured):**
+  - Totals: clicks 28 → 31; impressions 3,115 → 3,665 (+18%); position 19.4 → 21.3; CTR 0.9% → 0.8%.
+  - Up:
+    - "event planner lahore" 21.6 → **17.8** (96 impressions)
+    - "event planners in lahore" 16.7 → 13.6 (74)
+    - "wedding planner lahore" 18.4 → 15.3
+    - "event management lahore" 16.9 → 14.2
+    - "event planner lahore reviews" 30 → 6.8
+  - Down:
+    - "event planner in lahore" 9.8 → 12.1 (70 impressions; it dropped off page 1)
+    - "wedding planner in lahore" 10.6 → 13.6
+    - "wedding event planner in lahore" 24.8 → 32.2
+    - "event management company in lahore" 44.1 → 49.2
+  - No impressions: "wedding decorators lahore", "corporate event planner lahore", "catering services lahore".
+- **Pages (topPages, same windows):**
+  - `/` 24 → 25 clicks (2,564 impressions, position 13.5).
+  - **Falling clicks:** only `/blog/birthday-party-planning-lahore-guide`, 2 → 1 (impressions 91 → 123, position 35.7).
+  - `/services/event-management` 129 impressions but position 46.7.
+  - `/blog/top-wedding-venues-lahore-2025` 89 impressions at 27.5 (its refresh is on PR #93, not live).
+- **Opportunities (positions 4–20, ≥10 impressions; 20 queries in `data/seo/2026-11-30.md`):**
+  - event planner lahore 17.8 / 96
+  - best event planner in lahore 12.3 / 80
+  - event planners in lahore 13.6 / 74
+  - event planner in lahore 12.1 / 70
+  - best event planners in lahore 7.7 / 29 (0 clicks)
+  - book event planning company in lahore 9.3 / 22
+  - corporate event planner in lahore 12.5 / 11
+- **CTR gaps (position ≤10, 0 clicks):**
+  - Relevant: "best event planners in lahore" 7.7, "event planning agency" 9.8, "book event planning company in lahore" 9.3, "al baraka events" 7.1.
+  - Ignore (wrong intent): "event planning classes near me" and "wedding planning classes near me".
+- **Problems:**
+  1. **Cannibalisation: 5 queries.** In 3 of them the homepage beats `/services/event-management`:
+     - "event management companies in lahore": `/` 13.0 vs service page 60.4.
+     - "best event management company in lahore": `/` 19.0 vs 68.2.
+     - "event management company in lahore": `/` 42.9 vs 63.1.
+     - "barat events lahore": `/` 31.8 vs `/experiences` 62.9.
+     - The brand query is spread across 6 pages (expected).
+  2. **The homepage owns every target query.** No service page ranks for its own intent (S4 = 0).
+  3. **Bare domain 503**, and `http://barakaevents.com/` itself appears in Search Console (1 impression). This is O4.
+  4. **4 title/description length issues**, including the homepage title at 61 characters.
+  5. **Indexing:** none of the 42 inspected URLs has a problem.
+- **This week's priorities:**
+  1. Owner: release PR #90 → #93 (catering and venues) after confirming prices (O10/O17). Nothing measured will move until something deploys.
+  2. Sat 5 Dec content: give `/services/event-management` a clear "event management company in Lahore" focus. That means the H1, an answer-first intro, and internal links from the homepage and blog posts using that anchor, so it can take over from the homepage, which ranks at 13–43. Facts only from the site. It goes on a working branch.
+  3. Wed 2 Dec AEO: answer "best party planner in lahore" (10 impressions, 22.8) on a working branch.
+  4. Watch "event planner in lahore": it fell off page 1 (9.8 → 12.1), so re-check next Monday before changing anything.
+- **Files:** `data/*/2026-11-30.*`, this log, `ops/task-board.md`. Docs branch only; no website change.
+- **Blockers:** O4 bare domain; the release chain waits on the owner; Keyword Planner allowance resets 1 Dec; Business Profile has no access.
+- **Next:** Tue 1 Dec, competitors. It is also the month's first run, so it includes the Keyword Planner refresh.
