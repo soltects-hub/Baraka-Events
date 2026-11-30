@@ -152,6 +152,7 @@ export const posts: Post[] = [
       {
         p: 'Birthday decor in Lahore is mostly balloon-led for a practical reason: a garland or arch photographs well at close range, costs less than a floral build and can be made in almost any colour palette. The backdrop and the cake table are the most photographed parts of the day, so they are the parts worth getting right. Two or three well-chosen colours usually look better, and cost less, than a full character theme that has to be carried through every table. Keep the welcome sign, cake table and backdrop in the same palette so the photographs hold together, and remember that balloons and direct afternoon sun do not mix. Our gallery shows the range, from pastel balloon backdrops and marquee numbers to neon signs set against a flower wall.',
         related: [
+          { text: 'Birthday event planning in Lahore', to: '/services/birthday-events' },
           { text: 'Event decoration services', to: '/services/event-decoration' },
           { text: 'Our gallery', to: '/gallery' },
         ],
@@ -703,6 +704,7 @@ export const posts: Post[] = [
       {
         p: 'Does Baraka Events handle catering directly, or just coordination? Both. We offer a food menu of eight set packages, Menu 1 to Menu 8, priced per person for a minimum of 200 guests, and we coordinate an outside caterer just as readily if that is what a family prefers.',
         related: [
+          { text: 'Catering services in Lahore: our eight set menus', to: '/services/catering-services' },
           { text: 'How to Plan a Walima Reception in Lahore', slug: 'walima-reception-planning-guide' },
           { text: 'Lahore Wedding Budget: Where to Spend and Where to Save', slug: 'luxury-shaadi-cost-lahore' },
         ],

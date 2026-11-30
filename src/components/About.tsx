@@ -75,17 +75,17 @@ export default function About() {
               marquees of DHA and the ballrooms of Gulberg.
             </p>
             <p>
-              A{' '}
+              As a{' '}
               <Link to="/services/wedding-planning" className="gold-underline text-gold hover:text-gold-soft">
-                shaadi
-              </Link>{' '}
-              means mehndi, baraat, nikkah and walima planned as one continuous
-              production, not four separate bookings. A{' '}
+                wedding planner in Lahore
+              </Link>
+              , we plan a shaadi's mehndi, baraat, nikkah and walima as one continuous
+              production, not four separate bookings. As a{' '}
               <Link to="/services/corporate-events" className="gold-underline text-gold hover:text-gold-soft">
-                corporate event
-              </Link>{' '}
-              means stage design, lighting and hospitality handled by people who also do
-              this for weddings, so nothing feels improvised. Either way, the same team
+                corporate event planner
+              </Link>
+              , we handle stage design, lighting and hospitality with the same people who
+              do this for weddings, so nothing feels improvised. Either way, the same team
               stays with you from the first meeting to the last guest leaving.
             </p>
           </div>
