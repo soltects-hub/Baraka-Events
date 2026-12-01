@@ -1,6 +1,6 @@
 # Task board
 
-Updated: 25 Nov 2026 (after the scheduler tests). Status: ✅ done · 🔄 in progress · ⏳ waiting on owner · 🟠 blocked · 📋 ready for approval
+Updated: 1 Dec 2026. Status: ✅ done · 🔄 in progress · ⏳ waiting on owner · 🟠 blocked · 📋 ready for approval
 
 ## Waiting on the owner
 
@@ -24,6 +24,8 @@ Updated: 25 Nov 2026 (after the scheduler tests). Status: ✅ done · 🔄 in pr
 | O16 | **Do not archive** the session "Baraka Events — Daily Growth Routine (home session)" | It holds the routine's repo and connector access | ℹ️ |
 | O17 | Approve the **catering page** release candidate (then PR #93, the venues article, which stacks on it) (PR #90: Sprint 1 + AEO + `/services/catering-services`) and confirm the menu prices (O10) | "catering services lahore": 1,000 searches/mo, 0 impressions today | 📋 draft PR #90 (Vercel preview needs your Vercel login) |
 | O18 | **Approve tracking PR #97:** GA4 `generate_lead` for WhatsApp, phone, email and form; then mark it as a key event in GA4 | Calls unmeasured; WhatsApp only as outbound clicks | 📋 draft PR #97 (browser-tested) |
+| O23 | Confirm which **event types** Baraka has actually run: pop-up, cultural, exhibition, networking, virtual, sports, bridal shower, school/university, charity, Eid. Reply yes/no for each (a past example helps) | Search Console (1 Dec) shows "best [type] event planner in lahore" with 90 impressions in total and no page naming these types: pop-up 31 (position 24.5), **cultural 15 (position 6.1)**, exhibition 7, networking 7, virtual 5, sports 4. Only confirmed types will be added (one FAQ plus a line on the event-management or corporate page) | ⏳ (`data/aeo/2026-12-01.md`) |
+| O22 | Review **PR #100**: FAQPage schema on 12 blog posts + event-management price-list and contact FAQs (stacked on #99) | Blog FAQs gain rich-result eligibility; the page answers the price-list and contact searches it gets | 📋 draft PR #100 |
 | O21 | Review **PR #99** (contextual blog links to the wedding-planning and event-management pages; stacked on #96) | 12 of 25 commercial keywords ranked by the homepage | 📋 draft PR #99 |
 | O20 | Review **PR #96**: homepage title, descriptive anchors, money-page links, 2 FAQs, title lengths (stacked on #93) | 12 of 25 commercial keywords ranked by the homepage | 📋 draft PR #96 |
 | O19 | **GA4 bot traffic:** about 97% of recorded sessions are bot-pattern "Direct" (worldwide, no engagement). Consider a GA4 data filter or Vercel bot protection | Inflated traffic hides real performance; reports exclude Direct for now | 📋 owner decision |

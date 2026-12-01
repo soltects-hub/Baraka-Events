@@ -406,3 +406,18 @@ Fired by the one-shot scheduled task "Baraka Events — scheduled E2E test" at 1
   - Release chain waiting on the owner: #90 → #93 → #96 → #99, and #97 (tracking).
   - O10 prices, O2 reviews, O7 listings.
 - **Next:** Wed 2 Dec AEO ("best party planner in lahore"; PR #96 already adds a party-planner FAQ, so check it first to avoid duplication). Execution: the next `ready` item is B5 (event-management page).
+
+### 1 Dec 2026 — execution session (owner directive "EXECUTION MODE")
+- **B7 + B5 → draft PR #100** (`seo/aeo-2026-12-01`, stacked on #99):
+  - FAQPage schema on 12 blog posts, built from their visible FAQ sections. 0 mismatches against rendered text.
+  - Event-management FAQs for "price list" and "contact number". The price wording reuses the existing catering range from `foodMenu`.
+  - Checks: lint ✅, build ✅ (56 routes), sitemap ✅ (54 URLs).
+- **B6 diagnosed, not changed** (Lighthouse 12.6 mobile, local build):
+  - LCP 5.2 s, of which render delay is 4.7 s. The image path is already optimised.
+  - With no JS: FCP 3.2 s, LCP 4.4 s. Unthrottled observed LCP: 0.74 s.
+  - Every fix option is structural, so the owner decides (backlog B6).
+- **B9:**
+  - AEO matcher fixed: synonyms, plural folding, off-market filter.
+  - New snapshot: 140 questions, 45 unanswered. Every pricing, catering, venue, seminar and party question with impressions now maps to an existing answer.
+  - Real gap: event types the site never names (pop-up 31 impressions, cultural 15 at position 6.1, etc.) → owner confirmation **O23**. No content was invented.
+- **Next:** P2 authority prep (directory and citation research, verified only), then P4 conversion review.

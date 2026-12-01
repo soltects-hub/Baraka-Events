@@ -14,6 +14,8 @@ const QUESTION = /^(how|what|which|who|why|when|where|is|are|can|do|does|should|
 // Keep only questions an event buyer asks; drop autocomplete noise (e.g. "baratza grinder", "barat dress").
 const RELEVANT = /\b(events?|wedding|shaadi|shadi|mehndi|mehendi|barat|baraat|walima|valima|nikah|nikkah|cater(ing|er|ers)|decor(ation)?|party|planners?|planning|organi[sz]ers?|birthday|venues?|halls?|marquee|conference|seminar|exhibition|corporate|menu|reception|engagement|dholki|qawwali)\b/;
 const NOISE = /\b(dress|grinder|coffee|build|game|movie|song|lyrics|wallpaper|hairstyle|makeup|jewel|shoes|cake recipe)\b/;
+// Not a Lahore buyer: other countries/cities, and people starting or joining an events business.
+const OFF_MARKET = /\b(india|indian|kolkata|jaipur|bhubaneswar|guwahati|mumbai|delhi|bangalore|bangladesh|dhaka|world|ipl|islamabad|karachi|sialkot|dubai|uk|usa)\b|\b(start|open|register|join|apply in|make money|business|profile|salary|course|jobs?)\b/;
 
 // Intent categories (owner brief, 30 Nov). First match wins; order matters.
 const CATEGORIES = [
@@ -40,9 +42,22 @@ async function suggest(q) {
   try { return { q, items: JSON.parse(r.text)[1] || [] }; } catch { return { q, error: 'bad json', items: [] }; }
 }
 
-const tokens = (s) => s.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w));
+// Words buyers use interchangeably map to one token, so "event planning company charges"
+// matches an FAQ titled "How much does event management cost". Kept narrow on purpose:
+// each group is a true synonym in these queries, not merely a related word.
+const SYNONYMS = [
+  ['cost', /^(cost|costs|price|prices|pricing|charges|charge|rate|rates|fee|fees)$/],
+  ['planner', /^(planner|planners|planning|organizer|organizers|organiser|organisers|organizing|organising|company|companies|management)$/],
+  ['venue', /^(venue|venues|hall|halls|marquee|marquees|banquet|banquets)$/],
+  ['birthday', /^(birthday|birthdays|party|parties)$/],
+  ['caterer', /^(caterer|caterers|catering)$/],
+  ['conference', /^(conference|conferences|seminar|seminars)$/],
+];
+const canon = (w) => { const hit = SYNONYMS.find(([, re]) => re.test(w)); if (hit) return hit[0]; return w.length > 4 ? w.replace(/(?<=[sxz]|ch|sh)es$|(?<![su])s$/, '') : w; }; // launches → launch, dinners → dinner
+const STOP_MATCH = new Set(['near', 'top', 'good', 'event', 'events', 'services', 'service']);
+const tokens = (s) => [...new Set(s.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w) && !STOP_MATCH.has(w)).map(canon))];
 
-async function siteAnswers() {
+export async function siteAnswers() {
   // Prefer the site-audit crawl of the same day; otherwise fetch FAQ/heading text live.
   const sm = await fetchText(`${SITE}/sitemap.xml`);
   const urls = sm.ok ? parseSitemapLocs(sm.text) : [];
@@ -56,7 +71,7 @@ async function siteAnswers() {
   return answers;
 }
 
-function bestMatch(q, answers) {
+export function bestMatch(q, answers) {
   const qt = tokens(q); if (!qt.length) return null;
   let best = null;
   for (const a of answers) {
@@ -77,7 +92,7 @@ function scQuestions() {
   try {
     const date = src.split('/')[1];
     const raw = execFileSync('git', ['show', `origin/${src}:reports/seo/data-${date}.json`], { encoding: 'utf8', maxBuffer: 1 << 28 });
-    return (JSON.parse(raw).current?.allQueries || []).filter((r) => (QUESTION.test(r.query) || /\b(price|cost|rate|charges|package)\b/.test(r.query)) && RELEVANT.test(r.query) && !NOISE.test(r.query))
+    return (JSON.parse(raw).current?.allQueries || []).filter((r) => (QUESTION.test(r.query) || /\b(price|cost|rate|charges|package)\b/.test(r.query)) && RELEVANT.test(r.query) && !NOISE.test(r.query) && !OFF_MARKET.test(r.query))
       .map((r) => ({ q: r.query, impressions: r.impressions, position: +r.position.toFixed(1) }));
   } catch { return []; }
 }
@@ -88,7 +103,7 @@ export async function run(date = todayPKT()) {
   const results = [];
   for (const q of queries) { results.push(await suggest(q)); await new Promise((r) => setTimeout(r, 150)); }
   const errors = results.filter((r) => r.error);
-  const auto = [...new Set(results.flatMap((r) => r.items))].filter((s) => (QUESTION.test(s) || /\b(price|cost|rate|charges|package|menu)\b/.test(s)) && RELEVANT.test(s) && !NOISE.test(s));
+  const auto = [...new Set(results.flatMap((r) => r.items))].filter((s) => (QUESTION.test(s) || /\b(price|cost|rate|charges|package|menu)\b/.test(s)) && RELEVANT.test(s) && !NOISE.test(s) && !OFF_MARKET.test(s));
   const sc = scQuestions();
   const answers = await siteAnswers();
   const all = new Map();
