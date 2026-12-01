@@ -1,6 +1,38 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, m } from 'framer-motion';
 import { WHATSAPP_URL } from '../lib/whatsapp';
+import { whenGtag } from '../lib/leadTracking';
+
+// The published business number (Footer, Contact, service pages).
+const PHONE_HREF = 'tel:+923139999039';
+
+// Google Ads WhatsApp conversion (unchanged label). The send waits for gtag, because on
+// phones the tap that opens WhatsApp can be the visitor's first interaction, which is
+// what makes index.html load the tags. wa.me opens in a new tab or the app, so the
+// page stays alive long enough for the send.
+// A double tap within 2 s counts once, matching the GA4 lead dedupe.
+let lastAdsConversion = 0;
+const sendWhatsAppAdsConversion = () => {
+  const now = Date.now();
+  if (now - lastAdsConversion < 2000) return;
+  lastAdsConversion = now;
+  whenGtag((gtag) =>
+    gtag('event', 'conversion', {
+      send_to: 'AW-669423654/zjY6CMLNpMwZEKawmr8C',
+      value: 1.0,
+      currency: 'PKR',
+      transaction_id: '',
+    }),
+  );
+};
+
+function PhoneIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M5 4h3.2l1.6 4-2.1 1.3a11 11 0 0 0 5 5l1.3-2.1 4 1.6V17a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z" />
+    </svg>
+  );
+}
 
 function WhatsAppIcon({ className }: { className?: string }) {
   return (
@@ -84,16 +116,7 @@ export default function WhatsAppButton() {
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => {
-                  // Opens in a new tab, so the current page never unloads —
-                  // no need to delay navigation for the beacon to land.
-                  window.gtag?.('event', 'conversion', {
-                    send_to: 'AW-669423654/zjY6CMLNpMwZEKawmr8C',
-                    value: 1.0,
-                    currency: 'PKR',
-                    transaction_id: '',
-                  });
-                }}
+                onClick={sendWhatsAppAdsConversion}
                 className="flex items-center justify-center gap-2 rounded-full bg-[#25D366] py-3 text-[13px] font-semibold text-white shadow-md transition-[filter] duration-300 hover:brightness-105"
               >
                 <WhatsAppIcon className="h-4 w-4 fill-white" />
@@ -118,7 +141,8 @@ export default function WhatsAppButton() {
         transition={{ duration: 0.7, delay: 2.6, ease: [0.22, 1, 0.36, 1] }}
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.95 }}
-        className="group fixed bottom-6 right-5 z-[95] flex items-center gap-0 md:bottom-8 md:right-7"
+        // Desktop and tablet keep the chat panel; phones use the one-tap links below.
+        className="group fixed bottom-6 right-5 z-[95] flex items-center gap-0 max-md:hidden md:bottom-8 md:right-7"
       >
         {/* label — slides out on hover (desktop) */}
         {!open && (
@@ -156,6 +180,34 @@ export default function WhatsAppButton() {
           </AnimatePresence>
         </span>
       </m.button>
+
+      {/* Phones: one tap to WhatsApp, one tap to call. Plain links with no entrance delay
+          and no JS needed to open them, so they work from the prerendered page. The call
+          button is smaller and quieter so WhatsApp stays the primary action. */}
+      <div
+        data-lead-placement="floating_mobile"
+        className="fixed right-5 z-[95] flex flex-col items-center gap-3 md:hidden"
+        style={{ bottom: 'calc(1.25rem + env(safe-area-inset-bottom, 0px))' }}
+      >
+        <a
+          href={PHONE_HREF}
+          aria-label="Call Baraka Events on +92 313 9999039"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-champagne/25 bg-ink/85 text-champagne shadow-[0_8px_24px_rgba(0,0,0,0.45)] backdrop-blur-sm transition-transform duration-200 active:scale-95"
+        >
+          <PhoneIcon className="h-5 w-5" />
+        </a>
+        <a
+          href={WHATSAPP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={sendWhatsAppAdsConversion}
+          aria-label="Chat with Baraka Events on WhatsApp"
+          className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] shadow-[0_8px_30px_rgba(37,211,102,0.35)] transition-transform duration-200 active:scale-95"
+        >
+          <span className="absolute inset-0 rounded-full bg-[#25D366]/30 animate-[wa-ping_3s_cubic-bezier(0,0,0.2,1)_infinite]" />
+          <WhatsAppIcon className="relative h-7 w-7 fill-white" />
+        </a>
+      </div>
     </>
   );
 }
