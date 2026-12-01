@@ -2,6 +2,7 @@
 
 Newest first. One line per shipped or prepared change: date · what · where (branch/PR) · status.
 
+- 2026-12-01 · Owner approved O18 + O24: tracking hardened (dedupe, placement, docs) in PR #97 `8423e51`; mobile one-tap WhatsApp + call button in draft PR #101 (stacked on #97); 35/35 Playwright checks · awaiting merge by owner
 - 2026-12-01 · Mobile conversion audit (2-tap WhatsApp, no tap-to-call above the fold); proposal waits on owner (O24) · `ops/conversion-audit-2026-12-01.md` · proposal
 - 2026-12-01 · AEO matcher: synonyms, plural folding, off-market filter (`tools/aeo-questions.mjs`); fresh snapshot `data/aeo/2026-12-01.*` · docs branch · live in the routine
 - 2026-12-01 · B6 mobile LCP diagnosed (render delay 4.7 s; createRoot re-render ~0.8 s; first-paint CPU) · `ops/technical-issues.md` T13 · owner decision on options
