@@ -41,4 +41,4 @@ Last updated: 1 Dec 2026.
 | ID | Module | Item | Evidence | Next action | Status |
 |---|---|---|---|---|---|
 | B13 | Authority | Outreach #1–#10 | 20 verified opportunities, 10 drafts (`sprint-2/3-authority-outreach.md`) | Owner approves one at a time (O8); the routine tracks replies and links | owner (O8) |
-| B14 | Authority | Backlink gap vs competitors | No backlink tool connected (Ahrefs connector needs authorisation) | Alternative: weekly web search for unlinked Baraka mentions and for pages linking to two or more competitors; add verified prospects to the outreach list | ready |
+| B14 | Authority | Backlink gap vs competitors | No backlink tool connected (Ahrefs connector needs authorisation) | Scan 1 (1 Dec): 0 unlinked mentions; 2 new prospects (TechBehemoths Lahore directory, unverified because of a 403; The Manifest via Clutch) added to `sprint-2/3-authority-outreach.md`. Repeat weekly: web search for unlinked Baraka mentions and for pages linking to two or more competitors; add verified prospects to the outreach list | ready (weekly) |

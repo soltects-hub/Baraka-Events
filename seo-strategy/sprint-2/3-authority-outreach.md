@@ -210,3 +210,13 @@ Placeholders in [brackets] must be filled with **real, owner-confirmed** details
 |---|---|---|---|---|---|---|
 
 Success measure: live mentions or links (record the URL). Re-test the AI queries monthly to see whether the new sources are cited.
+
+## New prospects (B14 scan, 1 Dec 2026): not verified, owner checks in a browser first
+Found with web search. None of these are on the lists above. Nothing was submitted.
+
+| Prospect | What the search showed | Why it matters | Verification status |
+|---|---|---|---|
+| techbehemoths.com: "Event management companies in Lahore" | Search snippet: "21 Companies in Lahore that provide Event management Services" | A Lahore-specific company directory that ranks for these searches | **Unverified.** The site refuses automated fetches (HTTP 403). The owner should open it and check whether a free listing exists and which competitors are listed |
+| themanifest.com/pk/event-marketing/agencies | "Top 30 Event Marketing Companies in Pakistan"; lists Lahore firms (e.g. Gathering By FS) | Sister site of Clutch: one Clutch profile (already in the directory pack) can feed both | Depends on the Clutch profile (O7) |
+
+Unlinked brand mentions: the web search found none. The only third-party page naming "Baraka Events" was a lead-aggregator preview (d7leadfinder), which is not an editorial link opportunity.
