@@ -391,7 +391,7 @@ Fired by the one-shot scheduled task "Baraka Events — scheduled E2E test" at 1
     - Anayat has a Trustpilot profile (trustpilot.com/review/anayatevents.com).
     - HJ Planners runs a self-published blogspot network, including "Top 10 Event Planners in Lahore" (April 2026).
   - Directory review counts seen (lead-list aggregators, unverified): Tulips 4.8 · 199; Black Tie 4.9 · 196; a2z/HJ 4.7 · 173 (truncated name). Baraka 5.0 · 40.
-  - **Gap Baraka can realistically win:** still catering. "catering services lahore" gets 1,000 searches a month, none of the 7 tracked competitors ranks a dedicated catering page in our data, and Baraka's catering page is ready in PR #90. No new gap appeared this week.
+  - **Gap Baraka can realistically win:** still catering. "catering services lahore" gets 1,000 searches a month, Baraka has 0 impressions for it. Peony already has a `catering-services` page (in its sitemap), and Baraka's catering page is ready in PR #90. No new gap appeared this week.
 - **Execution, B1 part 2** (P1, top `ready` item):
   - Branch `seo/content-2026-12-01` @ `d298d4d`, **draft PR #99**, stacked on #96.
   - One descriptive in-content link from 4 posts whose text already describes the service:
