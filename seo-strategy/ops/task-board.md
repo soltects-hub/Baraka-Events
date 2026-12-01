@@ -24,6 +24,7 @@ Updated: 25 Nov 2026 (after the scheduler tests). Status: ✅ done · 🔄 in pr
 | O16 | **Do not archive** the session "Baraka Events — Daily Growth Routine (home session)" | It holds the routine's repo and connector access | ℹ️ |
 | O17 | Approve the **catering page** release candidate (then PR #93, the venues article, which stacks on it) (PR #90: Sprint 1 + AEO + `/services/catering-services`) and confirm the menu prices (O10) | "catering services lahore": 1,000 searches/mo, 0 impressions today | 📋 draft PR #90 (Vercel preview needs your Vercel login) |
 | O18 | **Approve tracking PR #97:** GA4 `generate_lead` for WhatsApp, phone, email and form; then mark it as a key event in GA4 | Calls unmeasured; WhatsApp only as outbound clicks | 📋 draft PR #97 (browser-tested) |
+| O21 | Review **PR #99** (contextual blog links to the wedding-planning and event-management pages; stacked on #96) | 12 of 25 commercial keywords ranked by the homepage | 📋 draft PR #99 |
 | O20 | Review **PR #96**: homepage title, descriptive anchors, money-page links, 2 FAQs, title lengths (stacked on #93) | 12 of 25 commercial keywords ranked by the homepage | 📋 draft PR #96 |
 | O19 | **GA4 bot traffic:** about 97% of recorded sessions are bot-pattern "Direct" (worldwide, no engagement). Consider a GA4 data filter or Vercel bot protection | Inflated traffic hides real performance; reports exclude Direct for now | 📋 owner decision |
 
@@ -43,6 +44,6 @@ Updated: 25 Nov 2026 (after the scheduler tests). Status: ✅ done · 🔄 in pr
 - ✅ Sat 28 Nov (content): venues article answer-first intro + capacity FAQ on `seo/content-2026-11-28` (draft PR #93, stacked on #90).
 - ✅ Sun 29 Nov: first weekly report `ops/weekly-reports/2026-11-29.md` (email not sent: no Gmail tool). Scores: SEO 32, GEO 23 (see score-history.csv).
 - ✅ Mon 30 Nov (SEO): done. "event planner lahore" 17.8; "event planner in lahore" fell to 12.1; `/` beats `/services/event-management` on 3 event-management queries.
-- Tue 1 Dec (competitors + month's first Keyword Planner refresh).
+- ✅ Tue 1 Dec (competitors): 0 new competitor pages; Keyword Planner refreshed; B1 part 2 → draft PR #99.
 - Wed 2 Dec (AEO): answer "best party planner in lahore" (10 impressions, 22.8).
 - Sat 5 Dec (content): `/services/event-management` focus on "event management company in Lahore" (H1, intro, internal links).

@@ -2,6 +2,8 @@
 
 Newest first. One line per shipped or prepared change: date · what · where (branch/PR) · status.
 
+- 2026-12-01 · B1 part 2: contextual blog links (farmhouse, venue guide, budget → wedding-planning; venue booking → event-management) · `seo/content-2026-12-01` · draft PR #99 (stacked on #96) · awaiting approval
+- 2026-12-01 · Keyword Planner monthly refresh (`data/keywords/2026-12-01.json`; volumes unchanged) · docs branch · data
 - 2026-11-30 · Commercial keyword tracker (`tools/keyword-tracker.mjs`, daily; `data/keyword-tracker/`, `data/keyword-history.csv`) · docs branch · live in the routine
 - 2026-11-30 · AEO intent categories in `tools/aeo-questions.mjs` · docs branch · live in the routine
 - 2026-11-30 · Keyword pass: homepage title, descriptive service anchors, catering and birthday money-page links, 4 title/meta lengths · `seo/content-2026-11-30` · draft PR #96 · awaiting approval

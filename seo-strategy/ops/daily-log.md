@@ -371,3 +371,38 @@ Fired by the one-shot scheduled task "Baraka Events — scheduled E2E test" at 1
 - **Live Google results:** not recordable; google.com returned its CAPTCHA to every automated query (not bypassed). Positions come from Search Console.
 - **Fix executed:** `/index.html` → `/` 301 on PR #96 (`3b55cd0`).
 - **Write-up:** full evidence and the P0–P3 plan in `ops/google-visibility-investigation-2026-11-30.md`. Technical log gained T17–T18.
+
+
+## 2026-12-01 (Tue) — competitors + execution B1 part 2 (scheduled run)
+
+- **Task:** Tuesday competitor mission, then the EXECUTION step (new since 30 Nov). Ran in the home session from the 08:58 PKT scheduled task. Docs branch at start: `e7d3b2c` (it included the 30 Nov interactive work: execution backlog, keyword tracker, PRs #96/#97).
+- **Collectors: OK** (seo, keywords, site-audit, analytics, competitors).
+  - **Keyword Planner monthly refresh** (first run of December; allowance available again): `data/keywords/2026-12-01.json`.
+    - The 10 volumes are unchanged: catering services lahore 1,000; event planner in lahore 880; wedding planner in lahore 140; event management company in lahore 140; best event planner in lahore 110; …
+    - The 12-month trend is now saved. "best event planner in lahore" peaks at 260–320 in recent months.
+  - **GA4** (`raw-2026-12-01.json`): 148 human sessions, 22 WhatsApp clicks (Paid 9, Organic 6, AI Assistant 4, Social 2, Direct 1), 1 form start.
+  - **Search Console** `seo-report/2026-11-30`: 33 clicks, 3,630 impressions, position 21.6; 6 cannibalised queries.
+  - **Keyword tracker:** 1/25 in the top 10; 12 ranked by the wrong page.
+  - **Site audit:** bare domain still 503.
+- **Competitors (measured):**
+  - Sitemaps: 1,564 URLs, **0 new pages since 29 Nov** (Tulips' haveli page and a2z's bridal-room page were the last additions).
+  - Web search (2 queries):
+    - No new media coverage for the 7 tracked competitors.
+    - Anayat has a Trustpilot profile (trustpilot.com/review/anayatevents.com).
+    - HJ Planners runs a self-published blogspot network, including "Top 10 Event Planners in Lahore" (April 2026).
+  - Directory review counts seen (lead-list aggregators, unverified): Tulips 4.8 · 199; Black Tie 4.9 · 196; a2z/HJ 4.7 · 173 (truncated name). Baraka 5.0 · 40.
+  - **Gap Baraka can realistically win:** still catering. "catering services lahore" gets 1,000 searches a month, none of the 7 tracked competitors ranks a dedicated catering page in our data, and Baraka's catering page is ready in PR #90. No new gap appeared this week.
+- **Execution, B1 part 2** (P1, top `ready` item):
+  - Branch `seo/content-2026-12-01` @ `d298d4d`, **draft PR #99**, stacked on #96.
+  - One descriptive in-content link from 4 posts whose text already describes the service:
+    - farmhouse → "wedding planning service in Lahore";
+    - venue guide and budget post → "Wedding Planner in Lahore";
+    - venue booking guide → "Event Management Company in Lahore".
+  - No copy or facts changed. Posts were skipped wherever the link would not be genuine (corporate posts already link `/services/corporate-events`).
+  - **Checks:** lint ✅, build ✅ (56 routes), sitemap ✅ (54 URLs). Rendered anchors were verified on all 4 pages, with H1s unchanged. Tracking guard clean.
+  - **Backlog:** B1 → in PR (#96 + #99). Changelog and task board (O21) updated.
+- **Blockers:**
+  - O4 bare domain.
+  - Release chain waiting on the owner: #90 → #93 → #96 → #99, and #97 (tracking).
+  - O10 prices, O2 reviews, O7 listings.
+- **Next:** Wed 2 Dec AEO ("best party planner in lahore"; PR #96 already adds a party-planner FAQ, so check it first to avoid duplication). Execution: the next `ready` item is B5 (event-management page).

@@ -11,14 +11,14 @@ Status values:
 - `measure`: released, measuring impact.
 - `done`
 
-Last updated: 30 Nov 2026.
+Last updated: 1 Dec 2026.
 
 ## P1: immediate
 
 | ID | Module | Item | Evidence (baseline) | Next action | Status |
 |---|---|---|---|---|---|
 | B0 | Technical | Bare domain 503 | Apex A records point to Framer (`ops/technical-issues.md` T1) | Owner: 2 DNS steps | owner (O4) |
-| B1 | Keywords | Move 12 cannibalised commercial keywords from `/` to their service pages | `data/keyword-tracker/2026-11-30.md`: 1/25 in the top 10, 12 ranked by `/` | Done so far: descriptive homepage anchors and money-page links (PR #96). Next: from each relevant blog post, add one contextual link with a descriptive anchor to `/services/wedding-planning` and `/services/event-management` (only where the post genuinely discusses it) | in PR (part 1) · ready (part 2) |
+| B1 | Keywords | Move 12 cannibalised commercial keywords from `/` to their service pages | `data/keyword-tracker/2026-11-30.md`: 1/25 in the top 10, 12 ranked by `/` | Done so far: descriptive homepage anchors and money-page links (PR #96). Part 2 (1 Dec, PR #99 `d298d4d`): in-content links from 4 posts whose text already describes the service (farmhouse, venue guide, budget → wedding-planning; venue booking → event-management). Measure the "ranked by the wrong page" count (12) at 14/28 days after release | in PR (part 1 #96 · part 2 #99) |
 | B2 | Keywords | "event planner in lahore" (880/mo) back into the top 10 | 9.8 → 12.1 (homepage) | Homepage title now leads with the phrase (PR #96). After release, measure 14/28 days | in PR |
 | B3 | Content | Catering page for "catering services lahore" (1,000/mo, 0 impressions) | Not visible | PR #90 · needs menu prices confirmed (O10) | in PR |
 | B4 | Conversion | GA4 `generate_lead` for WhatsApp, phone, email and form | GA4: calls unmeasured, WhatsApp only as outbound clicks | PR #97 · owner approval, then mark it as a key event | in PR (O18) |
