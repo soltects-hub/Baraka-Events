@@ -22,14 +22,14 @@ Last updated: 1 Dec 2026.
 | B2 | Keywords | "event planner in lahore" (880/mo) back into the top 10 | 9.8 → 12.1 (homepage) | Homepage title now leads with the phrase (PR #96). After release, measure 14/28 days | in PR |
 | B3 | Content | Catering page for "catering services lahore" (1,000/mo, 0 impressions) | Not visible | PR #90 · needs menu prices confirmed (O10) | in PR |
 | B4 | Conversion | GA4 `generate_lead` for WhatsApp, phone, email and form | GA4: calls unmeasured, WhatsApp only as outbound clicks | PR #97 · owner approval, then mark it as a key event | in PR (O18) |
-| B5 | Content | "event management company in lahore" (140/mo): service page at 49.2 | `/services/event-management` has 129 impressions at position 46.7 | Strengthen the page's answer-first opening and its internal links from corporate, wedding and blog pages; check the title against the query | ready |
+| B5 | Content | "event management company in lahore" (140/mo): service page at 49.2 | `/services/event-management` has 129 impressions at position 46.7; its queries include price-list/rates and contact-number intents | Done (1 Dec): the page content was already strong, so instead of a rewrite, two FAQs were added for its real query intents (price list → quoted against scope plus the existing catering range; contact number). Internal links from blogs are in #99. Measure the position at 14/28 days after release | in PR #100 |
 
 ## P2: growth
 
 | ID | Module | Item | Evidence (baseline) | Next action | Status |
 |---|---|---|---|---|---|
 | B6 | Technical | Mobile LCP 5.0–5.6 s (lab) | `ops/technical-issues.md` T13 | Measured performance pass: font loading (preload, `font-display`), CSS size, hero image `fetchpriority` and dimensions. Change only what Lighthouse shows moves LCP, on a branch | ready |
-| B7 | AEO | FAQPage schema for blog posts that have an FAQ section | Posts render FAQs as paragraphs (T10). Questions the posts already answer don't qualify for rich results | Template change in `BlogPost.tsx` for posts with a "FAQs:" heading, emitting FAQPage from the existing Q/A paragraphs. Code change, so it needs approval | ready (needs approval to release) |
+| B7 | AEO | FAQPage schema for blog posts that have an FAQ section | Posts rendered FAQs as paragraphs (T10) | Done (1 Dec): `src/lib/postFaqs.ts` + `BlogPost.tsx`. 12 posts emit FAQPage; 0 mismatches against visible text. Measure FAQ rich results in Search Console after release | in PR #100 (needs approval) |
 | B8 | Technical | External link check | Not crawled yet | Add an external-link HEAD check to `site-audit.mjs` (weekly) | ready |
 | B9 | AEO | Remaining unanswered questions with impressions | `data/aeo/2026-11-30.md`: pricing 4, corporate 4, birthday 3, venues 2, catering 1 | Map each to an existing page; answer with published facts only. Pricing questions largely exist already (matcher false negatives), so improve the matcher before writing | ready |
 | B10 | Local | Review acquisition | ChatGPT shows 5.0 · 40 reviews vs 58–199 for the planners ranked above | `execution/review-system.md` exists. Owner starts the routine (O2); the routine tracks counts weekly | owner (O2) |

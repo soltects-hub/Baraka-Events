@@ -13,7 +13,7 @@ Every issue has evidence, a status and an owner. Status: ✅ verified OK · 🔧
 | T7 | Soft-404s / non-200 pages | 0 non-200 across 53 sitemap URLs. Unknown paths return the NotFound page | ✅ | — |
 | T8 | Redirect chains | 54 redirects in `vercel.json`; no chains seen in the crawl (every sitemap URL answers 200 directly) | ✅ | — |
 | T9 | Titles and meta descriptions | 4 length issues (homepage title 61; two venue titles 61 and 67; Sumbal Chak description 167) | 🔧 PR #96 | Owner approval |
-| T10 | Schema | JSON-LD parses on every page. FAQPage on 16 pages; LocalBusiness, Service and BreadcrumbList on service pages. Blog FAQs render as paragraphs, so posts have no FAQPage | 📋 B7 | Template change, needs approval |
+| T10 | Schema | JSON-LD parses on every page. FAQPage on 16 pages; LocalBusiness, Service and BreadcrumbList on service pages. Blog FAQs render as paragraphs, so posts had no FAQPage. Fixed: 12 posts emit FAQPage from their visible FAQ sections | 🔧 PR #100 (B7) | Owner approval |
 | T11 | Mobile responsiveness | Catering page at 390 px: no horizontal scroll. Lighthouse mobile layout shift 0 on `/` and `/services/wedding-planning` | ✅ | — |
 | T12 | Broken internal links | Every internal link target in the crawl is a sitemap URL that returns 200. External links are not crawled yet | 📋 B8 | — |
 | T13 | Performance / Core Web Vitals | Lighthouse 12.6 mobile (lab, 30 Nov): `/` perf 66, LCP 5.6 s, FCP 4.5 s, CLS 0, TBT 60 ms; `/services/wedding-planning` perf 72, LCP 5.0 s, FCP 4.0 s, CLS 0, TBT 0. LCP element is the hero image. Render-blocking CSS ~0.3 s, ~48 KiB unused JS, two web fonts ~88 KiB. Server response 30 ms. PageSpeed API (field data) quota exhausted | 📋 B6 | Measured performance pass |
