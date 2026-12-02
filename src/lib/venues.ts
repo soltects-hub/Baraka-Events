@@ -52,7 +52,7 @@ export const venues: Venue[] = [
     facilities: ['8 banquet halls', 'In-house catering', 'AV & stage production', 'On-site parking'],
     description:
       'A hotel and banquet complex in Gulberg III with eight halls, from the 22,838 sq ft Grand Ballroom down to the smaller Imperial Hall. Publicly listed as hosting weddings, corporate functions and private events.',
-    seoTitle: 'The Nishat Hotel Gulberg — Lahore Venue Guide | Baraka Events',
+    seoTitle: 'The Nishat Hotel Gulberg — Venue Guide | Baraka Events',
     seoDescription:
       "Public venue information for The Nishat Hotel Gulberg — halls, capacity and facilities, as part of Baraka Events' independently compiled Lahore venue guide.",
     relatedServices: ['wedding-planning', 'corporate-events', 'event-management'],
@@ -71,7 +71,7 @@ export const venues: Venue[] = [
     facilities: ['3 marquees', '3 indoor halls', 'Bridal suite', 'On-site parking', 'Golf course grounds'],
     description:
       'A golf course and events complex on Canal Bank Road with three marquees — Bab-al-Shams, Silverbells and Sungate — plus three indoor halls and outdoor lawn space scaling from an intimate gathering to several thousand guests. Publicly documented as one of Lahore’s longer-established wedding and corporate-gala venues.',
-    seoTitle: 'Royal Palm Golf & Country Club — Lahore Venue Guide | Baraka Events',
+    seoTitle: 'Royal Palm Golf & Country Club Lahore — Venue Guide',
     seoDescription:
       "Public venue information for Royal Palm Golf & Country Club — marquees, halls and capacity, as part of Baraka Events' independently compiled Lahore venue guide.",
     relatedServices: ['wedding-planning', 'corporate-events'],
@@ -109,7 +109,7 @@ export const venues: Venue[] = [
       'A farmhouse on Raiwind Road built around a nine-kanal landscaped lawn, with an indoor lounge, wooden deck, courtyard and orange orchard. Publicly listed for weddings, birthdays and intimate gatherings, with a bridal suite and full kitchen on site.',
     seoTitle: 'Sumbal Chak Farmhouse — Lahore Venue Guide | Baraka Events',
     seoDescription:
-      "Public venue information for Sumbal Chak Farmhouse on Raiwind Road — lawn capacity and facilities, as part of Baraka Events' independently compiled Lahore venue guide.",
+      "Sumbal Chak Farmhouse on Raiwind Road: lawn capacity and facilities, from Baraka Events' independently compiled Lahore venue guide.",
     relatedServices: ['wedding-planning', 'birthday-events', 'event-decoration'],
     relatedPosts: ['farmhouse-wedding-raiwind-road-lahore', 'outdoor-garden-wedding-lahore-guide'],
     images: [],

@@ -80,14 +80,16 @@ const sprint1Lastmod = '2026-11-24';
 const aeoLastmod = '2026-11-25';
 // 2026-11-26 content pass: new /services/catering-services page (facts from src/lib/foodMenu.ts) and a walima related-service link.
 const contentLastmod = '2026-11-26';
+// 2026-11-30 keyword pass: homepage title and descriptive service anchors in the About copy.
+const keywordPassLastmod = '2026-11-30';
 const SERVICE_LASTMOD_OVERRIDES: Record<string, string> = {
   'catering-services': contentLastmod,
   'event-management': aeoLastmod,
-  'corporate-events': aeoLastmod,
+  'corporate-events': keywordPassLastmod,
   'wedding-planning': sprint1Lastmod,
   'mehndi-events': aeoLastmod,
   'event-decoration': aeoLastmod,
-  'birthday-events': aeoLastmod,
+  'birthday-events': keywordPassLastmod,
   'nikkah-events': aeoLastmod,
   'barat-events': aeoLastmod,
   'walima-events': contentLastmod,
@@ -110,7 +112,7 @@ const EDITED_SERVICE_SLUGS = new Set([
 ]);
 
 const staticRoutes: SitemapUrl[] = [
-  { path: routes.home, changefreq: 'weekly', priority: '1.0', lastmod: sprint1Lastmod },
+  { path: routes.home, changefreq: 'weekly', priority: '1.0', lastmod: keywordPassLastmod },
   { path: routes.experiences, changefreq: 'weekly', priority: '0.9', lastmod: claimsPassLastmod },
   { path: routes.about, changefreq: 'monthly', priority: '0.8', lastmod: aboutPassLastmod },
   { path: routes.portfolio, changefreq: 'weekly', priority: '0.8', lastmod: seoPassLastmod },

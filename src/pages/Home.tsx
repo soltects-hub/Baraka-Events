@@ -47,7 +47,7 @@ export default function Home() {
   const { hash } = useLocation();
 
   useSEO({
-    title: 'Baraka Events Lahore — Best Event Planner for Luxury Weddings',
+    title: 'Event Planner in Lahore for Luxury Weddings | Baraka Events',
     description:
       'Baraka Events Lahore — the best event planner in Lahore for luxury weddings, corporate events, decor services and venue booking, based in Gulberg III.',
     canonical: routes.home,
