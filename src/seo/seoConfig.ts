@@ -19,6 +19,19 @@ export const seoConfig = {
   },
   organization: {
     name: 'Baraka Events',
+    alternateName: ['Baraka Events Lahore'],
+    // Visible on the site in the "Which areas of Lahore do you work in?" FAQ (src/lib/faqs.ts).
+    areaServed: [
+      'Lahore',
+      'Gulberg',
+      'DHA Lahore',
+      'Model Town',
+      'Johar Town',
+      'Bahria Town Lahore',
+      'Lahore Cantt',
+      'Valencia Town',
+      'Lake City Lahore',
+    ],
     url: 'https://www.barakaevents.com',
     logo: 'https://www.barakaevents.com/web-app-manifest-512x512.png',
     address: {

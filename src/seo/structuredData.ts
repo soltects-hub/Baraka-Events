@@ -4,6 +4,7 @@
  */
 
 import { seoConfig } from './seoConfig';
+import { services } from '../lib/services';
 
 function absoluteUrl(url: string): string {
   if (/^https?:\/\//i.test(url)) return url;
@@ -24,6 +25,9 @@ export function generateOrganizationSchema() {
     '@type': 'LocalBusiness',
     '@id': ORGANIZATION_ID,
     name: seoConfig.organization.name,
+    // Disambiguates the brand from similarly named businesses outside Lahore
+    // (Search Console shows "al baraka events" searches for a Sheikhupura hall).
+    alternateName: seoConfig.organization.alternateName,
     url: seoConfig.organization.url,
     logo: seoConfig.organization.logo,
     description: seoConfig.site.description,
@@ -59,17 +63,25 @@ export function generateOrganizationSchema() {
       opens: seoConfig.organization.openingHours.opens,
       closes: seoConfig.organization.openingHours.closes,
     },
-    // Matches the areas already named in the site's own "Where We Work"
-    // content (ExperiencesPage) — not a claim beyond what's published.
-    areaServed: [
-      'Lahore',
-      'Gulberg',
-      'DHA Lahore',
-      'Model Town',
-      'Johar Town',
-      'Bahria Town Lahore',
-      'Lahore Cantt',
-    ],
+    // The areas named in the site's own "Where We Work" content (ExperiencesPage)
+    // and the "Which areas of Lahore do you work in?" FAQ, plus Valencia and
+    // Lake City, which the owner confirmed as service areas on 2 Dec 2026.
+    areaServed: seoConfig.organization.areaServed,
+    // The services this business offers, one per published service page, so
+    // search and answer engines can read the full range from the entity itself.
+    knowsAbout: services.map((s) => s.title),
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Event planning services in Lahore',
+      itemListElement: services.map((s) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: s.title,
+          url: absoluteUrl(`/services/${s.slug}`),
+        },
+      })),
+    },
     contactPoint: {
       '@type': 'ContactPoint',
       telephone: seoConfig.organization.contact.telephone,
