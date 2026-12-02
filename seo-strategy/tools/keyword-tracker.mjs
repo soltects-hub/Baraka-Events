@@ -34,6 +34,16 @@ export const PLAN = [
   ['Decor', 'event decoration lahore', '/services/event-decoration'],
   ['Venues', 'wedding venues in lahore', '/blog/top-wedding-venues-lahore-2025'],
   ['Venues', 'venues in lahore', '/venues'],
+  // Added 2 Dec 2026 (owner's priority list): wedding functions and area searches.
+  ['Wedding planner', 'wedding event management lahore', '/services/wedding-planning'],
+  ['Wedding functions', 'mehndi event planner lahore', '/services/mehndi-events'],
+  ['Wedding functions', 'mehndi planner in lahore', '/services/mehndi-events'],
+  ['Wedding functions', 'barat event planner lahore', '/services/barat-events'],
+  ['Wedding functions', 'baraat planner in lahore', '/services/barat-events'],
+  ['Wedding functions', 'walima event planner lahore', '/services/walima-events'],
+  ['Wedding functions', 'walima planner in lahore', '/services/walima-events'],
+  ['Areas', 'event planner in dha lahore', '/'],
+  ['Areas', 'event planner bahria town lahore', '/'],
 ];
 const BASELINE = '2026-11-24';
 

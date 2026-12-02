@@ -455,3 +455,18 @@ Fired by the one-shot scheduled task "Baraka Events — scheduled E2E test" at 1
   - O23 event types / bridal.
   - O10 prices, O2 reviews, O7 listings.
 - **Next:** Thu 3 Dec GEO (5 tracker queries + brand query; B12 waits for B0). Execution: the next non-owner `ready` item is B14 (authority prospects, weekly).
+
+### 2 Dec 2026 — interactive session (owner: "SEO, AEO, GEO, LLMO priority")
+- **Design work paused** at the owner's request: PRs #103 (logo) and #104 (navbar) stay drafts; the light-theme branch was never pushed.
+- **Reviewed:** the release chain #90 → #93 → #96 → #99 → #100. All drafts, all mergeable ("clean") on GitHub. None of the SEO work since 24 Nov is live, which is the biggest single blocker.
+- **Search Console (28 days):** 33 clicks, 3,677 impressions, position 21.7; 1 of 25 commercial keywords in the top 10.
+- **Checked, already done (no rework):**
+  - service titles match the target keywords (wedding, event management, mehndi, barat, walima, birthday, catering);
+  - areas served (7) are in the schema and in a visible FAQ.
+  - Corporate page: "corporate event planner lahore" has 0 searches in Keyword Planner, so its "management company" title stays.
+- **Executed, PR #105** (`seo/entity-llmo-2026-12-02`, stacked on #100):
+  - entity markup: alternateName, services OfferCatalog;
+  - Valencia and Lake City in the schema and the visible FAQ;
+  - build-generated `/llms.txt` without prices or hours.
+  - Checks: lint ✅, build ✅ (56 routes), sitemap ✅ (54); exactly one LocalBusiness per page.
+- **Tracker:** +9 owner-priority keywords. Baseline 2 Dec: 0 impressions each.

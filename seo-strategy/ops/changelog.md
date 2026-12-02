@@ -2,6 +2,9 @@
 
 Newest first. One line per shipped or prepared change: date · what · where (branch/PR) · status.
 
+- 2026-12-02 · GEO/LLMO entity markup (alternateName, services OfferCatalog, Valencia and Lake City) + build-generated /llms.txt · `seo/entity-llmo-2026-12-02` · draft PR #105 (stacked on #100) · awaiting approval
+- 2026-12-02 · Keyword tracker: +9 owner-priority keywords (wedding event management, mehndi/barat/walima planner, DHA/Bahria Town); baseline 0 impressions each · `tools/keyword-tracker.mjs` · live in the routine
+- 2026-12-02 · Owner paused design work: logo PR #103 (and its comparison branch) and navbar PR #104 left as drafts; light-theme branch not pushed · —
 - 2026-12-02 · Weekly external-link check in `tools/site-audit.mjs` (B8): first run 14 URLs, 0 broken, 2 bot-blocked, 1 unverified · docs branch · live in the routine (Sundays)
 - 2026-12-01 · **RELEASED** GA4 lead tracking (PR #97 → `ad80363`) and mobile one-tap WhatsApp + call button (PR #101 → `61aea24`); production deploy success 10:11 UTC; 23/23 live checks · main · live, measuring
 - 2026-12-01 · Found during release: contact form has no Formspree endpoint in production (pre-existing, O25); GA4 counts page_view/session_start/first_visit/user_engagement as key events (O26) · owner
