@@ -50,7 +50,7 @@ export const faqs: Faq[] = [
   },
   {
     q: 'Which areas of Lahore do you work in?',
-    a: 'All of Lahore, including Gulberg, DHA, Model Town, Johar Town, Bahria Town, Cantt and the Walled City. Our office is in Gulberg III, and we regularly build for venues across every part of the city.',
+    a: 'All of Lahore, including Gulberg, DHA, Model Town, Johar Town, Bahria Town, Cantt, Valencia, Lake City and the Walled City. Our office is in Gulberg III, and we regularly build for venues across every part of the city.',
     related: [{ text: 'Event planning services across Lahore', to: '/services' }],
   },
   {
