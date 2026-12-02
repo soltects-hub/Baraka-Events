@@ -439,7 +439,7 @@ Fired by the one-shot scheduled task "Baraka Events — scheduled E2E test" at 1
   - "per head catering price wedding in lahore": already answered ("per head" appears 6× on the service pages and 4× in posts); a matcher miss.
   - "best launch event planner in lahore": launches are already covered on the corporate page (7 mentions); a matcher miss.
   - "best pop-up / cultural / exhibition / networking / virtual / sports … event planner": the site never names these services. Writing them would invent services, so they wait on O23.
-  - "best bridal event planner in lahore" (5 impressions, 69.6): "bridal shower" appears nowhere on the site. It needs owner confirmation, so it was added to O23.
+  - "best bridal event planner in lahore" (5 impressions, 69.6): "bridal shower" appears nowhere on the site. It needs owner confirmation, and O23 already asks about bridal showers.
   - Mehndi/nikah definition questions have no impressions and are low value for a planner.
   - **Decision:** no `seo/aeo-2026-12-02` branch today. Nothing answerable and valuable is left without new facts (quality first).
 - **Execution, B8 external-link check** (P2, top `ready` item that isn't owner-blocked):
