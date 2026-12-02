@@ -11,7 +11,7 @@ Status values:
 - `measure`: released, measuring impact.
 - `done`
 
-Last updated: 1 Dec 2026.
+Last updated: 2 Dec 2026.
 
 ## P1: immediate
 
@@ -30,7 +30,7 @@ Last updated: 1 Dec 2026.
 |---|---|---|---|---|---|
 | B6 | Technical | Mobile LCP 5.0–5.6 s (lab) | `ops/technical-issues.md` T13 (diagnosis 1 Dec: render delay 4.7 s; JS re-render ~0.8 s; first-paint CPU from 2,076 DOM nodes + 100 KB CSS) | No safe one-line fix: the image path is already optimised. Options, largest first: (a) `hydrateRoot` instead of `createRoot` (~0.8 s lab; needs prerender to match mobile/desktop variants, risk of hydration mismatch); (b) inline critical CSS and defer the rest (FCP); (c) lazy-render below-the-fold homepage sections to cut the initial DOM. Each changes rendering, so the owner decides before work starts. Get field data (CrUX/PSI) first: lab LCP may overstate the real-user problem (unthrottled LCP 0.74 s) | owner (decide) |
 | B7 | AEO | FAQPage schema for blog posts that have an FAQ section | Posts rendered FAQs as paragraphs (T10) | Done (1 Dec): `src/lib/postFaqs.ts` + `BlogPost.tsx`. 12 posts emit FAQPage; 0 mismatches against visible text. Measure FAQ rich results in Search Console after release | in PR #100 (needs approval) |
-| B8 | Technical | External link check | Not crawled yet | Add an external-link HEAD check to `site-audit.mjs` (weekly) | ready |
+| B8 | Technical | External link check | Not crawled before 2 Dec | Done (2 Dec): `site-audit.mjs` checks every unique external link on Sundays (or with `GROWTH_EXTERNAL_LINKS=1`), HEAD then GET, and separates broken (404/410/5xx/network) from bot-blocked (401/403/429/999) and client-limited. First run: 14 URLs, 0 broken, 2 blocked, 1 unverified (`data/site-audit/2026-12-02.md`, T12) | done |
 | B9 | AEO | Remaining unanswered questions with impressions | `data/aeo/2026-12-01.md` (improved matcher) | Done (1 Dec): matcher fixed (synonyms cost/charges/price, planner/organizer/company, venue/hall, party/birthday; plural folding; off-market filter for other countries and "start a business" queries). Every pricing, catering, venue, seminar and party question with impressions maps to an existing answer. Real gaps left: "best [type] event planner in lahore" for types the site never names (pop-up 31, cultural 15 at position 6.1, exhibition, networking, virtual, sports). Writing them would invent services, so they wait for owner confirmation (O23). Launch/hybrid already have content on the corporate page | owner (O23) |
 | B10 | Local | Review acquisition | ChatGPT shows 5.0 · 40 reviews vs 58–199 for the planners ranked above | `execution/review-system.md` exists. Owner starts the routine (O2); the routine tracks counts weekly | owner (O2) |
 | B11 | Local | Citations: Shadiyana décor and catering, Bing Places, Apple Business Connect | Shadiyana cited in 3/5 Claude answers; Baraka not listed | Submission packs are ready (`sprint-2/1-directory-listings.md`). Owner submits (O7) | owner (O7) |

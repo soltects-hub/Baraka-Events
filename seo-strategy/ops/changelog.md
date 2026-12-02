@@ -2,6 +2,7 @@
 
 Newest first. One line per shipped or prepared change: date · what · where (branch/PR) · status.
 
+- 2026-12-02 · Weekly external-link check in `tools/site-audit.mjs` (B8): first run 14 URLs, 0 broken, 2 bot-blocked, 1 unverified · docs branch · live in the routine (Sundays)
 - 2026-12-01 · **RELEASED** GA4 lead tracking (PR #97 → `ad80363`) and mobile one-tap WhatsApp + call button (PR #101 → `61aea24`); production deploy success 10:11 UTC; 23/23 live checks · main · live, measuring
 - 2026-12-01 · Found during release: contact form has no Formspree endpoint in production (pre-existing, O25); GA4 counts page_view/session_start/first_visit/user_engagement as key events (O26) · owner
 - 2026-12-01 · Owner approved O18 + O24: tracking hardened (dedupe, placement, docs) in PR #97 `8423e51`; mobile one-tap WhatsApp + call button in draft PR #101 (stacked on #97); 35/35 Playwright checks · awaiting merge by owner

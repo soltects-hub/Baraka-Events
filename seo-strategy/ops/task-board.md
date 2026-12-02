@@ -50,5 +50,5 @@ Updated: 1 Dec 2026. Status: ✅ done · 🔄 in progress · ⏳ waiting on owne
 - ✅ Sun 29 Nov: first weekly report `ops/weekly-reports/2026-11-29.md` (email not sent: no Gmail tool). Scores: SEO 32, GEO 23 (see score-history.csv).
 - ✅ Mon 30 Nov (SEO): done. "event planner lahore" 17.8; "event planner in lahore" fell to 12.1; `/` beats `/services/event-management` on 3 event-management queries.
 - ✅ Tue 1 Dec (competitors): 0 new competitor pages; Keyword Planner refreshed; B1 part 2 → draft PR #99.
-- Wed 2 Dec (AEO): answer "best party planner in lahore" (10 impressions, 22.8).
+- ✅ Wed 2 Dec (AEO): 0 new questions; every question with impressions is answered or waits on O23 (no content invented). B8 external-link check done.
 - Sat 5 Dec (content): `/services/event-management` focus on "event management company in Lahore" (H1, intro, internal links).

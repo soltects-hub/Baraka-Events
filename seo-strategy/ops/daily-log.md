@@ -421,3 +421,37 @@ Fired by the one-shot scheduled task "Baraka Events — scheduled E2E test" at 1
   - New snapshot: 140 questions, 45 unanswered. Every pricing, catering, venue, seminar and party question with impressions now maps to an existing answer.
   - Real gap: event types the site never names (pop-up 31 impressions, cultural 15 at position 6.1, etc.) → owner confirmation **O23**. No content was invented.
 - **Next:** P2 authority prep (directory and citation research, verified only), then P4 conversion review.
+
+
+## 2026-12-02 (Wed) — AEO + execution B8 (scheduled run)
+
+- **Task:** Wednesday AEO mission, then EXECUTION. Ran in the home session from the 08:58 PKT scheduled task. Docs branch at start: `438ddfc` (it included the 1 Dec interactive releases: #97 `ad80363` and #101 `61aea24`, now live, plus #100 in draft).
+- **Collectors: OK** (seo, keywords, site-audit, analytics, aeo).
+  - **GA4** (`raw-2026-12-02.json`):
+    - First day with **`generate_lead`: 9 events, all "Direct"**.
+    - On the same day, Direct wa.me went 1 → 5 and Direct form_start 0 → 3.
+    - `ops/lead-tracking.md` records that the release was verified with live hits on 1 Dec, so **these are likely verification events, not customer leads**. They are not counted. The 2-week lead baseline starts 2 Dec.
+    - Otherwise: 145 human sessions, 25 WhatsApp clicks, 4 form starts.
+  - **Search Console** `seo-report/2026-12-01`: 33 clicks, 3,677 impressions, position 21.7; 7 cannibalised queries (was 6).
+  - **Keyword tracker:** 1/25 in the top 10; 12 ranked by the wrong page (no change; nothing new is live).
+  - **Bare domain** still 503.
+- **AEO (measured):** 139 real questions (70 autocomplete, 74 Search Console), 45 unanswered, **0 new since 1 Dec**. Checked against the newest branch (`seo/aeo-2026-12-01`):
+  - "per head catering price wedding in lahore": already answered ("per head" appears 6× on the service pages and 4× in posts); a matcher miss.
+  - "best launch event planner in lahore": launches are already covered on the corporate page (7 mentions); a matcher miss.
+  - "best pop-up / cultural / exhibition / networking / virtual / sports … event planner": the site never names these services. Writing them would invent services, so they wait on O23.
+  - "best bridal event planner in lahore" (5 impressions, 69.6): "bridal shower" appears nowhere on the site. It needs owner confirmation, so it was added to O23.
+  - Mehndi/nikah definition questions have no impressions and are low value for a planner.
+  - **Decision:** no `seo/aeo-2026-12-02` branch today. Nothing answerable and valuable is left without new facts (quality first).
+- **Execution, B8 external-link check** (P2, top `ready` item that isn't owner-blocked):
+  - `tools/site-audit.mjs` now checks every unique external link on Sundays (or with `GROWTH_EXTERNAL_LINKS=1`): HEAD, then GET when HEAD is refused.
+  - It separates broken (404/410/5xx/network) from bot-blocked (401/403/429/999) and from unverified (a client-side limit such as a Node header-size overflow).
+  - **First run (2 Dec):** 14 URLs, **0 broken**. Blocked: `aqi.punjab.gov.pk/lahore` 403 (linked from 4 blog posts; curl from the cloud also gets 403) and Instagram 429. Unverified: the YouTube profile (curl returns 200).
+  - Files: `data/site-audit/2026-12-02.*`, T12 updated, backlog B8 → done, changelog, tools README.
+  - This is a docs-branch tool change, not a website change.
+- **Blockers:**
+  - O4 bare domain.
+  - Release chain: #90 → #93 → #96 → #99 → #100.
+  - O25: the contact form has no Formspree endpoint, so form enquiries are not delivered (from the 1 Dec release record).
+  - O23 event types / bridal.
+  - O10 prices, O2 reviews, O7 listings.
+- **Next:** Thu 3 Dec GEO (5 tracker queries + brand query; B12 waits for B0). Execution: the next non-owner `ready` item is B14 (authority prospects, weekly).

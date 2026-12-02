@@ -5,7 +5,7 @@ Dependency-free Node scripts (Node ≥ 20) that the daily routine runs. Each wri
 | Module | Script | Data source | Days |
 |---|---|---|---|
 | seo | `seo-insights.mjs` | `origin/seo-report/*` (repo Action, Search Console service account) | daily |
-| site-audit | `site-audit.mjs` | Live crawl of the sitemap: technical SEO, lead paths (WhatsApp, tel, form), NAP | daily |
+| site-audit | `site-audit.mjs` | Live crawl of the sitemap: technical SEO, lead paths (WhatsApp, tel, form), NAP; external-link check on Sundays (or `GROWTH_EXTERNAL_LINKS=1`) | daily |
 | analytics | `analytics-summary.mjs` | GA4 + Keyword Planner results saved by the routine through AdvisorPPC | daily |
 | competitors | `competitors.mjs` | Competitor sitemaps and homepages, diffed against the last snapshot | Tue, Sun |
 | aeo | `aeo-questions.mjs` | Google Autocomplete (PK) + Search Console question queries, checked against site FAQs and headings | Wed, Sun |
