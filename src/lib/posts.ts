@@ -625,7 +625,7 @@ export const posts: Post[] = [
       { p: 'How many guests can a Raiwind Road farmhouse hold? It varies by property, but the open lawns typically accommodate guest lists well beyond what a comparable indoor hall could seat, which is the main reason large baraats and walimas book them.' },
       { p: 'Is a farmhouse only suitable for outdoor functions? No — most are booked with a full tent or marquee structure built over the lawn, which effectively creates a covered, climate-controlled indoor space for the event.' },
       {
-        p: 'Can Baraka Events plan a farmhouse wedding end-to-end, not just decorate it? Yes — venue selection, the tenting and structure plan, vendor logistics and day-of coordination are all part of our wedding planning service, whether the venue is a city hall or a Raiwind Road lawn.',
+        p: 'Can Baraka Events plan a farmhouse wedding end-to-end, not just decorate it? Yes — venue selection, the tenting and structure plan, vendor logistics and day-of coordination are all part of our [wedding planning service in Lahore](/services/wedding-planning), whether the venue is a city hall or a Raiwind Road lawn.',
         related: [{ text: 'Baraka Events Venue Booking: How the Process Actually Works', slug: 'baraka-events-venue-booking-guide' }],
       },
       { p: 'A farmhouse on Raiwind Road buys you space no city hall can match — the planning simply has to account for everything that space doesn’t come with built in.' },
@@ -666,7 +666,10 @@ export const posts: Post[] = [
       { p: 'Is an outdoor garden venue a safe choice for a Lahore wedding? Yes for heat and monsoon risk, from October through March, with one caveat: smog season (October to February) means an indoor fallback is worth confirming even in the cool months. Outside October to March, an outdoor venue needs a real covered and cooled fallback plan, not an assumption that the weather will cooperate.' },
       {
         p: 'Can Baraka Events help us choose and book a venue, not just decorate it? Yes — venue selection and booking is one of our core services, and we shortlist venues against your actual guest count, budget and season before a single tour happens.',
-        related: [{ text: 'Baraka Events Venue Booking: How the Process Actually Works', slug: 'baraka-events-venue-booking-guide' }],
+        related: [
+          { text: 'Baraka Events Venue Booking: How the Process Actually Works', slug: 'baraka-events-venue-booking-guide' },
+          { text: 'Wedding Planner in Lahore', to: '/services/wedding-planning' },
+        ],
       },
       { p: 'Chosen in this order — guest list, season, venue type, real budget, logistics — the venue stops being the first decision that constrains every other one, and becomes the last piece that fits everything else you have already planned.' },
     ],
@@ -886,7 +889,10 @@ export const posts: Post[] = [
       { p: 'Popular dates at the venues families ask about most are taken well ahead of the season, so booking early widens your choice of venue and date.' },
       {
         p: 'Whether the goal is a marquee in Bahria Town or a restored haveli in the Androon Shehr, Baraka Events venue booking turns a stressful, information-poor search into a short, well-informed decision.',
-        related: [{ text: 'How to Choose the Perfect Wedding Venue in Lahore: A Complete Guide', slug: 'how-to-choose-wedding-venue-lahore-guide' }],
+        related: [
+          { text: 'How to Choose the Perfect Wedding Venue in Lahore: A Complete Guide', slug: 'how-to-choose-wedding-venue-lahore-guide' },
+          { text: 'Event Management Company in Lahore', to: '/services/event-management' },
+        ],
       },
     ],
   },
@@ -1125,7 +1131,10 @@ export const posts: Post[] = [
       { h: 'The Baraka proposal' },
       {
         p: 'Every engagement begins with a line-item proposal \u2014 every rupee visible, every alternative priced. No surprises is our policy.',
-        related: [{ text: 'What Event Planning in Lahore Costs, and How to Spend Less', slug: 'event-planning-cost-budget-lahore' }],
+        related: [
+          { text: 'What Event Planning in Lahore Costs, and How to Spend Less', slug: 'event-planning-cost-budget-lahore' },
+          { text: 'Wedding Planner in Lahore', to: '/services/wedding-planning' },
+        ],
       },
     ],
   },
