@@ -6,6 +6,7 @@ import { getService } from '../lib/services';
 import { postServiceLinks } from '../lib/postService';
 import { postSeoTitles } from '../lib/postSeoTitles';
 import { postSeoDescriptions } from '../lib/postSeoDescriptions';
+import { extractPostFaqs } from '../lib/postFaqs';
 import { galleryImgProps, GALLERY_SIZES } from '../lib/galleryImages';
 import MagneticButton from '../components/MagneticButton';
 import { useSectionNav } from '../lib/useSectionNav';
@@ -15,6 +16,7 @@ import {
   routes,
   generateArticleSchema,
   generateBreadcrumbSchema,
+  generateFAQSchema,
   applyStructuredData,
   composeSchemaGraph,
 } from '../seo';
@@ -103,6 +105,11 @@ export default function BlogPost() {
           { name: 'Blog', url: `${seoConfig.site.url}${routes.blog}` },
           { name: post.title, url: `${seoConfig.site.url}${routes.blogPost(post.slug)}` },
         ]),
+        // FAQPage from the post's visible "FAQs: …" section (lib/postFaqs.ts).
+        ...(() => {
+          const faqs = extractPostFaqs(post.blocks);
+          return faqs.length >= 2 ? [generateFAQSchema(faqs)] : [];
+        })(),
       ])
     );
   }, [post]);

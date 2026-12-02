@@ -82,9 +82,11 @@ const aeoLastmod = '2026-11-25';
 const contentLastmod = '2026-11-26';
 // 2026-11-30 keyword pass: homepage title and descriptive service anchors in the About copy.
 const keywordPassLastmod = '2026-11-30';
+// 2026-12-01 AEO pass: event-management price-list and contact FAQs.
+const aeoDec1Lastmod = '2026-12-01';
 const SERVICE_LASTMOD_OVERRIDES: Record<string, string> = {
   'catering-services': contentLastmod,
-  'event-management': aeoLastmod,
+  'event-management': aeoDec1Lastmod,
   'corporate-events': keywordPassLastmod,
   'wedding-planning': sprint1Lastmod,
   'mehndi-events': aeoLastmod,
