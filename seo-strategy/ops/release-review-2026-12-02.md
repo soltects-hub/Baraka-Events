@@ -32,3 +32,20 @@ Method:
 3. **Homepage title (#96):** the brand stays in the title, so a short-term wobble for "baraka events" (position 3.0) is possible but unlikely.
 4. **`/index.html` 301:** standard for Vercel (redirects only match the request path). Check `curl -I https://www.barakaevents.com/index.html` after deploy.
 5. **Independent of the chain:** the contact form will not deliver enquiries until production is redeployed with the Formspree variable (O25).
+
+## Release candidate (prepared 2 Dec, awaiting owner deployment approval)
+- **Branch:** `release/seo-2026-12-02` @ `3430750` = `main` @ `61aea24` (contains #97 `ad80363` and #101 `61aea24`) plus six merge commits:
+  - #90 `5e773e3`
+  - #93 `710dd36`
+  - #96 `5beac04`
+  - #99 `af3be23`
+  - #100 `55b0d9c`
+  - #105 `3430750`
+- **Draft PR #106** (do not merge), used for the preview: https://baraka-events-git-release-seo-20-da743b-soltects-5111s-projects.vercel.app. Vercel deployment 8233663119 (Preview, success, built from `3430750`).
+- **Checks after every merge:** lint ✅, build ✅ (56 routes), sitemap ✅ (54 URLs) (`release-steps.txt`).
+- **Final build:**
+  - Metadata diff vs `main`: canonical, robots and og:url unchanged; +1 page (`/services/catering-services`).
+  - Lead and form suite 35/35 (`cta-release.txt`).
+  - Each PR head included once (11 unique commits). Tree identical to the combined build reviewed earlier.
+- **Production is unchanged:** `61aea24`, deployed 1 Dec 10:11 UTC.
+- **Live contact form:** cannot be delivery-tested yet. Production still has no Formspree endpoint in its build ("VITE_FORMSPREE_ENDPOINT is not set"). Deploying this release rebuilds production with the current Vercel variables; a real labelled test submission follows, for the owner to confirm in Formspree.
