@@ -37,7 +37,7 @@ export default function Footer() {
               onClick={(e) => { e.preventDefault(); go('/'); }}
               className="inline-flex items-center gap-4"
             >
-              <img src="/media/logo.png" alt="Baraka Events logo" className="h-14 w-auto" loading="lazy" />
+              <img src="/media/logo-baraka.png" alt="Baraka Events logo" className="h-14 w-auto" loading="lazy" />
               <span className="font-display text-3xl tracking-[0.18em] text-cream">
                 BARAKA<span className="text-champagne">.</span>
               </span>

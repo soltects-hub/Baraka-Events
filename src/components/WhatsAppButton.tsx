@@ -88,7 +88,7 @@ export default function WhatsAppButton() {
                 &#10005;
               </button>
               <div className="flex items-center gap-3 pr-6">
-                <img src="/media/logo.png" alt="" aria-hidden className="h-9 w-9 shrink-0 rounded-full bg-champagne/5 object-contain p-1" />
+                <img src="/media/logo-baraka.png" alt="" aria-hidden className="h-9 w-9 shrink-0 rounded-full bg-champagne/5 object-contain p-1" />
                 <div>
                   <p className="font-display text-sm tracking-[0.08em] text-cream">Baraka Events</p>
                   <p className="text-[11px] font-light text-mist">Typically replies within minutes</p>
