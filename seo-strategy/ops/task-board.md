@@ -15,7 +15,7 @@ Updated: 1 Dec 2026. Status: ✅ done · 🔄 in progress · ⏳ waiting on owne
 | O7 | Approve **directory listings** (Shadiyana Décor + Catering, Bing, Apple, Clutch) | Citations AI already reads | 📋 `sprint-2/1-directory-listings.md` |
 | O8 | Approve **outreach** #1–#10, one at a time | Third-party mentions | 📋 `sprint-2/3-authority-outreach.md` |
 | O9 | Answer the **7 case-study questions** (mehndi set) | Proof content | ⏳ `sprint-2/4-case-studies.md` |
-| O10 | Reconfirm **menu prices** Rs. 2,200–6,700 per person | Used in the cost guide, walima FAQ, listings | ⏳ |
+| O10 | ~~Reconfirm menu prices Rs. 2,200–6,700 per person~~ | **Owner confirmed accurate and approved for publication, 2 Dec 2026** | ✅ |
 | O11 | Apply the **Business Profile package** | Category, services, description, photos, posts | 📋 `sprint-2/5-gbp-package.md` |
 | O12 | Re-authorise **Vercel** (Gmail sending is optional now: the Sunday email notification carries the report) | Preview testing | ⏳ |
 | O13 | Manual AI tests from Lahore: Gemini, Perplexity, AI Overviews | Untestable from the cloud | ⏳ `sprint-2/6-ai-visibility-method.md` |

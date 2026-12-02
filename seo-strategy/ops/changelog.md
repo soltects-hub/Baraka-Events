@@ -2,6 +2,7 @@
 
 Newest first. One line per shipped or prepared change: date · what · where (branch/PR) · status.
 
+- 2026-12-02 · O10 closed: owner confirmed catering range Rs. 2,200–6,700 per person for publication · — · confirmed
 - 2026-12-02 · GEO/LLMO entity markup (alternateName, services OfferCatalog, Valencia and Lake City) + build-generated /llms.txt · `seo/entity-llmo-2026-12-02` · draft PR #105 (stacked on #100) · awaiting approval
 - 2026-12-02 · Keyword tracker: +9 owner-priority keywords (wedding event management, mehndi/barat/walima planner, DHA/Bahria Town); baseline 0 impressions each · `tools/keyword-tracker.mjs` · live in the routine
 - 2026-12-02 · Owner paused design work: logo PR #103 (and its comparison branch) and navbar PR #104 left as drafts; light-theme branch not pushed · —
