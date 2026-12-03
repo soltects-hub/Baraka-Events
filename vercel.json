@@ -338,6 +338,10 @@
     {
       "source": "/vendors/:slug",
       "destination": "/vendors/:slug.html"
+    },
+    {
+      "source": "/celebration-edit-2027",
+      "destination": "/celebration-edit-2027.html"
     }
   ],
   "headers": [

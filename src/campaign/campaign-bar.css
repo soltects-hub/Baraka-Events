@@ -1,0 +1,88 @@
+/* THE 2027 CELEBRATION EDIT — announcement bar (in the main bundle so the
+   prerendered page paints it at its final size: no layout shift). */
+
+@property --promo-h {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+/* --promo-h is the bar's height while it is on the page. The navbar reads it
+   to sit just below the bar until the visitor scrolls (Navbar.tsx). */
+html { --promo-h: 0px; transition: --promo-h 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+html:has(#promo-bar) { --promo-h: 48px; }
+@media (min-width: 768px) { html:has(#promo-bar) { --promo-h: 44px; } }
+html:has(#promo-bar.is-closing),
+html[data-promo-dismissed]:has(#promo-bar) { --promo-h: 0px; }
+/* dismissed on an earlier visit: index.html sets the attribute before first paint */
+html[data-promo-dismissed] #promo-bar { display: none; }
+
+.promo-bar {
+  position: relative;
+  z-index: 101;
+  height: var(--promo-h);
+  overflow: hidden;
+  isolation: isolate;
+  color: #f4eee3;
+  background:
+    radial-gradient(60% 160% at 18% 0%, rgba(255, 150, 11, 0.16), transparent 60%),
+    radial-gradient(50% 180% at 92% 100%, rgba(230, 197, 138, 0.1), transparent 65%),
+    linear-gradient(180deg, #110d0a 0%, #0a0806 100%);
+  transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+.promo-bar.is-closing { height: 0; opacity: 0; }
+
+/* hairline of gold along the bottom edge */
+.promo-bar::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 150, 11, 0.7) 30%, rgba(230, 197, 138, 0.6) 70%, transparent);
+}
+
+/* the golden light: a soft band of light crossing the bar every ~9 s */
+.promo-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 214, 150, 0.16) 48%, rgba(255, 236, 200, 0.28) 50%, rgba(255, 214, 150, 0.16) 52%, transparent 62%);
+  transform: translateX(-100%);
+  animation: promo-sheen 9s cubic-bezier(0.45, 0, 0.2, 1) 1.6s infinite;
+}
+@keyframes promo-sheen {
+  0% { transform: translateX(-100%); }
+  38%, 100% { transform: translateX(100%); }
+}
+
+.promo-inner {
+  height: 100%;
+  animation: promo-enter 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+@keyframes promo-enter {
+  from { opacity: 0; transform: translateY(-40%); }
+  to { opacity: 1; transform: none; }
+}
+
+.promo-spark { color: #ff960b; animation: promo-spark 3.2s ease-in-out infinite; transform-origin: center; }
+@keyframes promo-spark {
+  0%, 100% { opacity: 0.75; transform: scale(0.85) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.1) rotate(45deg); }
+}
+
+.promo-cta {
+  border: 1px solid rgba(255, 150, 11, 0.55);
+  color: #ffb347;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+.promo-cta:hover,
+.promo-cta:focus-visible { background: #ff960b; color: #060504; border-color: #ff960b; }
+.promo-cta:focus-visible,
+.promo-close:focus-visible { outline: 2px solid #ffb347; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html, .promo-bar { transition: none; }
+  .promo-sheen, .promo-spark, .promo-inner { animation: none; }
+  .promo-sheen { opacity: 0; }
+}

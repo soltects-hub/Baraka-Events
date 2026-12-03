@@ -44,6 +44,11 @@
       />
     </noscript>
     <script>
+      // Seasonal announcement bar (src/campaign): a visitor who dismissed it keeps it
+      // hidden from the first paint, so it never flashes and then collapses.
+      try { if (localStorage.getItem('be-promo-2027-dismissed')) document.documentElement.setAttribute('data-promo-dismissed', ''); } catch (e) {}
+    </script>
+    <script>
       // Analytics/tag scripts are not needed for the first paint and cost
       // real main-thread time to parse — load them on the visitor's first
       // interaction (or a short fallback delay) instead of unconditionally

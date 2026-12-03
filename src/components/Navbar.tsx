@@ -142,6 +142,9 @@ export default function Navbar() {
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+        // Seasonal announcement bar (src/campaign): until the visitor scrolls, sit just
+        // below it instead of over it. --promo-h is 0px whenever there is no bar.
+        style={{ translate: scrolled ? '0 0' : '0 var(--promo-h, 0px)' }}
         // Unscrolled on the homepage, the bar insets by the same margin as
         // the Hero's rounded card (Hero.tsx) so it reads as the card's own
         // top edge rather than a separate full-bleed strip. Every other

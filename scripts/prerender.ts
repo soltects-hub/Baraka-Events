@@ -35,6 +35,7 @@ import { services } from '../src/lib/services';
 import { publishedVenues } from '../src/lib/venues';
 import { vendors } from '../src/lib/vendors';
 import { routes } from '../src/seo';
+import { CAMPAIGN, campaignAllowed } from '../src/campaign/config';
 
 const PORT = 4319;
 const ORIGIN = `http://localhost:${PORT}`;
@@ -105,6 +106,9 @@ const routePaths: string[] = [
   ...services.map((s) => routes.servicePage(s.slug)),
   ...publishedVenues.map((v) => routes.venuePage(v.slug)),
   ...vendors.map((v) => routes.vendorPage(v.slug)),
+  // Seasonal campaign page: only when the campaign may show in this build (never in
+  // a production build before the owner approves it). Not in the sitemap: noindex.
+  ...(campaignAllowed(process.env.VERCEL_ENV || 'local', process.env.VITE_CAMPAIGN_2027) ? [CAMPAIGN.path] : []),
   routes.home, // last — see outputPathFor note above
 ];
 

@@ -22,7 +22,12 @@ export default defineConfig(async ({ mode }) => {
   return {
     plugins,
     envPrefix: ['VITE_', 'NEXT_PUBLIC_'],
-    define: processEnvDefines,
+    define: {
+      ...processEnvDefines,
+      // Vercel deployment type ("production" | "preview"), or "local". Read by
+      // src/campaign/config.ts so an unapproved campaign never shows in production.
+      __DEPLOY_ENV__: JSON.stringify(process.env.VERCEL_ENV || 'local'),
+    },
     build: {
       // Vite's default modulePreload injects a <link rel="modulepreload">
       // for every chunk reachable from the entry — including the ~20

@@ -1,0 +1,76 @@
+/* THE 2027 CELEBRATION EDIT — festive layer. Loaded only with the lazy
+   seasonal chunk. Every animation is transform/opacity only (compositor),
+   pauses while off screen (data-live="false") and stops for reduced motion. */
+
+.fx-layer { pointer-events: none; user-select: none; }
+.fx-layer * { pointer-events: none; }
+.fx-layer[data-live='false'] * { animation-play-state: paused !important; }
+
+/* ---- fairy lights ---- */
+.fx-strand { position: relative; width: 100%; }
+.fx-strand svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.fx-bulb {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  border-radius: 50%;
+  background: #fff1d2;
+  box-shadow: 0 0 4px 1px rgba(255, 214, 150, 0.95), 0 0 12px 4px rgba(255, 170, 60, 0.35);
+}
+.fx-bulb::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 196, 110, 0.4), rgba(255, 150, 11, 0) 65%);
+}
+.fx-bulb[data-tw] { animation: fx-twinkle var(--d, 4s) ease-in-out var(--delay, 0s) infinite; }
+@keyframes fx-twinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  45% { opacity: 0.35; transform: scale(0.7); }
+  55% { opacity: 0.45; transform: scale(0.75); }
+}
+
+/* ---- gold dust ---- */
+.fx-dust {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff3d6 0%, rgba(255, 196, 110, 0.85) 35%, rgba(255, 150, 11, 0) 70%);
+  opacity: 0;
+  animation: fx-rise var(--d, 9s) ease-in-out var(--delay, 0s) infinite;
+}
+@keyframes fx-rise {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.6); }
+  20% { opacity: var(--o, 0.8); }
+  70% { opacity: calc(var(--o, 0.8) * 0.7); }
+  100% { opacity: 0; transform: translate3d(var(--dx, 10px), -70px, 0) scale(1); }
+}
+
+/* ---- balloons ---- */
+.fx-balloon { position: absolute; transform-origin: 50% 100%; animation: fx-bob var(--d, 8s) ease-in-out var(--delay, 0s) infinite alternate; }
+@keyframes fx-bob {
+  from { transform: translate3d(0, 0, 0) rotate(-2.5deg); }
+  to { transform: translate3d(4px, -14px, 0) rotate(2.5deg); }
+}
+
+/* ---- light trees ---- */
+.fx-tree .fx-tree-bulb { animation: fx-twinkle var(--d, 3.6s) ease-in-out var(--delay, 0s) infinite; transform-box: fill-box; transform-origin: center; }
+.fx-tree .fx-star { animation: fx-star 4.5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes fx-star {
+  0%, 100% { opacity: 0.85; transform: scale(0.9) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.12) rotate(45deg); }
+}
+
+/* entrance: the whole layer fades in once, after the page has settled */
+.fx-layer { animation: fx-in 1.6s ease-out both; }
+@keyframes fx-in { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-layer, .fx-layer *, .fx-tree *, .fx-balloon, .fx-strand * { animation: none !important; }
+  .fx-dust { opacity: 0.55; }
+}

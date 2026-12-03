@@ -7,6 +7,10 @@ import { keepsBootPosition, clearBootPosition } from './lib/bootScroll';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
+// Seasonal campaign (The 2027 Celebration Edit). Self-contained in src/campaign/;
+// switched on/off in src/campaign/config.ts.
+import { AnnouncementBar, SeasonalMount } from './campaign';
+import { CAMPAIGN } from './campaign/config';
 // SmokeCursor (WebGL fluid cursor trail) is intentionally not mounted: it was
 // measured on production as the cause of 100% of main-thread long tasks
 // (951ms blocking across ~15s of normal hover+scroll; 0ms with it disabled).
@@ -36,6 +40,7 @@ const VenuePage = lazy(() => import('./pages/VenuePage'));
 const VendorsIndexPage = lazy(() => import('./pages/VendorsIndexPage'));
 const VendorPage = lazy(() => import('./pages/VendorPage'));
 const NotFound = lazy(() => import('./pages/NotFound'));
+const CelebrationEditPage = lazy(() => import('./pages/CelebrationEditPage'));
 
 function ScrollRestore() {
   const { pathname } = useLocation();
@@ -77,6 +82,7 @@ export default function App() {
           <ScrollRestore />
           <OrganizationSchema />
           <div>
+            <AnnouncementBar />
             <Navbar />
             <Suspense fallback={<div className="min-h-screen bg-ink" />}>
               <Routes>
@@ -95,11 +101,13 @@ export default function App() {
                 <Route path="/venues/:slug" element={<VenuePage />} />
                 <Route path="/vendors" element={<VendorsIndexPage />} />
                 <Route path="/vendors/:slug" element={<VendorPage />} />
+                <Route path={CAMPAIGN.path} element={<CelebrationEditPage />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>
             <Footer />
             <WhatsAppButton />
+            <SeasonalMount />
           </div>
         </SmoothScrollProvider>
       </LazyMotion>
