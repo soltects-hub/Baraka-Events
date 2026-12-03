@@ -511,3 +511,11 @@ Fired by the one-shot scheduled task "Baraka Events — scheduled E2E test" at 1
   - O25 contact form (no Formspree endpoint).
   - O23 event types, O2 reviews, O7 listings, O26 GA4 key-event settings.
 - **Next:** Fri 4 Dec LLMO: 20 queries in Claude plus ChatGPT until the login wall. Execution: no non-owner `ready` item except B14 (weekly). If nothing new is ready, record that and skip; don't invent work.
+
+### 3 Dec 2026, afternoon (PR events in the home session)
+- **Released by the owner:** #106 (`release/seo-2026-12-02`) merged to main at 09:31 UTC as `0648f2f` ("SEO release: #90, #93, #96, #99, #100, #105"). #90 merged too. #93, #96, #99, #100 and #105 were closed without merging because their content is in #106.
+  - Backlog B1, B2, B3, B5, B7 and B15 → `measure`, with readings due 17 Dec (14 days) and 31 Dec (28 days). An interactive session had already recorded the deploy (live SEO 27/27, leads 24/24) and the task board (O28 = Search Console resubmission).
+- **New problem (T19, O29):** at about 09:55 UTC, every path on www.barakaevents.com returns HTTP 403 "Vercel Security Checkpoint" (`x-vercel-mitigated: challenge`) to curl from the cloud. That includes `/robots.txt`, `/sitemap.xml` and `/llms.txt`. This morning's audit (04:00 UTC) got 200 everywhere.
+  - Not verified from here: whether real visitors or Googlebot are challenged.
+  - The owner checks the Vercel Firewall settings. Nothing was changed here.
+- **Next:** Fri 4 Dec. The site audit will report the checkpoint as non-200 if it is still on. Confirm the deploy (catering page live, homepage title) once it is reachable.
