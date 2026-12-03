@@ -2,6 +2,7 @@
 
 Newest first. One line per shipped or prepared change: date · what · where (branch/PR) · status.
 
+- 2026-12-03 · **RELEASED** SEO chain #90/#93/#96/#99/#100/#105 via #106 (merge `0648f2f`, prod deploy 09:48 UTC). Live: SEO 27/27, leads 24/24. #93–#105 closed as shipped. Contact form still without Formspree endpoint (owner Vercel variable) · main · live, measuring from 3 Dec
 - 2026-12-03 · B14 scan 2 + GEO citations (Q02/Q04/Q05/Q13/Q16 + brand): 2 unverified directory prospects (Sortlist, Bridebook PK) added to the outreach list · docs branch · research only
 - 2026-12-02 · O10 closed: owner confirmed catering range Rs. 2,200–6,700 per person for publication · — · confirmed
 - 2026-12-02 · GEO/LLMO entity markup (alternateName, services OfferCatalog, Valencia and Lake City) + build-generated /llms.txt · `seo/entity-llmo-2026-12-02` · draft PR #105 (stacked on #100) · awaiting approval

@@ -1,6 +1,12 @@
 # Production deployment checklist: SEO release #106
 
-**Status: waiting for explicit owner authorisation.** Nothing is merged or deployed.
+**Status: DEPLOYED 3 Dec 2026.**
+- **Method:** owner chose B; #106 merged as `0648f2f`.
+- **Deployment:** production deployment 8252248777, success at 09:48 UTC.
+- **Live verification:** SEO 27/27 (`evidence/release-review-2026-12-02/live-seo.txt`); leads and buttons 24/24 (`live-leads.txt`).
+- **Open:**
+  - Formspree delivery: the new build still has no endpoint (owner's Vercel variable).
+  - Indexing requests (owner).
 
 - **Release:** `release/seo-2026-12-02` @ `3430750`. It is `main` @ `61aea24` plus #90 → #93 → #96 → #99 → #100 → #105, with merge commits.
 - **Technical approval:** final independent review, 3 Dec (`ops/release-review-2026-12-02.md`).
