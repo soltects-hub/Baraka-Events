@@ -44,6 +44,11 @@ export const PLAN = [
   ['Wedding functions', 'walima planner in lahore', '/services/walima-events'],
   ['Areas', 'event planner in dha lahore', '/'],
   ['Areas', 'event planner bahria town lahore', '/'],
+  // Added 3 Dec 2026 from the owner's Search Console click list (these queries already earn clicks;
+  // Google ranks the homepage for all of them, so the homepage is the target).
+  ['Event management', 'event management company lahore', '/'],
+  ['Event planner', 'event organizers near me', '/'],
+  ['Event planner', 'lahore event planner', '/'],
 ];
 const BASELINE = '2026-11-24';
 

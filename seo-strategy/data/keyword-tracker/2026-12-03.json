@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T04:00:11.028Z",
+  "generatedAt": "2026-12-03T09:06:42.195Z",
   "source": "2026-12-03",
   "baseline": "2026-11-24",
   "rows": [
@@ -478,6 +478,48 @@
       "mismatch": "",
       "target": "top 10",
       "status": "not visible"
+    },
+    {
+      "cluster": "Event management",
+      "keyword": "event management company lahore",
+      "targetPage": "/",
+      "searchesPerMonth": null,
+      "baselinePosition": 20.2,
+      "position": 19.2,
+      "impressions": 18,
+      "clicks": 1,
+      "rankingPage": "/",
+      "mismatch": "",
+      "target": "top 10",
+      "status": "page 2 (opportunity)"
+    },
+    {
+      "cluster": "Event planner",
+      "keyword": "event organizers near me",
+      "targetPage": "/",
+      "searchesPerMonth": null,
+      "baselinePosition": 8,
+      "position": 8,
+      "impressions": 1,
+      "clicks": 1,
+      "rankingPage": "/",
+      "mismatch": "",
+      "target": "top 10",
+      "status": "top 10"
+    },
+    {
+      "cluster": "Event planner",
+      "keyword": "lahore event planner",
+      "targetPage": "/",
+      "searchesPerMonth": null,
+      "baselinePosition": 5,
+      "position": 4,
+      "impressions": 4,
+      "clicks": 1,
+      "rankingPage": "/",
+      "mismatch": "",
+      "target": "top 10",
+      "status": "top 10"
     }
   ]
 }
