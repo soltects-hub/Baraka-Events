@@ -5,6 +5,7 @@ import { CalendarCheck, Box, Sparkles } from 'lucide-react';
 import { useSEO } from '../seo';
 import { useLenis } from '../lib/useLenis';
 import { whatsAppUrl } from '../lib/whatsapp';
+import { sendWhatsAppAdsConversion } from '../lib/adsConversion';
 import { getService } from '../lib/services';
 import { CAMPAIGN, formatDeadline, isCampaignActive, isPreviewDraft } from '../campaign/config';
 import { BalloonCluster, FairyLights, FxLayer, GoldDust, LightTree } from '../campaign/decor';
@@ -169,6 +170,7 @@ function CelebrationEditPage() {
               href={WA}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={sendWhatsAppAdsConversion}
               data-lead-placement="campaign_hero"
               className="btn-flame inline-flex items-center gap-2.5 rounded-full px-9 py-4 text-[12px] font-medium uppercase tracking-[0.22em] hover:scale-[1.03]"
             >
@@ -378,6 +380,7 @@ function CelebrationEditPage() {
               href={WA}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={sendWhatsAppAdsConversion}
               data-lead-placement="campaign_final"
               className="btn-flame inline-flex items-center rounded-full px-10 py-4 text-[12px] font-medium uppercase tracking-[0.22em] hover:scale-[1.03]"
             >

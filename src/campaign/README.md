@@ -53,4 +53,4 @@ Everything marked `proposed` in `config.ts` needs a yes, a change or a no:
 
 - Campaign WhatsApp and call links use the existing lead tracking: GA4 `generate_lead`, with `link_section` set to `campaign_hero` or `campaign_final`.
 - The bar's CTA and dismiss button are not leads.
-- No new analytics events were added. The floating WhatsApp button's Google Ads conversion is unchanged.
+- Campaign WhatsApp links also send the existing Google Ads WhatsApp conversion (same label, owner-approved 3 Dec 2026), sharing one 2 s dedupe with the floating button (`src/lib/adsConversion.ts`). No new GA4 events were added.
