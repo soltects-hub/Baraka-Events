@@ -1,6 +1,6 @@
 # Task board
 
-Updated: 1 Dec 2026. Status: ✅ done · 🔄 in progress · ⏳ waiting on owner · 🟠 blocked · 📋 ready for approval
+Updated: 3 Dec 2026. Status: ✅ done · 🔄 in progress · ⏳ waiting on owner · 🟠 blocked · 📋 ready for approval
 
 ## Waiting on the owner
 
@@ -52,4 +52,6 @@ Updated: 1 Dec 2026. Status: ✅ done · 🔄 in progress · ⏳ waiting on owne
 - ✅ Mon 30 Nov (SEO): done. "event planner lahore" 17.8; "event planner in lahore" fell to 12.1; `/` beats `/services/event-management` on 3 event-management queries.
 - ✅ Tue 1 Dec (competitors): 0 new competitor pages; Keyword Planner refreshed; B1 part 2 → draft PR #99.
 - ✅ Wed 2 Dec (AEO): 0 new questions; every question with impressions is answered or waits on O23 (no content invented). B8 external-link check done.
+- ✅ Thu 3 Dec (GEO): Baraka 0/5 (Q02, Q04, Q05, Q13, Q16). The brand query still does not return barakaevents.com. Peony is named in 5/5. 2 unverified directory prospects (Sortlist, Bridebook) for the owner to check.
+- Fri 4 Dec (LLMO): 20 queries in Claude + logged-out ChatGPT.
 - Sat 5 Dec (content): `/services/event-management` focus on "event management company in Lahore" (H1, intro, internal links).

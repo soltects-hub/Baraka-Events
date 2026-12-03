@@ -470,3 +470,44 @@ Fired by the one-shot scheduled task "Baraka Events — scheduled E2E test" at 1
   - build-generated `/llms.txt` without prices or hours.
   - Checks: lint ✅, build ✅ (56 routes), sitemap ✅ (54); exactly one LocalBusiness per page.
 - **Tracker:** +9 owner-priority keywords. Baseline 2 Dec: 0 impressions each.
+
+## 2026-12-03 (Thu) — GEO + execution B14 scan 2 (scheduled run)
+
+- **Task:** Thursday GEO mission, then EXECUTION. Ran in the home session from the 08:58 PKT scheduled task. Docs branch at start: `0c09872`. It included the 2 Dec interactive work:
+  - release review of the chain #90 → #105;
+  - release candidate `release/seo-2026-12-02` @ `3430750` (draft PR #106);
+  - O10 prices confirmed by the owner;
+  - PR #105.
+- **Collectors: OK** (seo, keywords, site-audit, analytics).
+  - **GA4** (`raw-2026-12-03.json`):
+    - 148 human sessions, 26 WhatsApp clicks (Paid 9, Organic 6, Direct 5, AI Assistant 4, Social 2), 4 form starts.
+    - `generate_lead` is still 9, all Direct and all from release day. So **0 tracked leads on 2 Dec**, day 1 of the 2-week baseline.
+    - Organic wa.me rose 5 → 6 without a matching new `generate_lead`. GA4's latest day is often incomplete, so this is re-checked tomorrow; nothing is concluded yet.
+    - Analytics was first run before today's raw file existed, then re-run with it, so `run-log.jsonl` has 2 analytics entries today. The second one is authoritative.
+  - **Search Console** `seo-report/2026-12-03` (window 3–30 Nov): 33 clicks, 3,803 impressions (+10% week on week), position 21.9; 7 cannibalised queries.
+    - "event planner lahore" 22.0 → 16.9 (91 impressions).
+    - "wedding planner in lahore" 13.6 → 23.9, but on only 9 impressions, so the sample is small.
+  - **Keyword tracker:** 1/34 in the top 10; 12 ranked by the wrong page (unchanged; nothing new is live).
+  - **Bare domain** still 503.
+- **GEO (measured):** Claude web search for Q02, Q04, Q05, Q13 and Q16, plus the brand query (`sprint-2/evidence/geo-2026-12-03-claude-citations.md`).
+  - **Baraka in 0 of 5.** The brand query still returns no barakaevents.com; d7leadfinder is the only source.
+  - **Peony is named in 5 of 5.**
+  - **Directories that dominate:** Wezoree (wedding planners), Shadiyana (Q13 catering prices, 9 pages), Clutch and TechBehemoths (corporate), OLX (birthday).
+  - **Q13** quotes caterer ranges from Shadiyana (Grazers PKR 2,200–5,800, Chalet PKR 5,900–6,800). Baraka's owner-confirmed range (Rs. 2,200–6,700) is in PR #90 but not live, so AI has nothing of Baraka's to cite.
+  - **Sources new since 26 Nov:**
+    - sortlist.com and ensun.io (Lahore event-company directories);
+    - bridebook.com (PK venues and suppliers);
+    - emedevents.com;
+    - Clutch's PK event list (BEHEN BHAI, The Garden Spice, iDotCool, Gathering By FS).
+- **Execution, B14 scan 2** (top non-owner `ready` item; B12 waits for B0):
+  - 0 unlinked Baraka mentions.
+  - Sortlist and Bridebook were added to `sprint-2/3-authority-outreach.md` as **unverified**: both return HTTP 403 to automated fetches, and no bot check was bypassed. The owner checks them in a browser.
+  - Mustakbil returned 200 but is already in the directory pack. ensun.io (429) is an aggregator, not a listing route.
+  - Backlog B14 updated (it stays weekly; next scan around 10 Dec). Changelog updated.
+  - No website change today.
+- **Blockers:**
+  - Owner deploy decision on release candidate #106 (the chain #90 → #105).
+  - O4 bare domain.
+  - O25 contact form (no Formspree endpoint).
+  - O23 event types, O2 reviews, O7 listings, O26 GA4 key-event settings.
+- **Next:** Fri 4 Dec LLMO: 20 queries in Claude plus ChatGPT until the login wall. Execution: no non-owner `ready` item except B14 (weekly). If nothing new is ready, record that and skip; don't invent work.

@@ -219,4 +219,9 @@ Found with web search. None of these are on the lists above. Nothing was submitt
 | techbehemoths.com: "Event management companies in Lahore" | Search snippet: "21 Companies in Lahore that provide Event management Services" | A Lahore-specific company directory that ranks for these searches | **Unverified.** The site refuses automated fetches (HTTP 403). The owner should open it and check whether a free listing exists and which competitors are listed |
 | themanifest.com/pk/event-marketing/agencies | "Top 30 Event Marketing Companies in Pakistan"; lists Lahore firms (e.g. Gathering By FS) | Sister site of Clutch: one Clutch profile (already in the directory pack) can feed both | Depends on the Clutch profile (O7) |
 
+| sortlist.com/event/lahore-punjab-pk ("Top Event Companies in Lahore") | Returned by Claude for Q04 (GEO 3 Dec) | An agency directory that AI cites for corporate queries | **Unverified.** Automated fetch gets HTTP 403. The owner should check whether a free agency profile exists |
+| bridebook.com/pk-en (PK wedding venues and suppliers) | Returned twice for Q16 (GEO 3 Dec). The answer pointed readers to Bridebook to find planners | A wedding directory that AI cites for "who can plan the event" | **Unverified.** HTTP 403. The owner should check whether planners can list for free |
+
+Scan 2 (3 Dec, during the GEO run): no unlinked Baraka mentions. ensun.io (HTTP 429) is an aggregated company search, not a listing route, so it isn't added.
+
 Unlinked brand mentions: the web search found none. The only third-party page naming "Baraka Events" was a lead-aggregator preview (d7leadfinder), which is not an editorial link opportunity.

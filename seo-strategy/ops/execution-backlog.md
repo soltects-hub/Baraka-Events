@@ -11,7 +11,7 @@ Status values:
 - `measure`: released, measuring impact.
 - `done`
 
-Last updated: 2 Dec 2026.
+Last updated: 3 Dec 2026.
 
 ## P1: immediate
 
@@ -42,4 +42,4 @@ Last updated: 2 Dec 2026.
 | ID | Module | Item | Evidence | Next action | Status |
 |---|---|---|---|---|---|
 | B13 | Authority | Outreach #1–#10 | 20 verified opportunities, 10 drafts (`sprint-2/3-authority-outreach.md`) | Owner approves one at a time (O8); the routine tracks replies and links | owner (O8) |
-| B14 | Authority | Backlink gap vs competitors | No backlink tool connected (Ahrefs connector needs authorisation) | Scan 1 (1 Dec): 0 unlinked mentions; 2 new prospects (TechBehemoths Lahore directory, unverified because of a 403; The Manifest via Clutch) added to `sprint-2/3-authority-outreach.md`. Repeat weekly: web search for unlinked Baraka mentions and for pages linking to two or more competitors; add verified prospects to the outreach list | ready (weekly) |
+| B14 | Authority | Backlink gap vs competitors | No backlink tool connected (Ahrefs connector needs authorisation) | Scan 1 (1 Dec): 0 unlinked mentions; 2 new prospects (TechBehemoths Lahore directory, unverified because of a 403; The Manifest via Clutch) added to `sprint-2/3-authority-outreach.md`. Repeat weekly: web search for unlinked Baraka mentions and for pages linking to two or more competitors; add verified prospects to the outreach list. Scan 2 (3 Dec, with the GEO run): 0 unlinked mentions. Sortlist (Lahore event companies) and Bridebook PK were returned by Claude for Q04 and Q16; both block automated fetches (403), so they were added as unverified for an owner browser check. Next scan around 10 Dec | ready (weekly) |
