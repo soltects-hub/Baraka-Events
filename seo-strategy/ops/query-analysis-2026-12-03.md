@@ -49,3 +49,23 @@
 5. **Authority for the page-2 head terms.** Directory listings (O7) and outreach (O8). These need the owner.
 
 **Tracker:** the 3 untracked queries were added ("event management company lahore", "event organizers near me", "lahore event planner"), so the tracker now covers 37 keywords.
+
+## Reconciliation with the owner's Search Console screenshot ("Queries leading to your site", 3 Dec)
+- **Every click count and change matches** the snapshot data above:
+
+  | Query | Clicks |
+  |---|---|
+  | baraka events | 3 |
+  | event planner in lahore | 2 (↑100% from 1) |
+  | best event planner in lahore | 1 |
+  | event management companies in lahore | 1 |
+  | event management company lahore | 1 (previously 0) |
+  | event organizers near me | 1 (previously 0) |
+  | event planner lahore | 1 (previously 0) |
+  | lahore event planner | 1 (previously 0) |
+
+- **Also in the screenshot: "event management companies"** (no "Lahore"): 1 click (previously 0).
+  - Current: 4 impressions, position 24.5. The homepage ranks 1.5; the event-management page ranks 47.5.
+  - Previous: 8 impressions, position 1.5, 0 clicks.
+  - Added to the tracker (now 38 keywords).
+- **Brand "baraka events":** 3 clicks, 32 impressions, position 2.8 (previous 4 clicks, position 2.7). One brand click landed on `/services/event-management`.

@@ -49,6 +49,7 @@ export const PLAN = [
   ['Event management', 'event management company lahore', '/'],
   ['Event planner', 'event organizers near me', '/'],
   ['Event planner', 'lahore event planner', '/'],
+  ['Event management', 'event management companies', '/'],
 ];
 const BASELINE = '2026-11-24';
 

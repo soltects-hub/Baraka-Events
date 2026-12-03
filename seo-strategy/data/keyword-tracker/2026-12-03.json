@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T09:06:42.195Z",
+  "generatedAt": "2026-12-03T09:25:59.966Z",
   "source": "2026-12-03",
   "baseline": "2026-11-24",
   "rows": [
@@ -520,6 +520,20 @@
       "mismatch": "",
       "target": "top 10",
       "status": "top 10"
+    },
+    {
+      "cluster": "Event management",
+      "keyword": "event management companies",
+      "targetPage": "/",
+      "searchesPerMonth": null,
+      "baselinePosition": 1.5,
+      "position": 24.5,
+      "impressions": 4,
+      "clicks": 1,
+      "rankingPage": "/",
+      "mismatch": "",
+      "target": "top 10",
+      "status": "striking distance"
     }
   ]
 }
