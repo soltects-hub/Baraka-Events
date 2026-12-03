@@ -38,6 +38,8 @@ Updated: 3 Dec 2026. Status: ✅ done · 🔄 in progress · ⏳ waiting on owne
 
 ## Prepared on working branches (not live)
 
+- **PR #109 · Raleway + EB Garamond typography**: owner to review preview and approve. Next (separate PR, after fonts): align colour tokens to the charter palette (#000000, #171717, #777777, #FFFFFF, #FF960B).
+
 - **PR #108 · The 2027 Celebration Edit (campaign)**: owner to approve or change the 3 privileges, 8 eligible services, 4 terms and the 31 Jan 2027 deadline (`src/campaign/config.ts`), then set `ownerApproved: true`. Evidence: `seo-strategy/evidence/campaign-2027-12-03/`.
 
 | Branch | Contents | Verified |
