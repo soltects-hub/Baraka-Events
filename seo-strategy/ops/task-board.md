@@ -38,6 +38,8 @@ Updated: 3 Dec 2026. Status: ✅ done · 🔄 in progress · ⏳ waiting on owne
 
 ## Prepared on working branches (not live)
 
+- **PR #108 · The 2027 Celebration Edit (campaign)**: owner to approve or change the 3 privileges, 8 eligible services, 4 terms and the 31 Jan 2027 deadline (`src/campaign/config.ts`), then set `ownerApproved: true`. Evidence: `seo-strategy/evidence/campaign-2027-12-03/`.
+
 | Branch | Contents | Verified |
 |---|---|---|
 | `seo/sprint-1-2026-11-24` | Cost guide refresh · wedding page H1/intro/owner facts · booking wording in 15 places · 404 → 301 | lint, build, sitemap, SEO parity vs main, render check |
