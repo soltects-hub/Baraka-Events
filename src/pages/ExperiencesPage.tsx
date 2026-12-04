@@ -129,12 +129,7 @@ export default function ExperiencesPage() {
   return (
     <main className="bg-ink">
       {/* header */}
-      <section className="relative overflow-hidden pt-36 pb-16 md:pt-44 md:pb-20">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[900px] -translate-x-1/2 rounded-full opacity-15 blur-[130px]"
-          style={{ background: 'radial-gradient(circle, #ff960b 0%, transparent 65%)' }}
-        />
+      <section className="tone-orange relative overflow-hidden border-b-2 border-coal pt-32 pb-16 md:pt-40 md:pb-20">
         <div className="relative mx-auto max-w-[1200px] px-6 md:px-10">
           <motion.p
             initial={{ opacity: 0, y: 16 }}
@@ -147,7 +142,7 @@ export default function ExperiencesPage() {
           <RevealText
             as="h1"
             text="Weddings, corporate events and private celebrations in Lahore."
-            className="font-display text-4xl font-light leading-[1.08] sm:text-5xl md:text-7xl"
+            className="max-w-5xl text-[44px] leading-[0.98] sm:text-[60px] md:text-[84px]"
           />
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -173,7 +168,7 @@ export default function ExperiencesPage() {
       </section>
 
       {/* jump nav */}
-      <nav aria-label="Experience categories" className="border-y border-champagne/10 bg-ink-2/40">
+      <nav aria-label="Experience categories" className="tone-black border-y-2 border-coal">
         <div className="mx-auto flex max-w-[1200px] flex-wrap gap-x-8 gap-y-3 px-6 py-5 md:px-10">
           {experiences.map((e) => (
             <a
@@ -197,10 +192,6 @@ export default function ExperiencesPage() {
           }`}
         >
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-10%' }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden rounded-sm"
           >
             <img src={exp.image} {...galleryImgProps(exp.image, GALLERY_SIZES.half)} alt={exp.imageAlt} className="h-[340px] w-full object-cover md:h-[460px]" loading="lazy" />
@@ -231,7 +222,7 @@ export default function ExperiencesPage() {
       ))}
 
       {/* service areas */}
-      <section className="border-t border-champagne/10 bg-ink-2/40 py-20 md:py-28">
+      <section className="tone-black py-20 md:py-28">
         <div className="mx-auto max-w-[1200px] px-6 text-center md:px-10">
           <p className="mb-4 text-[11px] uppercase tracking-[0.3em] text-champagne">Where We Work</p>
           <RevealText
@@ -247,7 +238,7 @@ export default function ExperiencesPage() {
             {areas.map((a) => (
               <span
                 key={a}
-                className="rounded-full border border-champagne/12 px-5 py-2.5 text-[11px] uppercase tracking-[0.2em] text-mist-dim"
+                className="border border-champagne/12 px-5 py-2.5 text-[11px] uppercase tracking-[0.2em] text-mist-dim"
               >
                 {a}
               </span>
@@ -257,7 +248,7 @@ export default function ExperiencesPage() {
       </section>
 
       {/* CTA */}
-      <section className="mx-auto max-w-[1200px] px-6 py-24 text-center md:px-10 md:py-32">
+      <section className="tone-black px-6 py-24 text-center md:px-10 md:py-32">
         <RevealText
           as="h2"
           text="Tell us which one you're planning."

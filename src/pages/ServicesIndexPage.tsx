@@ -125,12 +125,7 @@ export default function ServicesIndexPage() {
   return (
     <main className="bg-ink">
       {/* header */}
-      <section className="relative overflow-hidden pt-36 pb-16 md:pt-44 md:pb-20">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[900px] -translate-x-1/2 rounded-full opacity-15 blur-[130px]"
-          style={{ background: 'radial-gradient(circle, #ff960b 0%, transparent 65%)' }}
-        />
+      <section className="tone-orange relative overflow-hidden border-b-2 border-coal pt-32 pb-16 md:pt-40 md:pb-20">
         <div className="relative mx-auto max-w-[1200px] px-6 md:px-10">
           <motion.p
             initial={{ opacity: 0, y: 16 }}
@@ -143,7 +138,7 @@ export default function ServicesIndexPage() {
           <RevealText
             as="h1"
             text="Every service, from one event planner in Lahore."
-            className="font-display text-4xl font-light leading-[1.08] sm:text-5xl md:text-7xl"
+            className="max-w-5xl text-[44px] leading-[0.98] sm:text-[60px] md:text-[84px]"
           />
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -170,10 +165,6 @@ export default function ServicesIndexPage() {
           {services.map((s) => (
             <motion.div
               key={s.slug}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-10%' }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             >
               <Link to={routes.servicePage(s.slug)} className="group block overflow-hidden plate rounded-sm">
                 <div className="relative h-52 overflow-hidden">
@@ -209,10 +200,6 @@ export default function ServicesIndexPage() {
             {WHAT_WE_DO.map((pt) => (
               <motion.div
                 key={pt.h}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-10%' }}
-                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
               >
                 <h3 className="font-display text-xl font-light text-gold-soft md:text-2xl">{pt.h}</h3>
                 <p className="mt-2 text-sm font-light leading-relaxed text-mist md:text-base">{pt.p}</p>
@@ -243,7 +230,7 @@ export default function ServicesIndexPage() {
             {SERVICE_AREAS.map((area) => (
               <li
                 key={area}
-                className="plate rounded-sm px-3.5 py-1.5 text-[11px] uppercase tracking-[0.18em] text-mist-dim"
+                className="plate px-3.5 py-1.5 text-[11px] uppercase tracking-[0.18em] text-mist-dim"
               >
                 {area}
               </li>
@@ -282,7 +269,7 @@ export default function ServicesIndexPage() {
       </section>
 
       {/* CTA */}
-      <section className="mx-auto max-w-[1200px] px-6 pb-24 text-center md:px-10 md:pb-32">
+      <section className="tone-black px-6 py-24 text-center md:px-10 md:py-32">
         <RevealText
           as="h2"
           text="Tell us which one you're planning."

@@ -25,7 +25,7 @@ export default function VendorsIndexPage() {
   }
 
   return (
-    <main className="flex min-h-[70vh] flex-col items-center justify-center bg-ink px-6 pt-32 pb-24 text-center">
+    <main className="tone-orange flex min-h-[70vh] flex-col items-center justify-center px-6 pt-32 pb-24 text-center">
       <p className="text-[11px] uppercase tracking-[0.3em] text-champagne">Vendors</p>
       <RevealText
         as="h1"

@@ -93,12 +93,7 @@ export default function PortfolioPage() {
   return (
     <main className="bg-ink">
       {/* header */}
-      <section className="relative overflow-hidden pt-36 pb-16 md:pt-44 md:pb-20">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[900px] -translate-x-1/2 rounded-full opacity-15 blur-[130px]"
-          style={{ background: 'radial-gradient(circle, #ff960b 0%, transparent 65%)' }}
-        />
+      <section className="tone-orange relative overflow-hidden border-b-2 border-coal pt-32 pb-16 md:pt-40 md:pb-20">
         <div className="relative mx-auto max-w-[1200px] px-6 md:px-10">
           <motion.p
             initial={{ opacity: 0, y: 16 }}
@@ -111,7 +106,7 @@ export default function PortfolioPage() {
           <RevealText
             as="h1"
             text="A sample of what we've planned and produced."
-            className="font-display text-4xl font-light leading-[1.08] sm:text-5xl md:text-7xl"
+            className="max-w-5xl text-[44px] leading-[0.98] sm:text-[60px] md:text-[84px]"
           />
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -135,10 +130,6 @@ export default function PortfolioPage() {
           {projects.map((p, i) => (
             <motion.article
               key={p.title}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-8%' }}
-              transition={{ duration: 0.8, delay: (i % 2) * 0.1, ease: [0.22, 1, 0.36, 1] }}
               className="group overflow-hidden plate rounded-sm"
             >
               <div className="relative h-64 overflow-hidden md:h-72">
@@ -153,7 +144,7 @@ export default function PortfolioPage() {
                 />
                 <div className="absolute inset-0 grade" />
                 {p.year && (
-                  <span className="absolute right-5 top-5 rounded-full border border-champagne/20 bg-ink/75 px-3.5 py-1 text-[10px] uppercase tracking-[0.25em] text-mist-dim">
+                  <span className="absolute right-5 top-5 border border-champagne/20 bg-ink/75 px-3.5 py-1 text-[10px] uppercase tracking-[0.25em] text-mist-dim">
                     {p.year}
                   </span>
                 )}
@@ -163,7 +154,7 @@ export default function PortfolioPage() {
                   <span className="text-champagne">{p.category}</span>
                   {p.location && (
                     <>
-                      <span className="h-1 w-1 rounded-full bg-mist-dim" />
+                      <span className="h-1 w-1 bg-mist-dim" />
                       <span>{p.location}</span>
                     </>
                   )}
@@ -224,7 +215,7 @@ export default function PortfolioPage() {
       </section>
 
       {/* CTA */}
-      <section className="border-t border-champagne/10 bg-ink-2/40 py-24 text-center md:py-32">
+      <section className="tone-black py-24 text-center md:py-32">
         <div className="mx-auto max-w-[1200px] px-6 md:px-10">
           <RevealText
             as="h2"

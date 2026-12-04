@@ -39,12 +39,7 @@ export default function ContactPage() {
   return (
     <main className="bg-ink">
       {/* header */}
-      <section className="relative overflow-hidden pt-36 pb-16 md:pt-44 md:pb-20">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[900px] -translate-x-1/2 rounded-full opacity-15 blur-[130px]"
-          style={{ background: 'radial-gradient(circle, #ff960b 0%, transparent 65%)' }}
-        />
+      <section className="tone-orange relative overflow-hidden border-b-2 border-coal pt-32 pb-16 md:pt-40 md:pb-20">
         <div className="relative mx-auto max-w-[1200px] px-6 md:px-10">
           <motion.p
             initial={{ opacity: 0, y: 16 }}
@@ -57,7 +52,7 @@ export default function ContactPage() {
           <RevealText
             as="h1"
             text="Hire an event planner in Lahore who answers."
-            className="font-display text-4xl font-light leading-[1.08] sm:text-5xl md:text-7xl"
+            className="max-w-5xl text-[44px] leading-[0.98] sm:text-[60px] md:text-[84px]"
           />
           <motion.p
             initial={{ opacity: 0, y: 20 }}

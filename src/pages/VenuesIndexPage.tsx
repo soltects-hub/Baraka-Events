@@ -40,18 +40,13 @@ export default function VenuesIndexPage() {
 
   return (
     <main className="bg-ink">
-      <section className="relative overflow-hidden pt-36 pb-10 md:pt-44 md:pb-14">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[900px] -translate-x-1/2 rounded-full opacity-15 blur-[130px]"
-          style={{ background: 'radial-gradient(circle, #ff960b 0%, transparent 65%)' }}
-        />
+      <section className="tone-orange relative overflow-hidden border-b-2 border-coal pt-32 pb-12 md:pt-40 md:pb-16">
         <div className="relative mx-auto max-w-[1200px] px-6 md:px-10">
           <p className="mb-4 text-[11px] uppercase tracking-[0.3em] text-champagne">Independent Venue Guide</p>
           <RevealText
             as="h1"
             text="Real Lahore venues, plainly described."
-            className="font-display text-4xl font-light leading-[1.08] sm:text-5xl md:text-7xl"
+            className="max-w-5xl text-[44px] leading-[0.98] sm:text-[60px] md:text-[84px]"
           />
           <p className="mt-6 max-w-2xl text-sm font-light leading-relaxed text-mist md:text-base">
             A small, hand-checked guide to real event venues across Lahore — halls, capacity and facilities,
@@ -70,10 +65,6 @@ export default function VenuesIndexPage() {
           {publishedVenues.map((v) => (
             <motion.div
               key={v.slug}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-10%' }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             >
               <Link to={routes.venuePage(v.slug)} className="group block overflow-hidden plate rounded-sm">
                 <div className="relative h-52 overflow-hidden">
@@ -93,7 +84,7 @@ export default function VenuesIndexPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1200px] px-6 pb-24 text-center md:px-10 md:pb-32">
+      <section className="tone-black px-6 py-24 text-center md:px-10 md:py-32">
         <RevealText
           as="h2"
           text="Already chosen a venue?"

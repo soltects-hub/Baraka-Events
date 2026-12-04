@@ -76,10 +76,9 @@ export default function VenuePage() {
   return (
     <main className="bg-ink">
       {/* hero */}
-      <section className="relative flex min-h-[45vh] items-end overflow-hidden pt-32 md:min-h-[55vh]">
+      <section className="tone-black relative flex min-h-[45vh] items-end overflow-hidden pt-32 md:min-h-[55vh]">
         <VenueVisual venue={venue} showLabel={false} className="absolute inset-0 h-full w-full" />
-        <div className="vignette absolute inset-0" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 via-35% to-ink/25" />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 via-35% to-ink/25" />
         <div className="relative mx-auto w-full max-w-[900px] px-6 pb-10 md:px-10 md:pb-14">
           <Link to={routes.venues} className="text-[10px] uppercase tracking-[0.3em] text-mist-dim transition-colors hover:text-champagne">
             &#10229; All Venues
@@ -88,7 +87,7 @@ export default function VenuePage() {
           <RevealText
             as="h1"
             text={venue.name}
-            className="mt-4 font-display text-3xl font-light leading-[1.1] sm:text-4xl md:text-6xl"
+            className="mt-4 max-w-4xl text-[40px] leading-[1] sm:text-[52px] md:text-[76px]"
           />
         </div>
       </section>
@@ -174,7 +173,7 @@ export default function VenuePage() {
         )}
 
         {/* CTA — the only conversion path on this page is Baraka's own */}
-        <div className="plate mt-16 rounded-sm p-8 text-center md:p-10">
+        <div className="tone-black mt-16 border-t-[10px] border-flame p-8 text-center md:p-10">
           <p className="font-display text-2xl font-light md:text-3xl">
             Plan Your Event <em className="accent-serif">With Baraka Events</em>
           </p>
@@ -196,10 +195,6 @@ export default function VenuePage() {
             {otherVenues.map((v) => (
               <motion.div
                 key={v.slug}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-10%' }}
-                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
               >
                 <Link to={routes.venuePage(v.slug)} className="group block overflow-hidden plate rounded-sm">
                   <div className="relative h-44 overflow-hidden">

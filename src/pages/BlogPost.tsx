@@ -121,13 +121,12 @@ export default function BlogPost() {
   return (
     <main className="bg-ink">
       {/* hero */}
-      <section className="relative flex min-h-[62vh] items-end overflow-hidden pt-32 md:min-h-[70vh]">
+      <section className="tone-black relative flex min-h-[62vh] items-end overflow-hidden pt-32 md:min-h-[70vh]">
         <div className="absolute inset-0">
           <img src={post.image} alt={post.imageAlt} fetchPriority="high" className="h-full w-full object-cover" />
           {/* vignette + foot fade: the photograph stays in colour, the copy
               sits on the darkened lower third */}
-          <div className="vignette absolute inset-0" />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/45 via-35% to-ink/35" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/45 via-35% to-ink/35" />
         </div>
         <div className="relative mx-auto w-full max-w-[900px] px-6 pb-14 md:px-10 md:pb-20">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}>
@@ -135,12 +134,12 @@ export default function BlogPost() {
               &#10229; The Baraka Journal
             </Link>
             <div className="mt-5 flex flex-wrap items-center gap-3 text-[10px] uppercase tracking-[0.3em] text-mist-dim">
-              <span className="rounded-full border border-champagne/40 bg-ink/75 px-4 py-1.5 text-champagne">{post.category}</span>
+              <span className="border border-champagne/40 bg-ink/75 px-4 py-1.5 text-champagne">{post.category}</span>
               <span>{post.date}</span>
-              <span className="h-1 w-1 rounded-full bg-mist-dim" />
+              <span className="h-1 w-1 bg-mist-dim" />
               <span>{post.readTime}</span>
             </div>
-            <h1 className="mt-5 font-display text-3xl font-light leading-[1.12] sm:text-4xl md:text-6xl">{post.title}</h1>
+            <h1 className="mt-5 max-w-4xl text-[38px] leading-[1.02] sm:text-[50px] md:text-[68px]">{post.title}</h1>
           </motion.div>
         </div>
       </section>
@@ -151,10 +150,6 @@ export default function BlogPost() {
           b.h ? (
             <motion.h2
               key={i}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-10%' }}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
               className="mt-12 font-display text-2xl font-light text-gold-soft md:text-3xl"
             >
               {b.h}
@@ -162,10 +157,6 @@ export default function BlogPost() {
           ) : (
             <Fragment key={i}>
               <motion.p
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-10%' }}
-                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
                 className="mt-6 text-[15px] font-light leading-[1.9] text-cream/75 md:text-base"
               >
                 {b.p ? renderInline(b.p) : null}
@@ -203,7 +194,7 @@ export default function BlogPost() {
         )}
 
         {/* CTA */}
-        <div className="mt-16 rounded-sm border border-champagne/25 bg-ink-2 p-8 text-center md:p-10">
+        <div className="tone-black mt-16 border-t-[10px] border-flame p-8 text-center md:p-10">
           <p className="font-display text-2xl font-light md:text-3xl">
             Planning something <em className="accent-serif">extraordinary</em>?
           </p>

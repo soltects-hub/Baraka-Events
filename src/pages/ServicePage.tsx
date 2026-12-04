@@ -87,13 +87,12 @@ export default function ServicePage() {
   return (
     <main className="bg-ink">
       {/* hero */}
-      <section className="relative flex min-h-[55vh] items-end overflow-hidden pt-32 md:min-h-[65vh]">
+      <section className="tone-black relative flex min-h-[55vh] items-end overflow-hidden pt-32 md:min-h-[65vh]">
         <div className="absolute inset-0">
           <img src={service.image} alt={service.imageAlt} fetchPriority="high" className="h-full w-full object-cover" />
           {/* vignette + foot fade: the photograph stays in colour, the copy
               sits on the darkened lower third */}
-          <div className="vignette absolute inset-0" />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/45 via-35% to-ink/35" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/45 via-35% to-ink/35" />
         </div>
         <div className="relative mx-auto w-full max-w-[1000px] px-6 pb-14 md:px-10 md:pb-20">
           <Link to="/services" className="text-[10px] uppercase tracking-[0.3em] text-mist-dim transition-colors hover:text-champagne">
@@ -103,7 +102,7 @@ export default function ServicePage() {
           <RevealText
             as="h1"
             text={service.heading ?? service.title}
-            className="mt-4 font-display text-3xl font-light leading-[1.1] sm:text-4xl md:text-6xl"
+            className="mt-4 max-w-4xl text-[40px] leading-[1] sm:text-[52px] md:text-[76px]"
           />
         </div>
       </section>
@@ -111,10 +110,6 @@ export default function ServicePage() {
       {/* intro + included */}
       <article className="mx-auto max-w-[900px] px-6 py-14 md:px-10 md:py-20">
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-10%' }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="text-base font-light leading-[1.9] text-cream/75 md:text-lg"
         >
           {service.intro}
@@ -124,10 +119,6 @@ export default function ServicePage() {
           {service.included.map((pt) => (
             <motion.div
               key={pt.h}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-10%' }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             >
               <h2 className="font-display text-xl font-light text-gold-soft md:text-2xl">{pt.h}</h2>
               <p className="mt-2 text-sm font-light leading-relaxed text-mist md:text-base">{withLinks(pt.p)}</p>
@@ -164,7 +155,7 @@ export default function ServicePage() {
         )}
 
         {/* CTA */}
-        <div className="plate mt-16 rounded-sm p-8 text-center md:p-10">
+        <div className="tone-black mt-16 border-t-[10px] border-flame p-8 text-center md:p-10">
           {/* This used to interpolate service.tag, which rendered as
               "Planning your corporate?" and "Planning your weddings?" on two
               of the money pages. ctaSubject is the event noun instead. */}
