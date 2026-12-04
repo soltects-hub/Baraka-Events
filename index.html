@@ -24,25 +24,20 @@
     <link rel="canonical" href="https://www.barakaevents.com/" />
     <meta name="google-site-verification" content="6mCGG-XgxDxvyLRmRODUtm41vF6G9rCz_YwISNIumSY" />
     <meta name="facebook-domain-verification" content="4lott2b2g64w8oun42g9w3gkqr38pl" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Raleway:wght@300..600&family=EB+Garamond:ital,wght@0,400..600;1,400..600&display=swap"
-    />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Raleway:wght@300..600&family=EB+Garamond:ital,wght@0,400..600;1,400..600&display=swap"
-      media="print"
-      onload="this.media='all'"
-    />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Raleway:wght@300..600&family=EB+Garamond:ital,wght@0,400..600;1,400..600&display=swap"
-      />
-    </noscript>
+    <link rel="preload" href="/fonts/OverusedGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      // First visit: four shutters part while the hero settles (styles/system.css). Skipped for
+      // reduced motion and on every later page view in the same session.
+      (function () {
+        try {
+          if (location.pathname === '/' && !sessionStorage.getItem('baraka-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            sessionStorage.setItem('baraka-intro', '1');
+            document.documentElement.setAttribute('data-intro', '');
+            setTimeout(function () { document.documentElement.removeAttribute('data-intro'); }, 2600);
+          }
+        } catch (e) {}
+      })();
+    </script>
     <script>
       // Analytics/tag scripts are not needed for the first paint and cost
       // real main-thread time to parse — load them on the visitor's first
@@ -135,6 +130,13 @@
     </script>
   </head>
   <body>
+    <div class="intro" aria-hidden="true">
+      <div class="intro__shutter" data-s="top"></div>
+      <div class="intro__shutter" data-s="bottom"></div>
+      <div class="intro__shutter" data-s="left"></div>
+      <div class="intro__shutter" data-s="right"></div>
+      <div class="intro__mark"><img src="/media/logo.png" alt="" width="320" height="265" /></div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
  <!-- Google Tag Manager (noscript) -->

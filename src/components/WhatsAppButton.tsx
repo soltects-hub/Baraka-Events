@@ -146,7 +146,7 @@ export default function WhatsAppButton() {
       >
         {/* label — slides out on hover (desktop) */}
         {!open && (
-          <span className="pointer-events-none mr-3 hidden max-w-0 overflow-hidden whitespace-nowrap rounded-full border border-champagne/12 bg-ink/90 py-2 text-[11px] uppercase tracking-[0.2em] text-ivory/85 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:max-w-[220px] group-hover:px-5 md:block">
+          <span className="pointer-events-none mr-3 hidden max-w-0 overflow-hidden whitespace-nowrap rounded-full bg-[#141414] py-2.5 text-[0.9375rem] font-medium text-white opacity-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:max-w-[220px] group-hover:px-5 group-hover:opacity-100 md:block">
             Chat with us
           </span>
         )}

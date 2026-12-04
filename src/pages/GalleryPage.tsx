@@ -1,11 +1,11 @@
-import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence, animate, useMotionValue, useReducedMotion } from 'framer-motion';
 import RevealText from '../components/RevealText';
 import MagneticButton from '../components/MagneticButton';
-import MotionDrumGallery, { PANEL_SIZES, type DrumPhoto } from '../components/MotionDrumGallery';
 import { Link } from 'react-router-dom';
 import { useSectionNav } from '../lib/useSectionNav';
 import { useSEO, seoConfig, routes, generateWebsiteSchema, generateBreadcrumbSchema, applyStructuredData, composeSchemaGraph } from '../seo';
+import PageHero from '../components/PageHero';
 
 type Category = 'Weddings' | 'Corporate' | 'Celebrations' | 'Production';
 
@@ -117,6 +117,48 @@ const photos: Photo[] = [
 // archive description under the drum can never drift from what the filters show.
 const tagCount = (tag: FilterTag) => photos.filter((p) => p.tags.includes(tag)).length;
 
+interface DrumPhoto {
+  src: string;
+  alt: string;
+  category: string;
+  /** Optional responsive candidates (a 640w variant + the original). */
+  srcSet?: string;
+}
+
+/** The grid's column widths, so the browser picks the right srcSet candidate. */
+const PANEL_SIZES = '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw';
+
+/** The archive as a flat three-column grid (replaces the 3D drum in the 2027 redesign). Every frame opens the lightbox. */
+function GalleryGrid({ photos, onOpen }: { photos: DrumPhoto[]; onOpen: (i: number) => void }) {
+  return (
+    <ul className="columns-1 gap-4 sm:columns-2 lg:columns-3">
+      {photos.map((p, i) => (
+        <li key={p.src} className="mb-4 break-inside-avoid">
+          <button
+            type="button"
+            onClick={() => onOpen(i)}
+            aria-label={`View full-screen: ${p.alt}`}
+            className="group block w-full cursor-zoom-in text-left"
+          >
+            <img
+              src={p.src}
+              srcSet={p.srcSet}
+              sizes={p.srcSet ? PANEL_SIZES : undefined}
+              alt={p.alt}
+              loading={i < 6 ? 'eager' : 'lazy'}
+              decoding="async"
+              className="w-full transition-opacity duration-200 group-hover:opacity-90"
+            />
+            <span className="mt-2 block border-t-2 border-coal pt-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-coal">
+              {p.category}
+            </span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 // Every photo wider than 720px also ships a 640px variant
 // (scripts/generate-gallery-variants.mjs) so the drum fetches and decodes
 // roughly the size it paints — the centre panel is ~576px on a DPR-1 desktop.
@@ -159,7 +201,7 @@ function Lightbox({ items, index, onClose, onNav }: { items: LightboxPhoto[]; in
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       onClick={onClose}
-      className="fixed inset-0 z-[200] flex cursor-zoom-out items-center justify-center bg-ink/95 p-6"
+      className="tone-black fixed inset-0 z-[200] flex cursor-zoom-out items-center justify-center bg-ink/95 p-6"
     >
       <AnimatePresence mode="wait">
         <motion.img
@@ -171,28 +213,28 @@ function Lightbox({ items, index, onClose, onNav }: { items: LightboxPhoto[]; in
           src={photo.src}
           alt={photo.alt}
           onClick={(e) => e.stopPropagation()}
-          className="max-h-[85vh] max-w-full cursor-default rounded-sm object-contain"
+          className="max-h-[85vh] max-w-full cursor-default object-contain"
         />
       </AnimatePresence>
 
       <button
         onClick={(e) => { e.stopPropagation(); onNav(wrapIndex(index - 1, items.length)); }}
         aria-label="Previous photo"
-        className="absolute left-3 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-champagne/20 bg-ink/75 text-cream transition-colors hover:border-champagne hover:text-champagne md:left-8"
+        className="absolute left-3 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-champagne/20 bg-ink/75 text-cream transition-colors hover:border-champagne hover:text-champagne md:left-8"
       >
         &#10094;
       </button>
       <button
         onClick={(e) => { e.stopPropagation(); onNav(wrapIndex(index + 1, items.length)); }}
         aria-label="Next photo"
-        className="absolute right-3 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-champagne/20 bg-ink/75 text-cream transition-colors hover:border-champagne hover:text-champagne md:right-8"
+        className="absolute right-3 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-champagne/20 bg-ink/75 text-cream transition-colors hover:border-champagne hover:text-champagne md:right-8"
       >
         &#10095;
       </button>
       <button
         onClick={onClose}
         aria-label="Close"
-        className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full border border-champagne/20 bg-ink/75 text-cream md:right-6 md:top-6"
+        className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center border border-champagne/20 bg-ink/75 text-cream md:right-6 md:top-6"
       >
         &#10005;
       </button>
@@ -250,37 +292,27 @@ function FilterNav({ active, onSelect, onWarm }: { active: FilterKey; onSelect: 
   }, [active]);
 
   return (
-    <nav aria-label="Filter gallery by event category" className="relative -mx-6 md:mx-0">
-      <div role="tablist" className="scrollbar-none flex items-center overflow-x-auto px-6 md:flex-wrap md:overflow-visible md:px-0">
-        {FILTERS.map((tag, i) => {
+    <nav aria-label="Filter gallery by event category" className="filter-row">
+      <div role="tablist" className="filter-row__list">
+        {FILTERS.map((tag) => {
           const isActive = tag === active;
           return (
-            <Fragment key={tag}>
-              {i > 0 && <span aria-hidden className="mx-2.5 h-[3px] w-[3px] shrink-0 rounded-full bg-champagne/35 md:mx-3.5" />}
-              <button
-                ref={isActive ? activeRef : undefined}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => onSelect(tag)}
-                onPointerEnter={() => onWarm(tag)}
-                onFocus={() => onWarm(tag)}
-                className={`relative flex h-11 shrink-0 items-center whitespace-nowrap text-[10px] uppercase tracking-[0.22em] transition-colors duration-300 md:text-[11px] ${
-                  isActive ? 'text-champagne' : 'text-mist-dim hover:text-ivory'
-                }`}
-              >
-                {tag}
-                <span
-                  aria-hidden
-                  className={`absolute inset-x-0 bottom-2 h-px bg-champagne transition-opacity duration-300 ${isActive ? 'opacity-100' : 'opacity-0'}`}
-                />
-              </button>
-            </Fragment>
+            <button
+              key={tag}
+              ref={isActive ? activeRef : undefined}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              onClick={() => onSelect(tag)}
+              onPointerEnter={() => onWarm(tag)}
+              onFocus={() => onWarm(tag)}
+              className="filter-chip"
+            >
+              {tag}
+            </button>
           );
         })}
       </div>
-      <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-6 bg-gradient-to-r from-ink to-ink/0 md:hidden" />
-      <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-l from-ink to-ink/0 md:hidden" />
     </nav>
   );
 }
@@ -387,51 +419,22 @@ export default function GalleryPage() {
   }, []);
 
   return (
-    <main className="bg-ink">
-      {/* header + filters: same max-width container as the fixed navbar
-          (Navbar.tsx, max-w-[1400px]) so the logo, the title and the filter
-          line share one left edge; top padding clears the unscrolled bar
-          without the old half-viewport of dark space above the media */}
-      <section className="relative overflow-hidden pt-28 pb-4 md:pt-32 md:pb-5">
-        {/* `closest-side` keeps the glow fully faded inside its own 300px
-            box, so the now-compact header never clips it into a visible
-            horizontal edge above the stage */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute left-1/2 top-0 h-[300px] w-[900px] -translate-x-1/2"
-          style={{ background: 'radial-gradient(closest-side, rgba(230,197,138,0.16), transparent)' }}
-        />
-        <div className="relative mx-auto max-w-[1400px] px-6 md:px-10">
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="mb-3 text-[11px] uppercase tracking-[0.3em] text-champagne"
-          >
-            Gallery
-          </motion.p>
-          <RevealText
-            as="h1"
-            text="Real events, produced by Baraka."
-            className="font-display text-4xl font-light leading-[1.08] sm:text-5xl md:text-6xl"
-            highlightWords={[0, 1]}
-            highlightClass="accent-serif"
-          />
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.35 }}
-            className="mt-3 max-w-4xl text-sm font-light leading-relaxed text-mist md:text-[15px]"
-          >
-            Our own production archive across Lahore. Drag or use the arrows to browse; click the
-            centre frame to view full-screen.
-          </motion.p>
-
-          <div className="mt-5 md:mt-6">
-            <FilterNav active={active} onSelect={selectFilter} onWarm={warm} />
-          </div>
-        </div>
-      </section>
+    <main>
+      {/* header + filters */}
+      <PageHero
+        className="page-hero--compact"
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Gallery' }]}
+        eyebrow="Gallery"
+        title="Real events, produced by Baraka."
+        lede={
+          <p>
+            Our own production archive across Lahore. Choose a function to filter, and select
+            any photograph to view it full-screen.
+          </p>
+        }
+      >
+        <FilterNav active={active} onSelect={selectFilter} onWarm={warm} />
+      </PageHero>
 
       {/* the drum stays mounted across filter changes; only its photo list
           swaps, inside this opacity/scale crossfade. will-change promotes the
@@ -440,10 +443,10 @@ export default function GalleryPage() {
           re-decodes) every visible photo on every frame of the scale;
           traced: 52 decodes per switch for 3 new images. */}
       <motion.section
-        style={{ opacity: stageOpacity, scale: stageScale, willChange: 'transform, opacity' }}
-        className="relative mt-1 md:mt-2"
+        style={{ opacity: stageOpacity }}
+        className="relative mx-auto mt-10 max-w-[1400px] px-6 md:mt-14 md:px-10"
       >
-        <MotionDrumGallery photos={displayedPhotos} onOpen={setLightboxIndex} />
+        <GalleryGrid photos={displayedPhotos} onOpen={setLightboxIndex} />
       </motion.section>
 
       <AnimatePresence>
@@ -503,7 +506,7 @@ export default function GalleryPage() {
       </section>
 
       {/* CTA */}
-      <section className="mt-14 border-t border-champagne/10 bg-ink-2/40 py-20 text-center md:mt-20 md:py-28">
+      <section className="cta-close" data-surface="accent">
         <div className="mx-auto max-w-[1400px] px-6 md:px-10">
           <RevealText
             as="h2"

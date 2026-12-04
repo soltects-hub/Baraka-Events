@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom';
+import PageHero from '../components/PageHero';
+import { Btn } from '../components/ui';
 import { useSEO } from '../seo';
 
 export default function NotFound() {
@@ -10,28 +11,18 @@ export default function NotFound() {
   });
 
   return (
-    <main className="flex min-h-[70vh] flex-col items-center justify-center bg-ink px-6 pt-32 text-center">
-      <p className="text-[11px] uppercase tracking-[0.3em] text-champagne">404</p>
-      <h1 className="mt-4 font-display text-3xl font-light leading-tight sm:text-4xl md:text-5xl">
-        This page has <em className="accent-serif">wandered off</em>
-      </h1>
-      <p className="mt-4 max-w-md text-sm font-light leading-relaxed text-mist">
-        The page you're looking for doesn't exist or may have moved. Let's get you back to the atelier.
-      </p>
-      <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-        <Link
-          to="/"
-          className="btn-flame inline-flex items-center rounded-full px-9 py-4 text-[12px] font-medium uppercase tracking-[0.22em] hover:scale-[1.03]"
-        >
-          Back to Home
-        </Link>
-        <Link
-          to="/blog"
-          className="gold-underline text-[12px] uppercase tracking-[0.25em] text-mist-dim hover:text-cream"
-        >
-          Visit the Journal
-        </Link>
-      </div>
+    <main>
+      <PageHero
+        surface="void"
+        eyebrow="404"
+        title="This page has wandered off"
+        lede={<p>The page you're looking for doesn't exist or may have moved. Let's get you back to the atelier.</p>}
+      >
+        <div className="btn-pair">
+          <Btn href="/">Back to home</Btn>
+          <Btn href="/blog" variant="secondary">Visit the Journal</Btn>
+        </div>
+      </PageHero>
     </main>
   );
 }

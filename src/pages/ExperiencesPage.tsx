@@ -5,6 +5,7 @@ import RevealText from '../components/RevealText';
 import MagneticButton from '../components/MagneticButton';
 import { useSectionNav } from '../lib/useSectionNav';
 import { galleryImgProps, GALLERY_SIZES } from '../lib/galleryImages';
+import PageHero from '../components/PageHero';
 import {
   useSEO,
   seoConfig,
@@ -127,53 +128,24 @@ export default function ExperiencesPage() {
   }, []);
 
   return (
-    <main className="bg-ink">
-      {/* header */}
-      <section className="relative overflow-hidden pt-36 pb-16 md:pt-44 md:pb-20">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[900px] -translate-x-1/2 rounded-full opacity-15 blur-[130px]"
-          style={{ background: 'radial-gradient(circle, #ff960b 0%, transparent 65%)' }}
-        />
-        <div className="relative mx-auto max-w-[1200px] px-6 md:px-10">
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="mb-4 text-[11px] uppercase tracking-[0.3em] text-champagne"
-          >
-            What We Plan
-          </motion.p>
-          <RevealText
-            as="h1"
-            text="Weddings, corporate events and private celebrations in Lahore."
-            className="font-display text-4xl font-light leading-[1.08] sm:text-5xl md:text-7xl"
-          />
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.35 }}
-            className="mt-6 max-w-2xl text-sm font-light leading-relaxed text-mist md:text-base"
-          >
+    <main>
+      <PageHero
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Experiences' }]}
+        eyebrow="What We Plan"
+        title="Weddings, corporate events and private celebrations in Lahore."
+        lede={
+          <p>
             Whether it is a week-long wedding, a corporate launch or a milestone
             birthday, we plan and produce the event as one project, not a checklist
             of separate vendors.
-          </motion.p>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.45 }}
-            className="mt-4 text-[12px] uppercase tracking-[0.2em]"
-          >
-            <Link to="/services" className="gold-underline text-mist hover:text-champagne">
-              See every individual service &rarr;
-            </Link>
-          </motion.p>
-        </div>
-      </section>
+          </p>
+        }
+      >
+        <Link to="/services" className="link-arrow">See every individual service &rarr;</Link>
+      </PageHero>
 
       {/* jump nav */}
-      <nav aria-label="Experience categories" className="border-y border-champagne/10 bg-ink-2/40">
+      <nav aria-label="Experience categories" className="tone-black border-y-2 border-coal">
         <div className="mx-auto flex max-w-[1200px] flex-wrap gap-x-8 gap-y-3 px-6 py-5 md:px-10">
           {experiences.map((e) => (
             <a
@@ -197,10 +169,6 @@ export default function ExperiencesPage() {
           }`}
         >
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-10%' }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden rounded-sm"
           >
             <img src={exp.image} {...galleryImgProps(exp.image, GALLERY_SIZES.half)} alt={exp.imageAlt} className="h-[340px] w-full object-cover md:h-[460px]" loading="lazy" />
@@ -231,7 +199,7 @@ export default function ExperiencesPage() {
       ))}
 
       {/* service areas */}
-      <section className="border-t border-champagne/10 bg-ink-2/40 py-20 md:py-28">
+      <section className="section" data-surface="void">
         <div className="mx-auto max-w-[1200px] px-6 text-center md:px-10">
           <p className="mb-4 text-[11px] uppercase tracking-[0.3em] text-champagne">Where We Work</p>
           <RevealText
@@ -247,7 +215,7 @@ export default function ExperiencesPage() {
             {areas.map((a) => (
               <span
                 key={a}
-                className="rounded-full border border-champagne/12 px-5 py-2.5 text-[11px] uppercase tracking-[0.2em] text-mist-dim"
+                className="border border-champagne/12 px-5 py-2.5 text-[11px] uppercase tracking-[0.2em] text-mist-dim"
               >
                 {a}
               </span>
@@ -257,7 +225,7 @@ export default function ExperiencesPage() {
       </section>
 
       {/* CTA */}
-      <section className="mx-auto max-w-[1200px] px-6 py-24 text-center md:px-10 md:py-32">
+      <section className="cta-close" data-surface="accent">
         <RevealText
           as="h2"
           text="Tell us which one you're planning."

@@ -7,6 +7,7 @@ import { useSectionNav } from '../lib/useSectionNav';
 import { services } from '../lib/services';
 import { WHATSAPP_URL } from '../lib/whatsapp';
 import { useSEO, seoConfig, routes, generateWebsiteSchema, generateBreadcrumbSchema, applyStructuredData, composeSchemaGraph } from '../seo';
+import PageHero from '../components/PageHero';
 
 const stats = [
   { value: 'Full-Service', label: 'Planning & Production' },
@@ -62,52 +63,27 @@ export default function AboutPage() {
   }, []);
 
   return (
-    <main className="bg-ink">
-      {/* header */}
-      <section className="relative overflow-hidden pt-36 pb-16 md:pt-44 md:pb-20">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[900px] -translate-x-1/2 rounded-full opacity-15 blur-[130px]"
-          style={{ background: 'radial-gradient(circle, #ff960b 0%, transparent 65%)' }}
-        />
-        <div className="relative mx-auto max-w-[1200px] px-6 md:px-10">
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="mb-4 text-[11px] uppercase tracking-[0.3em] text-champagne"
-          >
-            About Baraka Events
-          </motion.p>
-          <RevealText
-            as="h1"
-            text="An event planning company built on design and follow-through."
-            className="font-display text-4xl font-light leading-[1.08] sm:text-5xl md:text-6xl"
-          />
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.35 }}
-            className="mt-6 max-w-2xl text-sm font-light leading-relaxed text-mist md:text-base"
-          >
+    <main>
+      <PageHero
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'About' }]}
+        eyebrow="About Baraka Events"
+        title="An event planning company built on design and follow-through."
+        lede={
+          <p>
             Baraka Events plans and produces weddings, corporate events and private
             celebrations in Lahore. From a mehndi in the Walled City to a corporate
             launch in Gulberg, one team designs, produces and runs the event, so you
             experience it as a guest rather than the person managing it.
-          </motion.p>
-        </div>
-      </section>
+          </p>
+        }
+      />
 
       {/* stats */}
       <section className="mx-auto max-w-[1200px] px-6 pb-20 md:px-10">
         <div className="grid grid-cols-2 gap-x-8 gap-y-10 border-y border-champagne/10 py-10 md:grid-cols-4">
-          {stats.map((s, i) => (
+          {stats.map((s) => (
             <motion.div
               key={s.label}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-10%' }}
-              transition={{ duration: 0.7, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
             >
               <div className="font-display text-4xl text-champagne md:text-5xl">{s.value}</div>
               <div className="mt-2 text-[11px] uppercase tracking-[0.25em] text-mist">{s.label}</div>
@@ -119,10 +95,6 @@ export default function AboutPage() {
       {/* story */}
       <section className="mx-auto grid max-w-[1200px] gap-14 px-6 pb-24 md:grid-cols-2 md:px-10 md:pb-32">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-10%' }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           className="overflow-hidden rounded-sm"
         >
           <img
@@ -178,7 +150,7 @@ export default function AboutPage() {
       </section>
 
       {/* values */}
-      <section className="border-t border-champagne/10 bg-ink-2/40 py-24 md:py-32">
+      <section className="section" data-surface="void">
         <div className="mx-auto max-w-[1200px] px-6 md:px-10">
           <p className="mb-4 text-[11px] uppercase tracking-[0.3em] text-champagne">Why Baraka</p>
           <RevealText
@@ -187,16 +159,12 @@ export default function AboutPage() {
             className="max-w-2xl font-display text-3xl font-light leading-[1.15] md:text-5xl"
           />
           <div className="mt-14 grid gap-10 md:grid-cols-2 md:gap-x-16 md:gap-y-14">
-            {values.map((v, i) => (
+            {values.map((v) => (
               <motion.div
                 key={v.n}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-10%' }}
-                transition={{ duration: 0.7, delay: (i % 2) * 0.1, ease: [0.22, 1, 0.36, 1] }}
-                className="border-l border-champagne/30 pl-6"
+                className="border-l-[6px] border-flame pl-6"
               >
-                <span className="font-display text-sm italic text-champagne/60">{v.n}</span>
+                <span className="font-serif-display text-[18px] text-flame">{v.n}</span>
                 <h3 className="mt-2 font-display text-xl font-light md:text-2xl">{v.title}</h3>
                 <p className="mt-3 text-sm font-light leading-relaxed text-mist">{v.body}</p>
               </motion.div>
@@ -256,7 +224,7 @@ export default function AboutPage() {
       </section>
 
       {/* CTA */}
-      <section className="mx-auto max-w-[1200px] px-6 py-24 text-center md:px-10 md:py-32">
+      <section className="cta-close" data-surface="accent">
         <RevealText
           as="h2"
           text="Meet the team, or start the conversation."

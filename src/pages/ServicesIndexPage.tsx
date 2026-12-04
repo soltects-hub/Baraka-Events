@@ -6,6 +6,7 @@ import MagneticButton from '../components/MagneticButton';
 import { useSectionNav } from '../lib/useSectionNav';
 import { services } from '../lib/services';
 import { galleryImgProps, GALLERY_SIZES } from '../lib/galleryImages';
+import PageHero from '../components/PageHero';
 import {
   useSEO,
   seoConfig,
@@ -123,46 +124,23 @@ export default function ServicesIndexPage() {
   }, []);
 
   return (
-    <main className="bg-ink">
-      {/* header */}
-      <section className="relative overflow-hidden pt-36 pb-16 md:pt-44 md:pb-20">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[900px] -translate-x-1/2 rounded-full opacity-15 blur-[130px]"
-          style={{ background: 'radial-gradient(circle, #ff960b 0%, transparent 65%)' }}
-        />
-        <div className="relative mx-auto max-w-[1200px] px-6 md:px-10">
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="mb-4 text-[11px] uppercase tracking-[0.3em] text-champagne"
-          >
-            Services
-          </motion.p>
-          <RevealText
-            as="h1"
-            text="Every service, from one event planner in Lahore."
-            className="font-display text-4xl font-light leading-[1.08] sm:text-5xl md:text-7xl"
-          />
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.35 }}
-            className="mt-6 max-w-2xl text-sm font-light leading-relaxed text-mist md:text-base"
-          >
+    <main>
+      <PageHero
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Services' }]}
+        eyebrow="Services"
+        title="Every service, from one event planner in Lahore."
+        lede={
+          <p>
             Whether you are searching for an event planner, an event organizer or an{' '}
-            <Link to="/services/event-management" className="gold-underline text-gold hover:text-gold-soft">
-              event management company in Lahore
-            </Link>
+            <Link to="/services/event-management">event management company in Lahore</Link>
             , you are looking for the same
             thing: one team that handles the decisions, the vendors and the day
             itself. We cover everything from full wedding planning down to a
             single function, and take on corporate work such as board dinners, conferences and product launches. Each service
             below can be booked on its own or as part of a larger project.
-          </motion.p>
-        </div>
-      </section>
+          </p>
+        }
+      />
 
       {/* services grid */}
       <section className="mx-auto max-w-[1200px] px-6 pb-24 md:px-10 md:pb-32">
@@ -170,10 +148,6 @@ export default function ServicesIndexPage() {
           {services.map((s) => (
             <motion.div
               key={s.slug}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-10%' }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             >
               <Link to={routes.servicePage(s.slug)} className="group block overflow-hidden plate rounded-sm">
                 <div className="relative h-52 overflow-hidden">
@@ -209,10 +183,6 @@ export default function ServicesIndexPage() {
             {WHAT_WE_DO.map((pt) => (
               <motion.div
                 key={pt.h}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-10%' }}
-                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
               >
                 <h3 className="font-display text-xl font-light text-gold-soft md:text-2xl">{pt.h}</h3>
                 <p className="mt-2 text-sm font-light leading-relaxed text-mist md:text-base">{pt.p}</p>
@@ -243,7 +213,7 @@ export default function ServicesIndexPage() {
             {SERVICE_AREAS.map((area) => (
               <li
                 key={area}
-                className="plate rounded-sm px-3.5 py-1.5 text-[11px] uppercase tracking-[0.18em] text-mist-dim"
+                className="plate px-3.5 py-1.5 text-[11px] uppercase tracking-[0.18em] text-mist-dim"
               >
                 {area}
               </li>
@@ -282,7 +252,7 @@ export default function ServicesIndexPage() {
       </section>
 
       {/* CTA */}
-      <section className="mx-auto max-w-[1200px] px-6 pb-24 text-center md:px-10 md:pb-32">
+      <section className="cta-close" data-surface="accent">
         <RevealText
           as="h2"
           text="Tell us which one you're planning."

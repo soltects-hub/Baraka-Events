@@ -1,894 +1,181 @@
 @import "tailwindcss";
+@import "./styles/system.css";
 
-/* Slowly rotating conic-gradient border ring (Before/After frame).
-   Degrades gracefully to a static gradient in browsers without @property. */
-@property --border-angle {
-  syntax: '<angle>';
-  inherits: false;
-  initial-value: 0deg;
-}
-
-@keyframes border-spin {
-  to {
-    --border-angle: 360deg;
-  }
-}
-
-.animated-border-ring {
-  /* a champagne seam with a single flame-hot head — the ring reads as a
-     thin band of light travelling round the frame, not an orange border */
-  background: conic-gradient(
-    from var(--border-angle),
-    transparent 0%,
-    rgba(230, 197, 138, 0.85) 8%,
-    transparent 20%,
-    transparent 50%,
-    rgba(255, 150, 11, 0.55) 60%,
-    transparent 72%
-  );
-  animation: border-spin 8s linear infinite;
-}
+/* ===========================================================================
+ * Baraka Events — reconstruction of the miscstudio.nl design system.
+ *
+ * Type: Overused Grotesk (SIL OFL 1.1, public/fonts/OverusedGrotesk-OFL.txt),
+ * 500 weight, tight tracking. Colour: the reference's neutrals and surfaces
+ * with Baraka orange #FF960B as the accent. Orange fills carry #111 text
+ * (8.7:1); white on orange (2.2:1) and orange text on white are never used.
+ * On light surfaces accent text is the deep orange #9A4D00 (5.0:1 on #e9e9e9).
+ *
+ * The design system itself (tokens, surfaces, components) lives in
+ * styles/system.css. This file maps the older Tailwind colour tokens that the
+ * inner pages still use onto the same surfaces, so a `text-cream` or `bg-ink`
+ * follows whatever surface it sits on.
+ * ======================================================================== */
 
 @theme {
-  /* Foundation — warm blacks. A hint of brown in every step so the page
-     reads as velvet rather than an unlit OLED panel; the steps are far
-     enough apart that alternating sections are actually distinguishable. */
-  --color-ink: #060504;
-  --color-ink-2: #0c0a08;
-  --color-ink-3: #141110;
-  --color-ink-4: #1e1915;
-  --color-ink-5: #2a241e;
+  --color-ink: #ffffff;
+  --color-ink-2: #ffffff;
+  --color-ink-3: #f5f5f5;
+  --color-ink-4: #ededed;
+  --color-ink-5: #e2e2e2;
 
-  /* Flame — the one true accent. Reserved for the primary CTA, active
-     states, and a single hot phrase per page; everything else that needs
-     warmth uses champagne or bronze. */
   --color-gold: #ff960b;
-  --color-gold-hot: #ffb347;
-  --color-gold-deep: #c96f06;
+  --color-gold-hot: #ff960b;
+  --color-gold-deep: #9a4d00;
+  --color-gold-soft: #111111;
 
-  /* Supporting warm tones, taken from the candlelight in the photography. */
-  --color-champagne: #e6c58a;
-  --color-gold-soft: #e6c58a; /* legacy name — every existing use wanted champagne */
-  --color-ivory: #f3e4c7;
-  --color-bronze: #a8763a;
-  --color-bronze-deep: #6b4a1e;
+  --color-cream: #111111;
+  --color-ivory: #111111;
+  --color-mist: #686868;
+  --color-mist-dim: #686868;
+  --color-champagne: #111111;
+  --color-bronze: #ff960b;
+  --color-bronze-deep: #111111;
 
-  /* Text — warm off-whites instead of cool grey-on-black. */
-  --color-cream: #f4eee3;
-  --color-mist: #b9ae9d;
-  --color-mist-dim: #7e7466;
+  --color-flame: #ff960b;
+  --color-paper: #ffffff;
+  --color-coal: #111111;
+  --color-void: #141414;
 
-  --font-display: "Raleway", "Helvetica Neue", Arial, sans-serif;
-  --font-body: "Raleway", "Helvetica Neue", Arial, sans-serif;
-  --font-serif-display: "EB Garamond", Garamond, "Times New Roman", serif;
-  --font-heading: "EB Garamond", Garamond, "Times New Roman", serif;
-  /* Raleway's 300 is much thinner than Inter's was; 350 (variable axis) keeps the
-     light, airy body copy readable on the dark backgrounds. */
-  --font-weight-light: 350;
+  --font-display: "Overused Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: "Overused Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-sans: "Overused Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-serif-display: "Overused Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-heading: "Overused Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-weight-light: 400;
+
+  --radius-xs: 0.375rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: clamp(1rem, 0.7rem + 1.2vw, 2rem);
+  --radius-3xl: clamp(1.5rem, 1.0628rem + 1.7937vw, 3rem);
+  --radius-4xl: clamp(1.5rem, 1.0628rem + 1.7937vw, 3rem);
 }
 
-html {
-  scroll-behavior: auto;
+/* ---------- the old tone classes are now surfaces ---------- */
+:root, .tone-white, [data-surface="light"], [data-surface="paper"] {
+  --color-ink: #ffffff; --color-ink-2: #ffffff; --color-ink-3: #f5f5f5; --color-ink-4: #ededed; --color-ink-5: #e2e2e2;
+  --color-cream: #111111; --color-ivory: #111111; --color-mist: #686868; --color-mist-dim: #686868;
+  --color-champagne: #111111; --color-gold-soft: #111111; --color-bronze: #ff960b; --color-bronze-deep: #111111;
+  --color-gold: #ff960b; --color-gold-hot: #ff960b; --color-gold-deep: #9a4d00;
+  --heading-color: var(--ink); --link-rule: #ff960b; --accent-text: #9a4d00;
 }
+[data-surface="paper"] { --color-ink: #f5f5f5; --color-ink-2: #f5f5f5; --color-ink-3: #ffffff; }
+.tone-black, [data-surface="void"] {
+  --color-ink: #141414; --color-ink-2: #141414; --color-ink-3: #1f1f1f; --color-ink-4: #262626; --color-ink-5: #333333;
+  --color-cream: #ffffff; --color-ivory: #ffffff; --color-mist: #a3a3a3; --color-mist-dim: #a3a3a3;
+  --color-champagne: #ffffff; --color-gold-soft: #ff960b; --color-bronze: #ff960b; --color-bronze-deep: #ff960b;
+  --color-gold: #ff960b; --color-gold-hot: #ff960b; --color-gold-deep: #ff960b;
+  --heading-color: #ffffff; --link-rule: #ff960b; --accent-text: #ff960b;
+}
+[data-surface="graphite"] {
+  --color-ink: #6a6a6a; --color-ink-2: #6a6a6a; --color-ink-3: #3f3f3f; --color-ink-4: #3f3f3f; --color-ink-5: #555555;
+  --color-cream: #ffffff; --color-ivory: #ffffff; --color-mist: #e6e6e6; --color-mist-dim: #e6e6e6;
+  --color-champagne: #ffffff; --color-gold-soft: #ffffff; --color-bronze: #ff960b; --color-bronze-deep: #ffffff;
+  --color-gold: #ff960b; --color-gold-hot: #ff960b; --color-gold-deep: #ffffff;
+  --heading-color: #ffffff; --link-rule: #ff960b; --accent-text: #ffffff;
+}
+.tone-orange, [data-surface="accent"] {
+  --color-ink: #ff960b; --color-ink-2: #ff960b; --color-ink-3: #ffa733; --color-ink-4: #ffffff; --color-ink-5: #111111;
+  --color-cream: #111111; --color-ivory: #111111; --color-mist: #2b2b2b; --color-mist-dim: #2b2b2b;
+  --color-champagne: #111111; --color-gold-soft: #111111; --color-bronze: #111111; --color-bronze-deep: #111111;
+  --color-gold: #111111; --color-gold-hot: #111111; --color-gold-deep: #111111;
+  --heading-color: #111111; --link-rule: #111111; --accent-text: #111111;
+}
+.tone-white { --canvas: #ffffff; --ink: #111111; --ink-soft: #686868; --rule: #0000001f; --panel: #f5f5f5; --panel-ink: #111111; --field: #1111110d; --btn-border: #0000002e; --dot-field: rgb(17 17 17 / .12); background: var(--dots), var(--canvas); color: var(--ink); }
+.tone-black { color-scheme: dark; --canvas: #141414; --ink: #ffffff; --ink-soft: #a3a3a3; --rule: #ffffff2e; --panel: #1f1f1f; --panel-ink: #ffffff; --field: #ffffff0d; --btn-border: #ffffff47; --dot-field: rgb(255 255 255 / .07); background: var(--dots), var(--canvas); color: var(--ink); }
+.tone-orange { --canvas: #ff960b; --ink: #111111; --ink-soft: #2b2b2b; --rule: #1111112e; --panel: #ffffff; --panel-ink: #111111; --field: #ffffff3d; --btn-border: #11111159; --dot-field: rgb(17 17 17 / .1); background: var(--dots), var(--canvas); color: var(--ink); }
+.text-gold { color: var(--accent-text); }
 
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-
-.lenis.lenis-stopped {
-  overflow: hidden;
-}
-
-body {
-  background: var(--color-ink);
-  color: var(--color-cream);
-  font-family: var(--font-body);
-  /* Raleway defaults to old-style figures; phone numbers, prices and dates read better lining */
-  font-variant-numeric: lining-nums;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-}
-
-@layer base {
-  /* Headings default to warm ivory. Lives in the base layer so a utility
-     class on a specific heading still wins — the old un-layered rule that
-     forced every heading orange silently overrode 20 `text-cream` headings
-     and was the single biggest reason the site read as flat. */
-  h1, h2, h3, h4 {
-    color: var(--color-ivory);
-  }
-}
-
-::selection {
-  background: var(--color-champagne);
-  color: var(--color-ink);
-}
-
-::-webkit-scrollbar {
-  width: 10px;
-}
-::-webkit-scrollbar-track {
-  background: #0c0a08;
-}
-::-webkit-scrollbar-thumb {
-  background: #2a241e;
-  border-radius: 8px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #a8763a;
-}
-
-/* Custom display/light utilities live in the components layer so an
-   ordinary utility on the same element (a size, a colour) still wins. */
+/* ---------- utilities the inner pages still reference ---------- */
 @layer components {
-  .text-stroke {
-    -webkit-text-stroke: 1px rgba(230, 197, 138, 0.5);
-    color: transparent;
-  }
+  .font-serif-display { font-family: var(--font); }
+  .accent-serif { font-family: var(--font); font-style: normal; font-weight: 500; color: var(--ink-soft); }
+  .text-stroke { color: inherit; }
+  .deco-text::before { content: attr(data-text); }
+  .text-flame, .text-hero-grad, .text-ignite { color: inherit; background: none; }
 
-  /* EB Garamond italic is the site's single "emotion" voice: one phrase
-     per headline, in champagne (owner's 2027 typography: Raleway + Garamond). */
-  .font-serif-display {
-    font-family: var(--font-serif-display);
-  }
-  .accent-serif {
-    font-family: var(--font-serif-display);
-    font-style: italic;
-    font-weight: 400;
-    letter-spacing: -0.005em;
-    color: var(--color-champagne);
-  }
+  .marquee-track { animation: legacy-marquee var(--marquee-duration, 32s) linear infinite; }
+  .marquee-track[data-paused='true'] { animation-play-state: paused; }
+  .marquee-reverse { animation-direction: reverse; }
+  @keyframes legacy-marquee { to { transform: translateX(var(--marquee-distance, -50%)); } }
+  @keyframes wa-ping { 75%, 100% { transform: scale(1.6); opacity: 0; } }
 
-  /* Purely decorative repeated words (the diagonal ticker strips, the loop
-     copy of a marquee). The words live in CSS generated content instead of
-     the DOM, so a crawler or screen reader reading the page text does not see
-     the same phrase repeated dozens of times. Use on an empty, aria-hidden
-     element carrying `data-text`; font, size, tracking, case and colour are
-     inherited from the element exactly as for real text. */
-  .deco-text::before {
-    content: attr(data-text);
-  }
+  .hairline { height: 1px; background: var(--rule, currentColor); }
+  .hairline-flame { height: 2px; background: var(--brand-accent); }
+  .vignette { background: none; }
+  .grade { background: linear-gradient(180deg, rgba(17, 17, 17, 0) 55%, rgba(17, 17, 17, 0.78) 100%); }
+  .plate-glass { background: linear-gradient(180deg, rgba(17, 17, 17, 0) 0%, rgba(17, 17, 17, 0.85) 100%); }
+  .plate { background: var(--panel); border-radius: var(--radius-card); }
 
-  /* ---------- light, not colour ----------
-     The few gradients the design allows are all gradients *of light*:
-     a lit phrase, a hairline catching light, a vignette, a top-lit surface. */
-
-  .text-flame {
-    background-image: linear-gradient(180deg, #ffb347 0%, #ff960b 58%, #e8890a 100%);
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
+  /* legacy button classes: the reference's pill shape and colours */
+  .btn-flame, .btn-ghost {
+    border-radius: 9999px;
+    transition: background-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), scale .14s var(--ease-out);
   }
-
-  /* Hero headline's grayscale/white line — a top-lit ivory-to-mist gradient,
-     applied per word via highlightWords (see .text-ignite below for why:
-     background-clip:text doesn't inherit to RevealText's nested word spans). */
-  .text-hero-grad {
-    background-image: linear-gradient(180deg, #f8f1e2 0%, #f3e4c7 45%, #b9ae9d 100%);
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
-  }
-
-  /* The one hot word in the hero headline. It reveals in champagne with the
-     rest of the line, then the gradient slides down through it a beat later
-     so the word appears to catch light — background-position on one small
-     text element, nothing else repaints. */
-  .text-ignite {
-    background-image: linear-gradient(180deg, #e6c58a 0%, #e6c58a 34%, #ffb347 56%, #ff960b 78%, #e8890a 100%);
-    background-size: 100% 300%;
-    background-position: 0 0;
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
-    animation: ignite 1.4s cubic-bezier(0.22, 1, 0.36, 1) 1.35s forwards;
-  }
-  @keyframes ignite {
-    to {
-      background-position: 0 100%;
-    }
-  }
-
-  /* Hero slide indicator: a hairline that fills over the slide's duration. */
-  .slide-fill {
-    transform-origin: left;
-    animation: slide-fill 6s linear forwards;
-  }
-  @keyframes slide-fill {
-    from { transform: scaleX(0); }
-    to { transform: scaleX(1); }
-  }
-
-  /* Hero scroll cue: a short band of light travelling down a hairline. */
-  .cue-draw {
-    animation: cue-draw 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-  }
-  @keyframes cue-draw {
-    0% { transform: translateY(-100%); }
-    55%, 100% { transform: translateY(100%); }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .text-ignite { animation: none; background-position: 0 100%; }
-    .slide-fill { animation: none; transform: none; }
-    .cue-draw { animation: none; transform: none; }
-  }
-
-  /* Marquee rails run on a CSS animation (off the main thread) and are
-     paused by their component whenever the rail is out of view, so a page
-     with three rails never animates one the visitor cannot see. */
-  .marquee-track {
-    animation: marquee var(--marquee-duration, 32s) linear infinite;
-  }
-  .marquee-track[data-paused='true'] {
-    animation-play-state: paused;
-  }
-  .marquee-reverse {
-    animation-direction: reverse;
-  }
-  @keyframes marquee {
-    to {
-      transform: translateX(var(--marquee-distance, -50%));
-    }
-  }
-  /* The floating WhatsApp button sits 20px from the right edge on phones; the stock ping
-     (scale 2) overshoots that by 8px, so its pulse is clipped by the screen edge. */
-  @keyframes wa-ping {
-    75%,
-    100% {
-      transform: scale(1.6);
-      opacity: 0;
-    }
-  }
-
-  .hairline {
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(230, 197, 138, 0.5), transparent);
-  }
-  .hairline-flame {
-    height: 1px;
-    background: linear-gradient(90deg, rgba(255, 150, 11, 0), rgba(255, 150, 11, 0.85), rgba(255, 150, 11, 0));
-  }
-
-  .vignette {
-    background: radial-gradient(ellipse 85% 75% at 42% 45%, transparent 30%, rgba(6, 5, 4, 0.72) 100%);
-  }
-
-  /* Static film grain — a tiny SVG noise tile, no animation, hero only. */
-  .grain {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-size: 160px 160px;
-    opacity: 0.045;
-  }
-}
-
-@layer components {
-  /* Raised surface: a warm ink plate lit from the top edge, sitting in a
-     deep soft shadow. Replaces the 1px white hairline card. */
-  .plate {
-    background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0) 38%),
-      var(--color-ink-3);
-    border: 1px solid rgba(230, 197, 138, 0.1);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.035),
-      0 30px 60px -32px rgba(0, 0, 0, 0.85);
-  }
-
-  /* Caption plate for imagery: dark bronze glass that rises from the
-     bottom of a photo. Pure gradient — no backdrop-filter — so it costs
-     nothing on a card that is being scrolled or tilted. */
-  .plate-glass {
-    background:
-      linear-gradient(180deg, rgba(20, 17, 16, 0) 0%, rgba(20, 17, 16, 0.55) 34%, rgba(14, 11, 9, 0.94) 100%),
-      radial-gradient(120% 90% at 50% 100%, rgba(107, 74, 30, 0.35), transparent 62%);
-  }
-
-  /* Image grade: a bronze-tinted duotone at the edges and a foot fade
-     that starts low, so photographs stay in full colour. */
-  .grade {
-    background:
-      linear-gradient(180deg, rgba(6, 5, 4, 0) 58%, rgba(6, 5, 4, 0.82) 100%),
-      radial-gradient(ellipse 90% 80% at 50% 40%, transparent 45%, rgba(6, 5, 4, 0.55) 100%);
-  }
-
-  /* Primary CTA — flame, lit from above, with a soft outer glow and a
-     specular sweep on hover. Dark text: ivory on this orange fails contrast. */
-  .btn-flame {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-    color: var(--color-ink);
-    background-image: linear-gradient(180deg, #ffb347 0%, #ff960b 48%, #e0800a 100%);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.35),
-      0 0 0 1px rgba(255, 150, 11, 0.35),
-      0 14px 40px -14px rgba(255, 150, 11, 0.6);
-    transition: box-shadow 0.4s ease, transform 0.3s ease;
-  }
-  .btn-flame::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, 0.45) 50%, transparent 68%);
-    transform: translateX(-130%);
-    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .btn-flame:hover {
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.4),
-      0 0 0 1px rgba(255, 179, 71, 0.55),
-      0 18px 50px -14px rgba(255, 150, 11, 0.8);
-  }
-  .btn-flame:hover::before {
-    transform: translateX(130%);
-  }
-
-  /* Secondary CTA — a ghost pill in champagne that fills with dark bronze. */
-  .btn-ghost {
-    color: var(--color-ivory);
-    background-color: transparent;
-    box-shadow: inset 0 0 0 1px rgba(230, 197, 138, 0.4);
-    transition: background-color 0.4s ease, box-shadow 0.4s ease, transform 0.3s ease;
-  }
-  .btn-ghost:hover {
-    background-color: rgba(107, 74, 30, 0.35);
-    box-shadow: inset 0 0 0 1px rgba(230, 197, 138, 0.85);
-  }
+  .btn-flame:active, .btn-ghost:active { scale: .97; }
+  .btn-flame { color: #111111; background: var(--brand-accent); }
+  .btn-flame:hover { background: var(--brand-ink); color: #ffffff; }
+  .tone-black .btn-flame:hover, [data-surface="void"] .btn-flame:hover, [data-surface="graphite"] .btn-flame:hover { background: #ffffff; color: #111111; }
+  .tone-orange .btn-flame, [data-surface="accent"] .btn-flame { background: #111111; color: #ffffff; }
+  .tone-orange .btn-flame:hover, [data-surface="accent"] .btn-flame:hover { background: #ffffff; color: #111111; }
+  .btn-ghost { color: var(--ink); background: transparent; box-shadow: inset 0 0 0 1px var(--btn-border); }
+  .btn-ghost:hover { background: var(--ink); color: var(--canvas); }
 }
 
 .gold-underline {
-  position: relative;
+  text-decoration: underline;
+  text-decoration-color: var(--link-rule);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+  transition: text-decoration-color var(--dur-base) var(--ease-out);
 }
-.gold-underline::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -2px;
-  width: 100%;
-  height: 1px;
-  background: var(--color-champagne);
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.gold-underline:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
-}
+.gold-underline:hover { text-decoration-color: currentColor; }
+.link-quiet { text-decoration: none; }
+.link-quiet:hover { text-decoration: underline; text-decoration-color: var(--link-rule); text-underline-offset: .2em; }
 
-input, textarea, select {
-  outline: none;
+/* legacy scroll reveal: a short rise, position only */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { animation: reveal-up linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  }
 }
+@keyframes reveal-up { from { transform: translateY(1.5rem); } }
 
-/* Footer wordmark — champagne hairline outline, lit where the cursor passes.
-   Outline uses an SVG feMorphology filter (see NeonWordmark.tsx) rather
-   than -webkit-text-stroke, which renders faceted, slightly blocky
-   corners at this font size — the filter gives a clean vector edge. */
-.neon-base {
-  /* opaque so the filter's SourceAlpha has real glyph-shaped alpha to
-     dilate — the filter's feMerge only outputs the outline layer, so
-     this fill color itself never actually shows */
-  color: #e6c58a;
-  filter: url(#neon-outline-base);
+/* Headings: one face, 500, tight. Outside the layers so it wins over older
+   per-heading utilities; size and line-height stay with each heading. */
+:where(h1, h2, h3, h4, h5, h6, [role="heading"]) {
+  font-family: var(--font);
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: var(--tracking-heading);
+  color: var(--heading-color, inherit);
 }
-.neon-lit {
-  background-image: linear-gradient(180deg, #f3e4c7 0%, #e6c58a 42%, #a8763a 100%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  filter: url(#neon-outline-lit);
-}
+:is(h1, h2, h3, h4, h5, h6, [role="heading"]) :is(span, em, strong) { font-family: inherit; font-style: normal; }
 
-/* Google Maps Store Locator (src/components/StoreLocator.tsx).
-   The Extended Component Library ships a light, Roboto-and-blue theme; these
-   custom properties are its documented theming API, so the locator inherits
-   Baraka's ink/gold palette and display face instead of looking like a demo
-   embed dropped into the page. Only renders when a Maps key is configured. */
+/* Google Maps Store Locator theming (only renders with a Maps key) */
 .baraka-locator gmpx-store-locator {
   width: 100%;
   height: 100%;
-  --gmpx-color-surface: var(--color-ink-2);
-  --gmpx-color-on-surface: var(--color-cream);
-  --gmpx-color-on-surface-variant: rgb(245 245 245 / 0.6);
-  --gmpx-color-primary: var(--color-gold);
-  --gmpx-color-on-primary: var(--color-ink);
-  --gmpx-color-outline: rgb(255 255 255 / 0.12);
+  --gmpx-color-surface: #ffffff;
+  --gmpx-color-on-surface: #111111;
+  --gmpx-color-on-surface-variant: #686868;
+  --gmpx-color-primary: #ff960b;
+  --gmpx-color-on-primary: #111111;
+  --gmpx-color-outline: rgb(17 17 17 / 0.12);
   --gmpx-fixed-panel-width-row-layout: 22em;
   --gmpx-fixed-panel-height-column-layout: 45%;
-  --gmpx-font-family-base: 'Raleway', system-ui, sans-serif;
-  --gmpx-font-family-headings: 'EB Garamond', Garamond, serif;
+  --gmpx-font-family-base: 'Overused Grotesk', system-ui, sans-serif;
+  --gmpx-font-family-headings: 'Overused Grotesk', system-ui, sans-serif;
   --gmpx-font-size-base: 0.875rem;
-  --gmpx-hours-color-open: #4ade80;
-  --gmpx-hours-color-closed: #f87171;
-  --gmpx-rating-color: var(--color-gold);
-  --gmpx-rating-color-empty: rgb(255 255 255 / 0.18);
-}
-
-/* ---------------------------------------------------------------------------
- * Section background scheme (2026-10-21), mapped from the rendered eventrra.pk:
- * dark hero, cream About, dark process / services, a yellow brand band, a long
- * white portfolio, a testimonial panel, cream team, near-black footer.
- * Colours measured on the live reference: #000000, #0c0c0c, #121212, #303030,
- * #404040, cream #f9f3ee, white #ffffff, yellow #ffc20e.
- *
- * Only background-color is set for the dark sections. The cream, white and
- * yellow sections also get a dark text palette (their light text would be only
- * 1.0-2.2:1 on those colours): the existing colour tokens are redefined on the
- * section, so every text colour, icon stroke and hairline that uses a token
- * follows, and the original tokens are restored on dark cards / photo captions
- * inside them. Rules are keyed on each section's existing data-scene attribute and
- * sit outside the Tailwind layers, so they win over the bg-ink / bg-ink-2
- * utilities they replace. No layout, spacing, type, image, gradient, overlay,
- * animation or script property is set here; the shared colour tokens are unchanged.
- * ------------------------------------------------------------------------- */
-body { background-color: #000000; }
-
-/* dark sections: pure black where the section has small dim captions, near-black / charcoal where it has none */
-[data-scene^="01 "], [data-scene^="03 "], [data-scene^="05A "], [data-scene^="06 "], [data-scene^="13 "], footer.bg-ink { background-color: #000000; }
-[data-scene^="04 "] { background-color: #121212; }
-[data-scene^="08 "] { background-color: #0c0c0c; }
-[data-scene^="07 "] { background-color: #404040; }
-
-/* light sections: cream and white, with a dark text palette */
-[data-scene^="02 "], [data-scene^="07A "], [data-scene^="09 "] { background-color: #f9f3ee; }
-[data-scene^="05 "], [data-scene^="11 "] { background-color: #ffffff; }
-[data-scene^="02 "], [data-scene^="05 "], [data-scene^="07A "], [data-scene^="09 "], [data-scene^="11 "] {
-  color: #121212;
-  --color-cream: #121212;
-  --color-ivory: #121212;
-  --color-mist: #4a4339;
-  --color-mist-dim: #6a6254;
-  --color-champagne: #6b4a1e;
-  --color-gold-soft: #6b4a1e;
-}
-[data-scene^="02 "] .text-gold, [data-scene^="05 "] .text-gold, [data-scene^="07A "] .text-gold,
-[data-scene^="09 "] .text-gold, [data-scene^="11 "] .text-gold { color: #9a4a00; }
-
-/* brand band and testimonials: Baraka orange (the reference uses yellow #ffc20e for its band) */
-[data-scene^="03A "], [data-scene^="10 "] {
-  background-color: #ff960b;
-  color: #121212;
-  --color-cream: #121212;
-  --color-ivory: #121212;
-  --color-mist: #3b3326;
-  --color-mist-dim: #4a4030;
-  --color-champagne: #5a3b0c;
-  --color-gold-soft: #5a3b0c;
-}
-[data-scene^="03A "] .text-gold, [data-scene^="10 "] .text-gold { color: #5a3b0c; }
-/* the active carousel dot is the orange accent itself, which would vanish on an orange background */
-[data-scene^="10 "] .bg-gold { background-color: #121212; }
-
-/* dark photo cards, round icon buttons and the brand rail inside the light / yellow sections keep the original text palette */
-[data-scene^="03A "] .bg-ink-2,
-[data-scene^="05 "] .group,
-:is([data-scene^="02 "], [data-scene^="05 "], [data-scene^="07A "], [data-scene^="09 "], [data-scene^="11 "]) :is(.bg-ink-3, .bg-ink-4, .bg-ink-5, .plate) {
-  color: #f4eee3;
-  --color-cream: #f4eee3;
-  --color-ivory: #f3e4c7;
-  --color-mist: #b9ae9d;
-  --color-mist-dim: #7e7466;
-  --color-champagne: #e6c58a;
-  --color-gold-soft: #e6c58a;
-}
-[data-scene^="03A "] .bg-ink-2 .text-gold,
-[data-scene^="05 "] .group .text-gold,
-:is([data-scene^="02 "], [data-scene^="05 "], [data-scene^="07A "], [data-scene^="09 "], [data-scene^="11 "]) :is(.bg-ink-3, .bg-ink-4, .bg-ink-5, .plate) .text-gold { color: #ff960b; }
-
-/* the About signature's inline halo is the dark-section ink colour; on cream it becomes a cream halo */
-[data-scene^="02 "] [style*="text-shadow"] { text-shadow: 0 0 6px #f9f3ee, 0 0 3px #f9f3ee !important; }
-
-/* ---------------------------------------------------------------------------
- * Heading typography (2026-10-21; font 2026-12-03): every heading is EB Garamond
- * in Baraka orange (owner's 2027 typography: Raleway + Garamond).
- * One rule, outside the Tailwind layers so it wins over the per-heading
- * font-display / font-light / text-ivory / accent-serif utilities and the
- * gradient-clipped hero words without !important. Descendants are included
- * because the headline words are nested spans (RevealText) and the accent
- * phrases are <em>/<span class="accent-serif"> inside the heading.
- * Only family, style, weight and colour are set; size, line-height, tracking,
- * case and spacing stay with each heading's own utilities.
- * The colour comes from --heading-color so a background that cannot carry
- * orange can swap it in one place (see the orange sections below).
- * ------------------------------------------------------------------------- */
-/* Owner's 2027 typography: Raleway for interface and labels, Garamond for editorial
-   display. `font-display` serves both small uppercase labels and large display words
-   (stats, the mobile menu, the footer wordmark, numerals); at display sizes it takes
-   Garamond, so wide Raleway never has to fit spaces sized for condensed Oswald. */
-.font-display:is(.text-2xl, .text-3xl, .text-4xl, .text-5xl, .text-6xl, .text-7xl, .text-8xl, .text-9xl) {
-  font-family: var(--font-serif-display);
-}
-
-:root { --heading-color: #ff960b; }
-
-:is(h1, h2, h3, h4, h5, h6, [role="heading"]),
-:is(h1, h2, h3, h4, h5, h6, [role="heading"]) * {
-  font-family: var(--font-heading);
-  font-style: normal;
-  font-weight: 400;
-  color: var(--heading-color);
-  background-image: none;
-  animation: none;
-}
-:is(h1, [role="heading"][aria-level="1"]),
-:is(h1, [role="heading"][aria-level="1"]) * { font-weight: 500; }
-:is(h4, h5, h6),
-:is(h4, h5, h6) * { font-weight: 500; }
-
-/* the orange sections: orange text on #ff960b is invisible, so their headings
-   take the same near-black as the rest of the section's text; dark cards inside
-   them (the logo rail) keep orange headings */
-[data-scene^="03A "], [data-scene^="10 "] { --heading-color: #121212; }
-[data-scene^="03A "] .bg-ink-2, [data-scene^="10 "] .bg-ink-2 { --heading-color: #ff960b; }
-
-/* ---------------------------------------------------------------------------
- * Food Menu stage (2026-10-23, second pass): a 3D deck of the eight menu cards.
- *
- * Scrolling. The first version gave every card its own scrolling list inside a fixed-height stage, so a finger that started on a
- * card scrolled the list and not the page (measured: 285-306px of list, 0px of page, every time). Now nothing inside a card scrolls:
- * each card is as tall as its content, the stage is as tall as the menu in front and grows or shrinks around it, and the deck
- * declares touch-action: pan-y so the browser owns every vertical gesture and only sideways movement reaches the carousel.
- *
- * Cost. Everything that animates is transform or opacity. No custom property that changes at run time is set on an ancestor of
- * the cards (custom properties inherit, so doing so restyles every node below), the pointer parallax writes transforms to a few
- * layers directly, and the stage pauses its loops when it is off screen (data-live) or the tab is hidden.
- * ------------------------------------------------------------------------- */
-.menu-stage {
-  --card-w: min(740px, calc(100vw - 100px));
-  --step: calc(var(--card-w) * 0.95);
-  position: relative;
-  overflow: clip;
-  isolation: isolate;
-  border-radius: 12px;
-}
-@media (max-width: 767px) {
-  .menu-stage {
-    --card-w: calc(100vw - 60px);
-    --step: calc(var(--card-w) * 0.92);
-  }
-}
-
-/* the room: a dark photographic back wall, a warm pool of light behind the front card, a floor */
-.menu-backdrop img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  transition: opacity 1.8s ease;
-}
-.menu-backdrop img[data-on='true'] { opacity: 0.62; }
-.menu-backdrop, .menu-vignette, .menu-spot { pointer-events: none; }
-.menu-vignette {
-  background:
-    radial-gradient(ellipse 85% 70% at 50% 38%, rgba(6, 5, 4, 0.22), rgba(6, 5, 4, 0.9) 100%),
-    linear-gradient(180deg, rgba(6, 5, 4, 0.5), rgba(6, 5, 4, 0.1) 30%, rgba(6, 5, 4, 0.72));
-}
-.menu-spot { background: radial-gradient(ellipse 46% 52% at 50% 40%, rgba(255, 170, 60, 0.13), transparent 70%); }
-.menu-floor {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 64px;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 52% 100% at 50% 100%, rgba(0, 0, 0, 0.62), transparent 72%),
-    linear-gradient(180deg, transparent, rgba(6, 5, 4, 0.55));
-}
-
-/* the bar: sticky, so the menu can be changed from anywhere in a long list */
-.menu-topbar {
-  position: sticky;
-  top: 68px;
-  z-index: 20;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.85rem 0.85rem 0.7rem;
-  background: linear-gradient(180deg, rgba(8, 6, 5, 0.96), rgba(8, 6, 5, 0.86) 72%, rgba(8, 6, 5, 0));
-}
-@media (min-width: 768px) {
-  .menu-topbar { gap: 0.75rem; padding: 1rem 1.5rem 0.8rem; }
-}
-.menu-tabs {
-  display: flex;
-  flex: 1;
-  min-width: 0;
-  gap: 0.5rem;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.menu-tabs::-webkit-scrollbar { display: none; }
-.menu-tabs > :first-child { margin-left: auto; }
-.menu-tabs > :last-child { margin-right: auto; }
-.menu-tab {
-  flex: none;
-  min-height: 44px;
-  padding: 0.45rem 1rem;
-  text-align: left;
-  color: var(--color-mist);
-  border: 1px solid rgba(230, 197, 138, 0.24);
-  border-radius: 999px;
-  transition: border-color 0.3s, background-color 0.3s, color 0.3s;
-}
-.menu-tab:hover { border-color: rgba(230, 197, 138, 0.55); color: var(--color-ivory); }
-.menu-tab[aria-current='true'] { color: var(--color-ivory); border-color: #ff960b; background-color: rgba(255, 150, 11, 0.16); }
-.menu-tab:focus-visible, .menu-arrow:focus-visible, .menu-cta:focus-visible { outline: 2px solid #ff960b; outline-offset: 2px; }
-.menu-tab-name { display: block; font-size: 10px; line-height: 1; letter-spacing: 0.2em; text-transform: uppercase; }
-.menu-tab-price { display: block; margin-top: 0.3rem; font-size: 12.5px; line-height: 1; letter-spacing: 0.03em; color: var(--color-champagne); }
-.menu-arrow {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  color: var(--color-champagne);
-  background: rgba(10, 8, 7, 0.6);
-  border: 1px solid rgba(230, 197, 138, 0.34);
-  border-radius: 999px;
-  transition: border-color 0.3s, background-color 0.3s;
-}
-.menu-arrow:hover { border-color: var(--color-champagne); background: rgba(10, 8, 7, 0.9); }
-.menu-counter { display: none; }
-@media (min-width: 1024px) {
-  .menu-counter { display: block; flex: none; width: 4.5rem; text-align: right; font-size: 11px; letter-spacing: 0.25em; color: var(--color-mist); }
-}
-
-/* the deck */
-.menu-deck {
-  position: relative;
-  transition: height 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.menu-deck, .menu-deck * { touch-action: pan-y; }
-.menu-track {
-  position: absolute;
-  inset: 0;
-  perspective: 1800px;
-  perspective-origin: 50% 24%;
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.menu-track.is-dragging { transition: none; }
-.menu-card {
-  position: absolute;
-  top: 18px;
-  left: 50%;
-  z-index: 10;
-  width: var(--card-w);
-  margin-left: calc(var(--card-w) / -2);
-  transform-origin: 50% 30%;
-  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
-}
-.menu-card[data-pos='p1'] { z-index: 6; cursor: pointer; transform: translateX(var(--step)) translateZ(-190px) rotateY(-26deg) scale(0.88); }
-.menu-card[data-pos='m1'] { z-index: 6; cursor: pointer; transform: translateX(calc(var(--step) * -1)) translateZ(-190px) rotateY(26deg) scale(0.88); }
-.menu-card[data-pos='p2'] { z-index: 3; opacity: 0.5; pointer-events: none; transform: translateX(calc(var(--step) * 1.78)) translateZ(-380px) rotateY(-36deg) scale(0.76); }
-.menu-card[data-pos='m2'] { z-index: 3; opacity: 0.5; pointer-events: none; transform: translateX(calc(var(--step) * -1.78)) translateZ(-380px) rotateY(36deg) scale(0.76); }
-.menu-card[data-pos='hr'] { z-index: 1; opacity: 0; pointer-events: none; transform: translateX(calc(var(--step) * 2.4)) translateZ(-560px) rotateY(-44deg) scale(0.64); }
-.menu-card[data-pos='hl'] { z-index: 1; opacity: 0; pointer-events: none; transform: translateX(calc(var(--step) * -2.4)) translateZ(-560px) rotateY(44deg) scale(0.64); }
-@media (max-width: 767px) {
-  .menu-card[data-pos='p1'] { transform: translateX(var(--step)) translateZ(-80px) rotateY(-14deg) scale(0.92); }
-  .menu-card[data-pos='m1'] { transform: translateX(calc(var(--step) * -1)) translateZ(-80px) rotateY(14deg) scale(0.92); }
-  .menu-card[data-pos='p2'], .menu-card[data-pos='m2'] { opacity: 0; }
-}
-
-/* the plate: layered shadows and a hairline of light on the front card; the others are glass-dark and quieter */
-.menu-plate {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid rgba(230, 197, 138, 0.2);
-  border-radius: 10px;
-  background: linear-gradient(168deg, #231b15 0%, #15110d 55%, #0d0a08 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 236, 200, 0.07), 0 10px 24px -12px rgba(0, 0, 0, 0.7);
-  transition: height 0.75s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.6s ease, box-shadow 0.6s ease;
-}
-.menu-plate::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: rgb(6, 5, 4);
-  opacity: 0;
-  transition: opacity 0.6s ease;
-}
-.menu-card[data-pos='p1'] .menu-plate::after, .menu-card[data-pos='m1'] .menu-plate::after { opacity: 0.34; }
-.menu-card[data-pos='p2'] .menu-plate::after, .menu-card[data-pos='m2'] .menu-plate::after,
-.menu-card[data-pos='hr'] .menu-plate::after, .menu-card[data-pos='hl'] .menu-plate::after { opacity: 0.55; }
-.menu-card[data-pos='0'] .menu-plate {
-  border-color: rgba(230, 197, 138, 0.38);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 236, 200, 0.1),
-    0 2px 4px rgba(0, 0, 0, 0.45),
-    0 22px 44px -16px rgba(0, 0, 0, 0.7),
-    0 60px 110px -40px rgba(0, 0, 0, 0.85),
-    0 0 90px -34px rgba(255, 150, 11, 0.22);
-}
-.menu-card[data-pos='0'] .menu-plate::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 12%;
-  right: 12%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 150, 11, 0.85), transparent);
-}
-
-/* the face: the menu's number, name and price, always readable (it is all a side card shows) */
-.menu-face {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1.5rem 1.4rem 1.3rem;
-}
-@media (min-width: 768px) {
-  .menu-face { padding: 1.55rem 2.2rem 1.35rem; }
-}
-.menu-index { font-family: var(--font-serif-display); font-style: italic; font-size: 1.2rem; line-height: 1; color: rgba(230, 197, 138, 0.8); }
-.menu-card .menu-name {
-  margin-top: 0.45rem;
-  font-size: clamp(2.7rem, 5.4vw, 4.2rem);
-  font-weight: 500;
-  line-height: 0.98;
-  letter-spacing: -0.025em;
-  white-space: nowrap;
-}
-.menu-price { display: flex; align-items: baseline; gap: 0.55rem; margin-top: 0.8rem; white-space: nowrap; }
-.menu-price-num {
-  font-family: var(--font-display);
-  font-size: clamp(1.9rem, 3.5vw, 2.7rem);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: 0.005em;
-  color: var(--color-ivory);
-}
-.menu-price-unit { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-mist); }
-.menu-card[data-pos='m1'] .menu-face, .menu-card[data-pos='m2'] .menu-face { flex-direction: row-reverse; text-align: right; }
-.menu-card[data-pos='m1'] .menu-price, .menu-card[data-pos='m2'] .menu-price { justify-content: flex-end; }
-.menu-ghost {
-  display: none;
-  font-family: var(--font-display);
-  font-size: clamp(5.5rem, 11vw, 8.5rem);
-  font-weight: 500;
-  line-height: 0.8;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(230, 197, 138, 0.2);
-  user-select: none;
-}
-@media (min-width: 640px) {
-  .menu-ghost { display: block; }
-}
-
-/* the detail: dishes, what is included and excluded, the enquiry. Only the front card shows it. */
-.menu-detail { container-type: inline-size; border-top: 1px solid rgba(230, 197, 138, 0.14); }
-.menu-card:not([data-pos='0']) .menu-detail {
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.35s ease, visibility 0s linear 0.35s;
-}
-.menu-card[data-pos='0'] .menu-detail { opacity: 1; transition: opacity 0.7s ease 0.2s; }
-.menu-body { padding: 1.4rem 1.4rem 1.6rem; }
-@media (min-width: 768px) {
-  .menu-body { padding: 1.5rem 2.2rem 1.6rem; }
-}
-@container (min-width: 440px) {
-  .menu-dishes { column-count: 2; column-gap: 2.75rem; }
-}
-.menu-foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem 1.25rem;
-  padding: 1rem 1.4rem 1.2rem;
-  background: rgba(0, 0, 0, 0.22);
-  border-top: 1px solid rgba(230, 197, 138, 0.14);
-}
-@media (min-width: 768px) {
-  .menu-foot { padding: 0.9rem 2.2rem 1.1rem; }
-}
-@media (max-width: 767px) {
-  /* the site-wide WhatsApp button sits bottom-right: keep the enquiry clear of it */
-  .menu-foot { padding-right: 4.75rem; }
-}
-.menu-min { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-mist); white-space: nowrap; }
-.menu-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  min-height: 44px;
-  padding: 0 1.3rem;
-  font-size: 11px;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: #ff960b;
-  border: 1px solid rgba(255, 150, 11, 0.65);
-  border-radius: 999px;
-  transition: background-color 0.3s, color 0.3s;
-}
-.menu-cta:hover { background-color: #ff960b; color: #060504; }
-
-/* entrance of the stage, once, and of a menu's lines each time it comes to the front. Only the start is keyframed, so each
-   element ends exactly where its own style puts it. */
-@keyframes menu-card-in {
-  from { opacity: 0; transform: translateX(0) translateZ(-760px) rotateY(0deg) scale(0.55); }
-}
-.menu-stage[data-entering='true'] .menu-card { animation: menu-card-in 1.2s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
-.menu-stage[data-entering='true'] .menu-card[data-pos='p1'], .menu-stage[data-entering='true'] .menu-card[data-pos='m1'] { animation-delay: 140ms; }
-.menu-stage[data-entering='true'] .menu-card[data-pos='p2'], .menu-stage[data-entering='true'] .menu-card[data-pos='m2'] { animation-delay: 280ms; }
-.menu-stage[data-entering='true'] .menu-card[data-pos='hr'], .menu-stage[data-entering='true'] .menu-card[data-pos='hl'] { animation-delay: 420ms; }
-@keyframes menu-face-in {
-  from { opacity: 0; }
-}
-.menu-card[data-pos='m1'] .menu-face > div, .menu-card[data-pos='m2'] .menu-face > div, .menu-card[data-pos='0'] .menu-face > div { animation: menu-face-in 0.5s ease backwards; }
-@keyframes menu-item-in {
-  from { opacity: 0; transform: translateY(14px); }
-}
-.menu-card[data-pos='0'] .menu-item {
-  animation: menu-item-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-  animation-delay: calc(0.28s + var(--i, 0) * 32ms);
-}
-
-/* floating ingredients */
-.fm-g {
-  position: absolute;
-  left: var(--l);
-  top: var(--t);
-  width: var(--w);
-  aspect-ratio: 1;
-  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.fm-float {
-  width: 100%;
-  height: 100%;
-  animation: fm-float var(--dur) ease-in-out var(--delay) infinite;
-}
-.fm-turn {
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-}
-.fm-turn[data-turn='spin'] { animation: fm-spin var(--turn-dur) linear infinite; }
-.fm-turn[data-turn='tilt'] { animation: fm-tilt var(--turn-dur) ease-in-out infinite alternate; }
-.fm-turn svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.fm-steam { animation: fm-steam 4.5s ease-in-out infinite; }
-@keyframes fm-float {
-  0%, 100% { transform: translate3d(0, 0, 0) rotateZ(var(--rz)); }
-  50% { transform: translate3d(0, calc(var(--fy) * -1), 0) rotateZ(calc(var(--rz) * -1)); }
-}
-@keyframes fm-spin { to { transform: rotateY(360deg); } }
-@keyframes fm-tilt {
-  from { transform: rotateY(-26deg) rotateX(8deg); }
-  to { transform: rotateY(26deg) rotateX(-8deg); }
-}
-@keyframes fm-steam {
-  0%, 100% { opacity: 0.2; transform: translateY(2px); }
-  50% { opacity: 0.7; transform: translateY(-3px); }
-}
-@media (max-width: 1199px) {
-  .fm-g { left: var(--ml); top: auto; bottom: var(--mb); width: var(--mw); }
-  .fm-g[data-mobile='hide'] { display: none; }
-}
-
-/* off screen or tab hidden: pause every loop (the stage keeps its last frame) */
-.menu-stage[data-live='false'] :is(.fm-float, .fm-turn, .fm-steam) { animation-play-state: paused; }
-
-@media (prefers-reduced-motion: reduce) {
-  .fm-float, .fm-turn, .fm-turn[data-turn], .fm-steam { animation: none; }
-  .fm-g, .menu-deck, .menu-track, .menu-card, .menu-plate, .menu-plate::after, .menu-detail, .menu-backdrop img { transition: none; }
-  .menu-stage[data-entering='true'] .menu-card, .menu-card[data-pos='0'] .menu-item, .menu-card .menu-face > div { animation: none; }
-}
-
-/* a browser without 3D transforms shows the front menu flat, which is still the whole menu */
-@supports not (transform-style: preserve-3d) {
-  .menu-card:not([data-pos='0']) { display: none; }
-  .fm-layer { display: none; }
+  --gmpx-hours-color-open: #1a7f37;
+  --gmpx-hours-color-closed: #b42318;
+  --gmpx-rating-color: #ff960b;
+  --gmpx-rating-color-empty: rgb(17 17 17 / 0.18);
 }

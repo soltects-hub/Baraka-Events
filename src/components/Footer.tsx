@@ -1,143 +1,110 @@
-import { useSectionNav } from '../lib/useSectionNav';
-import NeonWordmark from './NeonWordmark';
+import { useState } from 'react';
+import { useLocation } from 'react-router-dom';
+import { services, shortServiceName } from '../lib/services';
 import { WHATSAPP_URL } from '../lib/whatsapp';
-import { services } from '../lib/services';
+import { textShape } from '../lib/dots';
+import { DotCanvas } from './Dots';
+import { Btn, SmartLink, Lines } from './ui';
 
-const nav = [
+const explore = [
   { label: 'About', href: '/about' },
   { label: 'Services', href: '/services' },
   { label: 'Experiences', href: '/experiences' },
   { label: 'Portfolio', href: '/portfolio' },
   { label: 'Gallery', href: '/gallery' },
   { label: 'Team', href: '/team' },
-  { label: 'Blog', href: '/blog' },
+  { label: 'Journal', href: '/blog' },
   { label: 'Venues', href: '/venues' },
   { label: 'Contact', href: '/contact' },
-  { label: 'FAQ', href: '#faq' },
+  { label: 'FAQ', href: '/#faq' },
 ];
 
-const socials = [
-  { label: 'WhatsApp', href: WHATSAPP_URL, color: '#25D366' },
-  { label: 'Facebook', href: 'https://facebook.com/Barakaeventsofficial', color: '#1877F2' },
-  { label: 'Instagram', href: 'https://instagram.com/Barakaeventsofficial', color: '#E4405F' },
-  { label: 'YouTube', href: 'https://youtube.com/@Barakaeventsofficial', color: '#FF0000' },
-  { label: 'LinkedIn', href: 'https://linkedin.com/company/Barakaeventsofficial', color: '#0A66C2' },
+const elsewhere = [
+  { label: 'WhatsApp', href: WHATSAPP_URL },
+  { label: 'Instagram', href: 'https://instagram.com/Barakaeventsofficial' },
+  { label: 'Facebook', href: 'https://facebook.com/Barakaeventsofficial' },
+  { label: 'YouTube', href: 'https://youtube.com/@Barakaeventsofficial' },
+  { label: 'LinkedIn', href: 'https://linkedin.com/company/Barakaeventsofficial' },
 ];
+
+const wordmark = textShape('BARAKA', 600);
 
 export default function Footer() {
-  const go = useSectionNav();
+  const { pathname } = useLocation();
+  const [dotted, setDotted] = useState(false);
+  // the contact page already ends on the form, so its footer skips the closing call
+  const showClose = pathname !== '/contact';
 
   return (
-    <footer className="relative overflow-hidden border-t border-champagne/8 bg-ink pt-20 pb-14 lg:pb-10">
-      <div className="mx-auto max-w-[1400px] px-6 md:px-10">
-        <div className="grid gap-14 md:grid-cols-2 lg:grid-cols-[1.7fr_1fr_1fr_1fr]">
-          <div>
-            <a
-              href="/"
-              onClick={(e) => { e.preventDefault(); go('/'); }}
-              className="inline-flex items-center gap-4"
-            >
-              <img src="/media/logo.png" alt="Baraka Events logo" className="h-14 w-auto" loading="lazy" />
-              <span className="font-display text-3xl tracking-[0.18em] text-cream">
-                BARAKA<span className="text-champagne">.</span>
-              </span>
-            </a>
-            <p className="mt-5 max-w-sm text-sm font-light leading-relaxed text-mist">
-              An event planning and management company based in Gulberg, Lahore.
-              We plan weddings, corporate events and private celebrations across the city.
-            </p>
-            <div className="mt-6 space-y-2 text-sm font-light text-mist">
-              <p>
-                <a href="mailto:Booking@barakaevents.com" className="gold-underline hover:text-cream">Booking@barakaevents.com</a>
-              </p>
-              <p>
-                <a href="tel:+923139999039" className="gold-underline hover:text-cream">+92 313 9999039</a>
-              </p>
-              <p className="max-w-xs leading-relaxed">
-                <a
-                  href="https://maps.app.goo.gl/iXCcf5Ko2GKd6vjk7"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="gold-underline hover:text-cream"
-                >
-                  LG 13A, Big City Plaza, Liberty Roundabout,<br />Main Boulevard, Gulberg III, Lahore
-                </a>
-              </p>
+    <footer className="site-footer" data-surface="paper">
+      <div className="shell">
+        {showClose && (
+          <div className="footer__close">
+            <Lines lines={['This is where the page ends.', 'Your event starts here.']} className="t-display" />
+            <div className="btn-pair" data-reveal="" style={{ ['--d' as string]: 1 }}>
+              <Btn href="#contact" caption="Free · in person or by video">Book a consultation</Btn>
+              <Btn href={WHATSAPP_URL} variant="secondary" external extra={{ 'data-lead-placement': 'footer' }}>Message on WhatsApp</Btn>
             </div>
           </div>
+        )}
 
-          <div>
-            <p className="mb-5 text-[10px] uppercase tracking-[0.35em] text-mist-dim">Navigate</p>
-            <ul className="space-y-3">
-              {nav.map((l) => (
-                <li key={l.href}>
-                  <a
-                    href={l.href.startsWith('#') ? '/' + l.href : l.href}
-                    onClick={(e) => { e.preventDefault(); go(l.href); }}
-                    className="gold-underline text-sm font-light text-mist hover:text-cream"
-                  >
-                    {l.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+        <div className="footer__grid">
+          <div className="footer__brand">
+            <SmartLink to="/" className="brand" aria-label="Baraka Events, home">
+              <span className="brand__logo">
+                <img src="/media/logo.png" alt="Baraka Events logo" width={320} height={265} loading="lazy" />
+              </span>
+              <span className="brand__word">Baraka Events</span>
+            </SmartLink>
+            <p>Event planning and management in Gulberg, Lahore: weddings, corporate events and private celebrations, with catering from our own kitchen.</p>
+            <span className="status">Open for bookings · Lahore</span>
           </div>
 
-          {/* Every service page used to be reachable only from /services, which
-              left the site's ten most commercial URLs with a single internal
-              link each. Listing them here gives each one a link from every
-              page on the site. */}
-          <div>
-            <p className="mb-5 text-[10px] uppercase tracking-[0.35em] text-mist-dim">Services</p>
-            <ul className="space-y-3">
-              {services.map((s) => (
-                <li key={s.slug}>
-                  <a
-                    href={`/services/${s.slug}`}
-                    onClick={(e) => { e.preventDefault(); go(`/services/${s.slug}`); }}
-                    className="gold-underline text-sm font-light text-mist hover:text-cream"
-                  >
-                    {/* s.tag repeats across services ("Weddings" covers five of
-                        them), so the page title minus the city gives each link
-                        distinct, descriptive anchor text. */}
-                    {s.title.replace(/ in Lahore$/, '')}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <nav className="footer__col" aria-label="Explore">
+            <p className="footer__heading">Explore</p>
+            {explore.map((l, i) => (
+              <SmartLink key={l.href} to={l.href}>
+                <span className="menu__index">{String(i + 1).padStart(2, '0')}</span>
+                {l.label}
+              </SmartLink>
+            ))}
+          </nav>
 
-          <div>
-            <p className="mb-5 text-[10px] uppercase tracking-[0.35em] text-mist-dim">Follow</p>
-            <ul className="space-y-3">
-              {socials.map((s) => (
-                <li key={s.label}>
-                  <a
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{ '--brand': s.color } as React.CSSProperties}
-                    className="gold-underline text-sm font-light text-mist transition-colors duration-300 hover:text-[color:var(--brand)]"
-                  >
-                    {s.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-5 text-[11px] font-light tracking-wide text-mist">@Barakaeventsofficial</p>
+          <nav className="footer__col" aria-label="Services">
+            <p className="footer__heading">Services</p>
+            {services.map((s) => (
+              <SmartLink key={s.slug} to={`/services/${s.slug}`}>{shortServiceName(s.title)}</SmartLink>
+            ))}
+          </nav>
+
+          <div className="footer__col">
+            <p className="footer__heading">Visit &amp; contact</p>
+            <a href="https://maps.app.goo.gl/iXCcf5Ko2GKd6vjk7" target="_blank" rel="noopener noreferrer">
+              LG 13A, Big City Plaza, Liberty Roundabout, Main Boulevard, Gulberg III, Lahore
+            </a>
+            <a href="tel:+923139999039">+92 313 9999039</a>
+            <a href="mailto:Booking@barakaevents.com">Booking@barakaevents.com</a>
+            <p className="footer__heading" style={{ marginTop: '1.25rem' }}>Elsewhere</p>
+            {elsewhere.map((s) => (
+              <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>
+            ))}
           </div>
         </div>
 
-      </div>
-
-      {/* full-bleed neon wordmark */}
-      <NeonWordmark />
-
-      <div className="mx-auto max-w-[1400px] px-6 md:px-10">
-
-        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-champagne/8 pt-8 text-[11px] font-light tracking-wide text-mist md:flex-row">
+        <div className="footer__bottom">
           <span>&copy; {new Date().getFullYear()} Baraka Events. All rights reserved.</span>
-          <span>Crafted with Baraka &mdash; in Lahore, for Lahore</span>
+          <span>@Barakaeventsofficial · Gulberg III, Lahore</span>
+        </div>
+
+        <div className={`footer__mark${dotted ? ' is-dotted' : ''}`} aria-hidden>
+          <span className="footer__mark-fallback">BARAKA</span>
+          <DotCanvas
+            shape={wordmark}
+            className="footer__particles"
+            style={{ ['--dot-color' as string]: '#ff960b' }}
+            options={{ step: (w) => Math.max(4, Math.round(w / 280)), size: 0.6, repel: 80, intro: 'rise' }}
+            onReady={() => setDotted(true)}
+          />
         </div>
       </div>
     </footer>
