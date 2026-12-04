@@ -1,12 +1,12 @@
 import { Suspense, lazy, useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { LazyMotion, domAnimation } from 'framer-motion';
 import { SmoothScrollProvider } from './lib/scroll';
-import { useLenis } from './lib/useLenis';
-import { keepsBootPosition, clearBootPosition } from './lib/bootScroll';
+import { PageTransitions } from './lib/pageTransition';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
+import CursorHalo from './components/CursorHalo';
 import { RevealObserver } from './components/ui';
 // SmokeCursor (WebGL fluid cursor trail) is intentionally not mounted: it was
 // measured on production as the cause of 100% of main-thread long tasks
@@ -19,37 +19,55 @@ import { generateOrganizationSchema, applyStructuredData } from './seo';
 // Every other route is code-split: a first-time visit to "/" (by far the
 // most common entry point) should not have to fetch/parse the JS for
 // pages the visitor hasn't asked for yet.
-const AboutPage = lazy(() => import('./pages/AboutPage'));
-const ExperiencesPage = lazy(() => import('./pages/ExperiencesPage'));
-const PortfolioPage = lazy(() => import('./pages/PortfolioPage'));
-const GalleryPage = lazy(() => import('./pages/GalleryPage'));
-const TeamPage = lazy(() => import('./pages/TeamPage'));
-const ContactPage = lazy(() => import('./pages/ContactPage'));
-const Blog = lazy(() => import('./pages/Blog'));
-const BlogPost = lazy(() => import('./pages/BlogPost'));
-const ServicesIndexPage = lazy(() => import('./pages/ServicesIndexPage'));
-const ServicePage = lazy(() => import('./pages/ServicePage'));
+const load = {
+  AboutPage: () => import('./pages/AboutPage'),
+  ExperiencesPage: () => import('./pages/ExperiencesPage'),
+  PortfolioPage: () => import('./pages/PortfolioPage'),
+  GalleryPage: () => import('./pages/GalleryPage'),
+  TeamPage: () => import('./pages/TeamPage'),
+  ContactPage: () => import('./pages/ContactPage'),
+  Blog: () => import('./pages/Blog'),
+  BlogPost: () => import('./pages/BlogPost'),
+  ServicesIndexPage: () => import('./pages/ServicesIndexPage'),
+  ServicePage: () => import('./pages/ServicePage'),
+  VenuesIndexPage: () => import('./pages/VenuesIndexPage'),
+  VenuePage: () => import('./pages/VenuePage'),
+  VendorsIndexPage: () => import('./pages/VendorsIndexPage'),
+  VendorPage: () => import('./pages/VendorPage'),
+  NotFound: () => import('./pages/NotFound'),
+};
+const AboutPage = lazy(load.AboutPage);
+const ExperiencesPage = lazy(load.ExperiencesPage);
+const PortfolioPage = lazy(load.PortfolioPage);
+const GalleryPage = lazy(load.GalleryPage);
+const TeamPage = lazy(load.TeamPage);
+const ContactPage = lazy(load.ContactPage);
+const Blog = lazy(load.Blog);
+const BlogPost = lazy(load.BlogPost);
+const ServicesIndexPage = lazy(load.ServicesIndexPage);
+const ServicePage = lazy(load.ServicePage);
 // Foundation-phase pages (architecture proposal approved 2026-09-29, Phase 1)
 // — both render an honest "in development" state until Phase 2 adds real,
 // verified listings to src/lib/venues.ts / src/lib/vendors.ts.
-const VenuesIndexPage = lazy(() => import('./pages/VenuesIndexPage'));
-const VenuePage = lazy(() => import('./pages/VenuePage'));
-const VendorsIndexPage = lazy(() => import('./pages/VendorsIndexPage'));
-const VendorPage = lazy(() => import('./pages/VendorPage'));
-const NotFound = lazy(() => import('./pages/NotFound'));
+const VenuesIndexPage = lazy(load.VenuesIndexPage);
+const VenuePage = lazy(load.VenuePage);
+const VendorsIndexPage = lazy(load.VendorsIndexPage);
+const VendorPage = lazy(load.VendorPage);
+const NotFound = lazy(load.NotFound);
 
-function ScrollRestore() {
-  const { pathname } = useLocation();
-  const lenis = useLenis();
-  useEffect(() => {
-    // A visitor who scrolled the prerendered page while the app was still loading keeps their place.
-    if (keepsBootPosition(pathname)) return;
-    clearBootPosition();
-    lenis?.scrollTo(0, { immediate: true });
-    window.scrollTo(0, 0);
-  }, [pathname, lenis]);
-  return null;
+/** the code-split chunk a path needs, so a page transition can fetch it before swapping pages */
+function preloadRoute(pathname: string): Promise<unknown> {
+  const [, first = '', rest] = pathname.split('/');
+  const pick: Record<string, () => Promise<unknown>> = {
+    about: load.AboutPage, experiences: load.ExperiencesPage, portfolio: load.PortfolioPage, gallery: load.GalleryPage,
+    team: load.TeamPage, contact: load.ContactPage, blog: rest ? load.BlogPost : load.Blog,
+    services: rest ? load.ServicePage : load.ServicesIndexPage, venues: rest ? load.VenuePage : load.VenuesIndexPage,
+    vendors: rest ? load.VendorPage : load.VendorsIndexPage,
+  };
+  if (!first) return Promise.resolve();
+  return (pick[first] ?? load.NotFound)();
 }
+
 
 function OrganizationSchema() {
   // Mounted once at the app root (not per-page) so the business's NAP/entity
@@ -75,13 +93,13 @@ export default function App() {
           components still use `motion` and continue to work unchanged. */}
       <LazyMotion features={domAnimation}>
         <SmoothScrollProvider>
-          <ScrollRestore />
+          <PageTransitions preload={preloadRoute}>
           <OrganizationSchema />
           <RevealObserver />
           <div>
             <Navbar />
             <div id="main" tabIndex={-1} style={{ outline: 'none' }}>
-            <Suspense fallback={<div style={{ minHeight: '100vh' }} />}>
+            <Suspense fallback={<div data-route-pending="" style={{ minHeight: '100vh' }} />}>
               <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/about" element={<AboutPage />} />
@@ -105,6 +123,8 @@ export default function App() {
             <Footer />
             <WhatsAppButton />
           </div>
+          <CursorHalo />
+          </PageTransitions>
         </SmoothScrollProvider>
       </LazyMotion>
     </BrowserRouter>

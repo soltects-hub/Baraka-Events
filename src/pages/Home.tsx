@@ -40,7 +40,38 @@ export default function Home() {
   useEffect(() => {
     if (hash && lenis) {
       revealAllLazyMounts();
-      const t = setTimeout(() => lenis.scrollTo(hash, { duration: 1.2, offset: -navOffset() }), 450);
+      // The target may be in a section whose code is still loading, and the
+      // sections above it grow as they mount: wait until it exists and the
+      // page has stopped growing (up to ~4s), then glide there, and correct
+      // once more if the layout still moved underneath.
+      let t = 0;
+      let tries = 0;
+      let lastHeight = -1;
+      let steady = 0;
+      // measured from the real scroll position each time (sections mounting
+      // above can shift the page while it travels), corrected up to twice
+      const glide = (attempt: number) => {
+        const el = document.querySelector(hash);
+        if (!el) return;
+        const y = window.scrollY + el.getBoundingClientRect().top - navOffset();
+        lenis.scrollTo(y, {
+          duration: attempt ? 0.5 : 1.2,
+          force: true,
+          onComplete: () => {
+            const off = el.getBoundingClientRect().top - navOffset();
+            if (attempt < 2 && Math.abs(off) > 8) glide(attempt + 1);
+          },
+        });
+      };
+      const go = () => {
+        const height = document.documentElement.scrollHeight;
+        steady = height === lastHeight ? steady + 1 : 0;
+        lastHeight = height;
+        const ready = !!document.querySelector(hash) && steady >= 3;
+        if (ready || ++tries > 25) glide(0);
+        else t = window.setTimeout(go, 160);
+      };
+      t = window.setTimeout(go, 450);
       return () => clearTimeout(t);
     }
   }, [hash, lenis]);

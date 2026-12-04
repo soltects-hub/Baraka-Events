@@ -589,6 +589,8 @@ body {
   padding-right: calc(var(--gutter) + 4.25rem);
 }
 .work-orbit__caption > * { pointer-events: auto; }
+/* narrow phones: let the button drop under the arrows rather than run under the floating buttons */
+.work-orbit__nav { flex-wrap: wrap; min-width: 0; }
 .is-orbit .work-orbit__caption, .is-orbit .work-orbit__counter { transition: opacity .45s var(--ease-out), translate .45s var(--ease-out); }
 .is-orbit.is-empty .work-orbit__caption { opacity: 0; translate: 0 .75rem; pointer-events: none; }
 .is-orbit.is-empty .work-orbit__caption > * { pointer-events: none; }
@@ -963,7 +965,14 @@ html[data-intro] .intro { position: fixed; inset: 0; z-index: 300; display: bloc
 html[data-intro] .hero__grid { animation: intro-zoom 1.5s cubic-bezier(.76, 0, .24, 1) both; animation-delay: .35s; }
 @keyframes intro-zoom { from { scale: 1.35; } }
 
-/* page transitions between routes (where the browser supports them) */
+/* ── Cursor halo (CursorHalo.tsx): a dot trail behind the mouse ───── */
+.cursor-halo { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; mix-blend-mode: difference; }
+
+/* ── Page transitions (lib/pageTransition.tsx drives them between routes;
+   @view-transition covers full page loads): the old page shrinks back and
+   slides up, the new one rises from below and grows into place, over the
+   void colour. Browsers without support just navigate. ───────────── */
+@view-transition { navigation: auto; }
 ::view-transition { background: var(--brand-void); }
 ::view-transition-old(root) { animation: page-leave .9s both; transform-origin: 50% 0; }
 ::view-transition-new(root) { animation: page-arrive 1.2s both; transform-origin: 50% 0; }

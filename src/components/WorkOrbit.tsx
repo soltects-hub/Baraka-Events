@@ -16,8 +16,6 @@ const work = [
 ];
 const SLOT = { title: 'Your event', tag: 'Could be next' };
 const TOTAL = work.length + 1;
-/** share of the pinned scroll spent on the title before the first screen arrives */
-const LEAD = 0.14;
 const pad = (n: number) => String(n).padStart(2, '0');
 
 function supportsWebGL() {
@@ -31,6 +29,7 @@ function supportsWebGL() {
 
 export default function WorkOrbit() {
   const root = useRef<HTMLElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const cursor = useRef<HTMLDivElement>(null);
   const api = useRef<OrbitApi | null>(null);
@@ -39,14 +38,15 @@ export default function WorkOrbit() {
   const [orbit] = useState(() => typeof matchMedia !== 'undefined' && !matchMedia('(prefers-reduced-motion: reduce)').matches && supportsWebGL());
   const [active, setActive] = useState(0);
   const [empty, setEmpty] = useState(true);
-  const [switching, setSwitching] = useState(false);
+  const [switching, setSwitching] = useState(0);
   const [pointing, setPointing] = useState(false);
   const [dragging, setDragging] = useState(false);
-  const dragRef = useRef(0);
-  const dragTimer = useRef(0);
-  const scrollPos = useRef(0);
+  const lenisRef = useRef(lenis);
+  useEffect(() => {
+    lenisRef.current = lenis;
+  }, [lenis]);
 
-  // load three.js and build the ring once the section is close
+  // load three.js and build the ring once the section is about a screen away
   useEffect(() => {
     if (!orbit) return;
     const el = root.current!;
@@ -55,101 +55,42 @@ export default function WorkOrbit() {
       if (!e.isIntersecting || api.current) return;
       io.disconnect();
       const { createOrbit } = await import('../lib/orbit');
-      if (disposed || !canvas.current) return;
+      if (disposed || !canvas.current || !stage.current) return;
       api.current = createOrbit(
+        el,
+        stage.current,
         canvas.current,
         [...work.map((w) => ({ src: w.src })), { card: { title: `${SLOT.title}.`, sub: `${SLOT.tag}.` } }],
         {
-          onHover(index, x, y) {
-            setPointing(index !== null);
-            const c = cursor.current;
-            if (c) {
-              c.style.transform = `translate(${x}px, ${y}px)`;
-              c.classList.toggle('is-on', index !== null);
-            }
+          onIndex(i) {
+            setActive(i);
+            setSwitching((n) => n + 1);
           },
-          onClick(index) {
-            if (index === TOTAL - 1) {
-              lenis?.scrollTo('#contact', { duration: 1.4 });
-            } else navigate('/portfolio');
+          onEmpty: setEmpty,
+          onPointing(on) {
+            setPointing(on);
+            cursor.current?.classList.toggle('is-on', on);
           },
-          onDragDelta(d) {
-            dragRef.current = d;
-            setDragging(true);
-            window.clearTimeout(dragTimer.current);
-            dragTimer.current = window.setTimeout(() => setDragging(false), 200);
-            onDrag();
+          onDragging: setDragging,
+          onPointer(x, y) {
+            if (cursor.current) cursor.current.style.transform = `translate(${x}px, ${y}px)`;
           },
-        }
+          onOpen(i) {
+            if (i === TOTAL - 1) lenisRef.current?.scrollTo('#contact', { duration: 1.4 });
+            else navigate('/portfolio');
+          },
+        },
+        () => lenisRef.current
       );
-      api.current.setTarget(scrollPos.current);
-    }, { rootMargin: '100% 0px' });
+    }, { rootMargin: '120% 0px' });
     io.observe(el);
-    function onDrag() {
-      const idx = Math.round(scrollPos.current + dragRef.current);
-      setActive(Math.min(TOTAL - 1, Math.max(0, idx)));
-    }
     return () => {
       disposed = true;
       io.disconnect();
       api.current?.destroy();
       api.current = null;
     };
-  }, [orbit, navigate, lenis]);
-
-  // scroll drives the ring
-  useEffect(() => {
-    if (!orbit) return;
-    const el = root.current!;
-    let raf = 0;
-    let last = -1;
-    const update = () => {
-      raf = 0;
-      // the stage is sticky, so its offsetTop moves while pinned: measure from the seam instead
-      const lead = parseFloat(getComputedStyle(el).paddingTop) || 0;
-      const r = el.getBoundingClientRect();
-      const top = r.top + lead;
-      const span = r.height - lead - window.innerHeight;
-      const p = span > 0 ? Math.min(1, Math.max(0, -top / span)) : 0;
-      // the first stretch shows the title alone while the first screen swings in
-      // from the right, then each screen takes the front in turn
-      const pos = p < LEAD ? -2.4 * (1 - p / LEAD) : ((p - LEAD) / (1 - LEAD)) * (TOTAL - 1);
-      scrollPos.current = pos;
-      api.current?.setTarget(pos);
-      setEmpty(p < LEAD * 0.7);
-      const idx = Math.max(0, Math.round(pos + dragRef.current));
-      const now = Math.min(TOTAL - 1, idx);
-      if (now !== last) {
-        last = now;
-        setActive(now);
-        setSwitching(false);
-        requestAnimationFrame(() => setSwitching(true));
-      }
-    };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      cancelAnimationFrame(raf);
-    };
-  }, [orbit]);
-
-  // the arrows scroll the page to the neighbouring screen
-  const step = (dir: 1 | -1) => {
-    const el = root.current;
-    if (!el) return;
-    const lead = parseFloat(getComputedStyle(el).paddingTop) || 0;
-    const next = Math.min(TOTAL - 1, Math.max(0, active + dir));
-    dragRef.current = 0;
-    const span = el.offsetHeight - lead - window.innerHeight;
-    const p = LEAD + (next / (TOTAL - 1)) * (1 - LEAD);
-    const y = el.getBoundingClientRect().top + window.scrollY + lead + p * span;
-    if (lenis) lenis.scrollTo(y, { duration: 1.1 });
-    else window.scrollTo({ top: y, behavior: 'smooth' });
-  };
+  }, [orbit, navigate]);
 
   const isSlot = active === TOTAL - 1;
   const now = isSlot ? SLOT : work[active];
@@ -165,11 +106,11 @@ export default function WorkOrbit() {
     >
       <span id="gallery" style={{ position: 'absolute', top: 0 }} aria-hidden />
       <Seam from="#141414" />
-      <div className="work-orbit__stage">
+      <div className="work-orbit__stage" ref={stage} tabIndex={-1}>
         <div className="grain" aria-hidden />
         <div className="work-orbit__top shell">
           <Eyebrow>Selected work</Eyebrow>
-          <span className="work-orbit__counter counter" aria-hidden><b>{pad(active + 1)}</b>/{pad(TOTAL)}</span>
+          <span className="work-orbit__counter counter" aria-hidden><b key={switching}>{pad(active + 1)}</b>/{pad(TOTAL)}</span>
         </div>
 
         <h2 id="work-heading" className="work-orbit__title lines" data-reveal="">
@@ -179,16 +120,16 @@ export default function WorkOrbit() {
 
         {orbit && (
           <>
-            <canvas ref={canvas} className="work-orbit__canvas" aria-label="Selected work: drag or scroll to turn" role="img" data-runtime-only="" />
+            <canvas ref={canvas} className="work-orbit__canvas" aria-hidden data-runtime-only="" />
             <div ref={cursor} className="work-orbit__cursor" aria-hidden data-runtime-only=""><span>View</span></div>
             <div className="work-orbit__caption shell" data-runtime-only="">
-              <div className="work-orbit__now" aria-live="polite">
+              <p className="work-orbit__now" aria-live="polite" key={switching}>
                 <span className="work__title">{now.title}</span>
                 <span className="work__tag">{now.tag}</span>
-              </div>
+              </p>
               <div className="work-orbit__nav">
-                <button type="button" className="work-orbit__arrow" onClick={() => step(-1)} aria-label="Previous project" disabled={active === 0}><ArrowLeft /></button>
-                <button type="button" className="work-orbit__arrow" onClick={() => step(1)} aria-label="Next project" disabled={isSlot}><Arrow /></button>
+                <button type="button" className="work-orbit__arrow" onClick={() => api.current?.step(-1)} aria-label="Previous project"><ArrowLeft /></button>
+                <button type="button" className="work-orbit__arrow" onClick={() => api.current?.step(1)} aria-label="Next project"><Arrow /></button>
                 {isSlot ? (
                   <Btn href="#contact" compact>Start your event</Btn>
                 ) : (
