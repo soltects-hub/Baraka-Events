@@ -10,7 +10,10 @@ import { useEffect } from 'react';
  * faint trace on light and dark surfaces alike. The system cursor is kept.
  *
  * Mouse only (fine pointer with hover); off for touch and reduced motion.
- * The loop sleeps as soon as the last stamp has aged out.
+ * The loop sleeps as soon as the last stamp has aged out, and the canvas is
+ * taken out of rendering until the pointer moves again: a full-screen blend
+ * layer costs the browser a pass over the whole page on every scroll frame,
+ * even while it is empty.
  */
 const GRID = 4; // the site's dot grid
 const RADIUS = 40; // px radius of a fresh stamp
@@ -33,6 +36,7 @@ export default function CursorHalo() {
     canvas.setAttribute('aria-hidden', 'true');
     canvas.className = 'cursor-halo';
     canvas.setAttribute('data-runtime-only', '');
+    canvas.style.display = 'none';
     document.body.appendChild(canvas);
     const ctx = canvas.getContext('2d');
     if (!ctx) {
@@ -65,7 +69,10 @@ export default function CursorHalo() {
       while (stamps.length && now - stamps[0].born >= LIFE) stamps.shift();
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-      if (!stamps.length) return;
+      if (!stamps.length) {
+        canvas.style.display = 'none';
+        return;
+      }
 
       // splat every stamp into the grid, keeping the strongest per cell
       for (const st of stamps) {
@@ -130,7 +137,10 @@ export default function CursorHalo() {
       const head = stamps[stamps.length - 1];
       if (head) head.born = now;
       if (stamps.length > MAX_STAMPS) stamps.splice(0, stamps.length - MAX_STAMPS);
-      if (!raf) raf = requestAnimationFrame(frame);
+      if (!raf) {
+        canvas.style.display = '';
+        raf = requestAnimationFrame(frame);
+      }
     };
     const onLeave = () => {
       last = null;

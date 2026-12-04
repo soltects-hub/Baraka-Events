@@ -16,10 +16,13 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   const lenis = useSyncExternalStore(subscribe, getSnapshot);
 
   useEffect(() => {
+    // The reference's settings: each wheel step eases out over 1.15s on an
+    // exponential curve. It answers a step sooner than the old lerp (0.085)
+    // and comes to a clean stop instead of creeping. Touch stays native, and
+    // with reduced motion Lenis stops smoothing on its own.
     const instance = new Lenis({
-      lerp: 0.085,
-      wheelMultiplier: 1,
-      touchMultiplier: 1.4,
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     });
     lenisRef.current = instance;
     listeners.current.forEach((notify) => notify());
