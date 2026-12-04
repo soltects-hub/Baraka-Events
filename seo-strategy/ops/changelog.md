@@ -2,6 +2,7 @@
 
 Newest first. One line per shipped or prepared change: date · what · where (branch/PR) · status.
 
+- 2026-12-04 · **RELEASED** Typography Raleway + EB Garamond (owner-approved 4 Dec): PR #109 squash-merged `adf04c7`, Vercel production success 09:41 UTC. Live: fonts 60/60 (5 pages × desktop/mobile: H1 EB Garamond, body Raleway, only those 2 faces load, no h-scroll, no JS errors), SEO 27/27, leads 23/23, identical to the pre-merge baseline. Contact form still has no Formspree endpoint (O25, owner Vercel variable). Campaign #108 paused by owner; #103/#104 untouched · main · live
 - 2026-12-03 · Typography Raleway + EB Garamond (owner choice); 216 layout checks, leads 36/36, SEO diff 0, fonts 175→137 kB · `design/typography-2027` · draft PR #109 · awaiting owner approval. Palette alignment next, separate PR
 - 2026-12-03 · Owner operating charter 2027 recorded (Raleway + Garamond, palette, production protection, workflow) · `ops/operating-charter-2027.md` · standing rules
 - 2026-12-03 · Seasonal campaign "The 2027 Celebration Edit": announcement bar, festive layer, /celebration-edit-2027 (noindex). Off in production until `ownerApproved`; all offers/terms/deadline proposed. QA 231/231, lead regression 36/36, SEO diff 0 · `campaign/celebration-edit-2027` · draft PR #108 · awaiting owner approval
