@@ -84,7 +84,7 @@
 }
 [data-surface="graphite"] {
   color-scheme: dark;
-  --canvas: var(--brand-graphite); --ink: var(--brand-white); --ink-soft: #e6e6e6;
+  --canvas: var(--brand-graphite); --ink: var(--brand-white); --ink-soft: #f2f2f2; /* 4.83:1 on #6a6a6a */
   --rule: #ffffff40; --panel: var(--brand-graphite-panel); --panel-ink: var(--brand-white);
   --field: #ffffff1a; --btn-border: #ffffff59; --ring: #ffffff73;
   --dot-field: rgb(255 255 255 / .1); --accent-ink: var(--brand-white);
@@ -708,7 +708,10 @@ body {
 .ticker__vis > span { display: block; height: 1em; line-height: 1em; }
 .ticker__col { overflow: clip; -webkit-mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent); }
 .ticker__reel { display: flex; flex-direction: column; line-height: 1em; transform: translateY(0); transition: transform 1.6s cubic-bezier(.22, 1, .36, 1); transition-delay: calc(var(--i, 0) * 90ms); }
-.ticker__reel > span { height: 1em; display: block; text-align: center; }
+.ticker__reel::before { content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9"; white-space: pre; display: block; line-height: 1em; text-align: center; }
+/* without JavaScript the reels never roll: show the price itself */
+html:not(.js) .ticker__src { position: static; opacity: 1; }
+html:not(.js) .ticker__vis { display: none; }
 .ticker.is-rolled .ticker__reel { transform: translateY(calc(var(--n) * -1em)); }
 
 /* ── Posts (journal cards) ──────────────────────────────────────── */

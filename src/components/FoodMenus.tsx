@@ -104,9 +104,8 @@ function Ticker({ text }: { text: string }) {
           const idx = d++;
           return (
             <span key={i} className="ticker__col">
-              <span className="ticker__reel" style={{ ['--n' as string]: n, ['--i' as string]: idx }}>
-                {Array.from({ length: n + 1 }, (_, k) => <span key={k}>{k % 10}</span>)}
-              </span>
+              {/* the digits are drawn by CSS so the page text stays the real price */}
+              <span className="ticker__reel" style={{ ['--n' as string]: n, ['--i' as string]: idx }} />
             </span>
           );
         })}

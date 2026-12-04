@@ -30,8 +30,8 @@ export default function Hero() {
         </p>
 
         <h1 className="hero__title" data-enter="" style={{ ['--d' as string]: 1 }}>
-          Event planners in Lahore.{' '}
-          <span className="sheen">Weddings, corporate events and private celebrations, planned and run by one team.</span>
+          Event Planners in Lahore.{' '}
+          <span className="sheen">Weddings, corporate, private.</span>
         </h1>
 
         <div className="hero__offer" data-enter="" style={{ ['--d' as string]: 2 }}>
