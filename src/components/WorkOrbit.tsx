@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { OrbitApi } from '../lib/orbit';
 import { useLenis } from '../lib/useLenis';
+import { glideToSection } from '../lib/glide';
+import { revealAllLazyMounts } from '../lib/lazyMountRegistry';
 import { Seam } from './Dots';
 import { Btn, Eyebrow, SmartLink, Arrow, ArrowLeft, Plus, ArrowUpRight } from './ui';
 
@@ -76,7 +78,10 @@ export default function WorkOrbit() {
             if (cursor.current) cursor.current.style.transform = `translate(${x}px, ${y}px)`;
           },
           onOpen(i) {
-            if (i === TOTAL - 1) lenisRef.current?.scrollTo('#contact', { duration: 1.4 });
+            if (i === TOTAL - 1) {
+              revealAllLazyMounts();
+              glideToSection(lenisRef.current, '#contact');
+            }
             else navigate('/portfolio');
           },
         },

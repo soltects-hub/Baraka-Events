@@ -102,7 +102,10 @@ export default function Navbar() {
         onClose={() => setOpen(false)}
         onClick={(e) => { if (e.target === e.currentTarget) hide(); }}
       >
-        <div className="menu__panel">
+        {/* data-lenis-prevent: Lenis is stopped while the menu is open and would
+            otherwise cancel every wheel and touch, so a panel taller than the
+            screen could not scroll */}
+        <div className="menu__panel" data-lenis-prevent>
           <div className="menu__top">
             <span className="menu__title">Menu</span>
             <button type="button" className="menu__close" onClick={hide} aria-label="Close menu">
@@ -116,6 +119,7 @@ export default function Navbar() {
                 <div key={l.href} style={{ display: 'contents' }}>
                   <a
                     href={l.href}
+                    className="menu__link"
                     onClick={(e) => go(e, l.href)}
                     onMouseEnter={(e) => moveHighlight(e.currentTarget)}
                     onFocus={(e) => moveHighlight(e.currentTarget)}
@@ -126,13 +130,24 @@ export default function Navbar() {
                     <span>{l.label}</span>
                   </a>
                   {l.label === 'Services' && (
-                    <div className="menu__sub">
-                      {services.map((s) => (
-                        <Link key={s.slug} to={`/services/${s.slug}`} onClick={hide}>
-                          {shortServiceName(s.title)}
-                        </Link>
-                      ))}
-                    </div>
+                    <ul className="menu__sub" aria-label="Service pages" onMouseEnter={() => moveHighlight(null)}>
+                      {services.map((s, j) => {
+                        const href = `/services/${s.slug}`;
+                        return (
+                          <li key={s.slug}>
+                            <Link
+                              to={href}
+                              className="menu__sublink"
+                              onClick={hide}
+                              aria-current={pathname === href ? 'page' : undefined}
+                              style={{ ['--j' as string]: j }}
+                            >
+                              <span>{shortServiceName(s.title)}</span>
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
                   )}
                 </div>
               ))}
