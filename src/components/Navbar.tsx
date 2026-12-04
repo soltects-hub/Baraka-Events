@@ -162,7 +162,7 @@ export default function Navbar() {
             className="flex shrink-0 items-center gap-3"
           >
             <img
-              src="/media/logo.png"
+              src="/media/logo-baraka.png"
               alt="Baraka Events logo"
               className={`w-auto transition-all duration-500 ${scrolled ? 'h-9' : 'h-11'}`}
             />
