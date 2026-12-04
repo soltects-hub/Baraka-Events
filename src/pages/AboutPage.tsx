@@ -177,9 +177,9 @@ export default function AboutPage() {
             {values.map((v) => (
               <motion.div
                 key={v.n}
-                className="border-l border-champagne/30 pl-6"
+                className="border-l-[6px] border-flame pl-6"
               >
-                <span className="font-display text-sm italic text-champagne/60">{v.n}</span>
+                <span className="font-serif-display text-[18px] text-flame">{v.n}</span>
                 <h3 className="mt-2 font-display text-xl font-light md:text-2xl">{v.title}</h3>
                 <p className="mt-3 text-sm font-light leading-relaxed text-mist">{v.body}</p>
               </motion.div>

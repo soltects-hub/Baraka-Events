@@ -105,7 +105,7 @@ The splash screen ("Walima" intro) is removed.
 - glows, grain and gradient text.
 
 **Kept:**
-- one short fade-up per section as it enters, which is fully off under reduced motion;
+- a short rise (position only, never opacity) as a block scrolls in, only in browsers with scroll timelines and fully off under reduced motion;
 - hover states (underline, image darkening);
 - smooth scrolling for in-page links, because the navigation depends on it.
 
@@ -118,7 +118,21 @@ The splash screen ("Walima" intro) is removed.
   - GA4 `generate_lead` and the Google Ads WhatsApp conversion.
 - **Checked before the PR is opened:**
   - a metadata diff against production (0 changes required) and the sitemap and `llms.txt` byte-compared;
-  - the 36-check lead-tracking suite;
+  - the 35-check lead-tracking suite;
   - layout checks on every page at desktop, tablet and phone widths (no horizontal scroll, tap targets, no JS errors);
   - automated contrast checks;
   - screenshots.
+
+## 8. QA results (4 Dec 2026, local production build of this branch)
+
+| Check | Result |
+|---|---|
+| `tsc -b`, `eslint .` | clean |
+| `npm run build` + prerender | 56 routes prerendered, 0 skipped |
+| SEO metadata diff vs production build (title, description, canonical, robots, og:url, H1, JSON-LD types), all 56 pages | 0 changes, 0 invalid JSON-LD |
+| `sitemap.xml`, `llms.txt`, `robots.txt` | byte-identical |
+| Links in prerendered HTML (internal, external, `tel:`, `mailto:`), every page | none lost |
+| Lead-tracking suite (WhatsApp, call, `generate_lead`, Ads WhatsApp conversion, contact form) | 35/35. The form-success check needs a Formspree endpoint compiled in, so it was run against a build with a test endpoint; production still has none (owner item). |
+| Horizontal overflow, 56 routes × 1440 / 1024 / 768 / 360 px | 0 |
+| JavaScript errors, same matrix | 0 |
+| axe-core WCAG 2 A/AA, 56 routes × desktop + phone | 0 violations (after fixing two contrast findings) |

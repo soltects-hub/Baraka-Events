@@ -17,12 +17,12 @@ export default function LeadershipProfile() {
       </figure>
 
       <div className="md:col-span-7 md:pb-4 md:pl-6">
-        <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-flame">Founder &amp; Chief Executive</p>
+        <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-gold">Founder &amp; Chief Executive</p>
         <h3 className="mt-4 text-[52px] leading-[0.95] md:text-[96px]">{leader.name}</h3>
         <p className="mt-4 text-[13px] font-semibold uppercase tracking-[0.14em] text-mist-dim">
           {leader.role} &middot; Baraka Events
         </p>
-        <p className="mt-8 max-w-xl border-l-[6px] border-flame pl-5 text-[18px] leading-relaxed text-paper">{leader.bio}</p>
+        <p className="mt-8 max-w-xl border-l-[6px] border-flame pl-5 text-[18px] leading-relaxed text-cream">{leader.bio}</p>
       </div>
     </div>
   );

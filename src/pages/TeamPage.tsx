@@ -86,7 +86,7 @@ export default function TeamPage() {
             {expertise.map((e) => (
               <motion.div
                 key={e.h}
-                className="border-l border-champagne/30 pl-6"
+                className="border-l-[6px] border-flame pl-6"
               >
                 <h3 className="font-display text-xl font-light md:text-2xl">{e.h}</h3>
                 <p className="mt-3 text-sm font-light leading-relaxed text-mist">{e.p}</p>
