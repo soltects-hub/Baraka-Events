@@ -7,6 +7,7 @@ import { keepsBootPosition, clearBootPosition } from './lib/bootScroll';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
+import { RevealObserver } from './components/ui';
 // SmokeCursor (WebGL fluid cursor trail) is intentionally not mounted: it was
 // measured on production as the cause of 100% of main-thread long tasks
 // (951ms blocking across ~15s of normal hover+scroll; 0ms with it disabled).
@@ -76,9 +77,11 @@ export default function App() {
         <SmoothScrollProvider>
           <ScrollRestore />
           <OrganizationSchema />
+          <RevealObserver />
           <div>
             <Navbar />
-            <Suspense fallback={<div className="min-h-screen bg-ink" />}>
+            <div id="main" tabIndex={-1} style={{ outline: 'none' }}>
+            <Suspense fallback={<div style={{ minHeight: '100vh' }} />}>
               <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/about" element={<AboutPage />} />
@@ -98,6 +101,7 @@ export default function App() {
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>
+            </div>
             <Footer />
             <WhatsAppButton />
           </div>

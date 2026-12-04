@@ -8,17 +8,14 @@ import { faqs } from '../lib/faqs';
 import LazyMount from '../components/LazyMount';
 import { revealAllLazyMounts } from '../lib/lazyMountRegistry';
 
-// Everything below Hero is code-split, so none of it weighs on the first paint.
-// The 2027 redesign removed the splash screen and the purely decorative sections
-// (marquees, text strips, design studio, depth fly-through, 3D gallery).
-const StickyServices = lazy(() => import('../components/StickyServices'));
-const HorizontalPortfolio = lazy(() => import('../components/HorizontalPortfolio'));
-const DollyZoom = lazy(() => import('../components/DollyZoom'));
-const About = lazy(() => import('../components/About'));
-const FoodMenus = lazy(() => import('../components/FoodMenus'));
-const Process = lazy(() => import('../components/Process'));
-const Team = lazy(() => import('../components/Team'));
+// The homepage follows the reference's section order: hero, approach (statement
+// and bento), the pinned process dial, the work orbit, pricing, FAQ, contact.
+// Everything below the hero is code-split.
+const Approach = lazy(() => import('../components/Approach'));
+const ProcessDial = lazy(() => import('../components/ProcessDial'));
+const WorkOrbit = lazy(() => import('../components/WorkOrbit'));
 const Testimonials = lazy(() => import('../components/Testimonials'));
+const FoodMenus = lazy(() => import('../components/FoodMenus'));
 const FAQ = lazy(() => import('../components/FAQ'));
 const Contact = lazy(() => import('../components/Contact'));
 const LocationMap = lazy(() => import('../components/LocationMap'));
@@ -35,8 +32,7 @@ export default function Home() {
   });
 
   useEffect(() => {
-    // Organization/LocalBusiness schema is applied once, sitewide, in App.tsx
-    // (see OrganizationSchema) — this only needs what's specific to Home.
+    // Organization/LocalBusiness schema is applied once, sitewide, in App.tsx.
     applyStructuredData(composeSchemaGraph([generateWebsiteSchema(), generateFAQSchema(faqs)]));
   }, []);
 
@@ -44,7 +40,7 @@ export default function Home() {
   useEffect(() => {
     if (hash && lenis) {
       revealAllLazyMounts();
-      const t = setTimeout(() => lenis.scrollTo(hash, { duration: 1.2, offset: -navOffset() }), 350);
+      const t = setTimeout(() => lenis.scrollTo(hash, { duration: 1.2, offset: -navOffset() }), 450);
       return () => clearTimeout(t);
     }
   }, [hash, lenis]);
@@ -52,53 +48,26 @@ export default function Home() {
   return (
     <main>
       <Hero />
-      <LazyMount anchorId="experiences" rootMargin="300% 0px">
-        <Suspense fallback={null}>
-          <StickyServices />
-        </Suspense>
-      </LazyMount>
-      {/* Not lazy-mounted: Hero's "See our work" button jumps straight to
-          #portfolio (and the nav to #gallery) the instant the page loads. */}
+      {/* Not lazy-mounted: the hero buttons jump to #portfolio and #contact the
+          instant the page loads, and the sections between them set the offsets. */}
       <Suspense fallback={null}>
-        <HorizontalPortfolio />
+        <Approach />
+        <ProcessDial />
+        <WorkOrbit />
       </Suspense>
-      <LazyMount>
-        <Suspense fallback={null}>
-          <DollyZoom />
-        </Suspense>
-      </LazyMount>
-      <LazyMount anchorId="about">
-        <Suspense fallback={null}>
-          <About />
-        </Suspense>
-      </LazyMount>
-      <LazyMount anchorId="menu">
-        <Suspense fallback={null}>
-          <FoodMenus />
-        </Suspense>
-      </LazyMount>
-      <LazyMount anchorId="process">
-        <Suspense fallback={null}>
-          <Process />
-        </Suspense>
-      </LazyMount>
-      <LazyMount anchorId="team">
-        <Suspense fallback={null}>
-          <Team />
-        </Suspense>
-      </LazyMount>
       <LazyMount anchorId="testimonials">
         <Suspense fallback={null}>
           <Testimonials />
         </Suspense>
       </LazyMount>
+      <Suspense fallback={null}>
+        <FoodMenus />
+      </Suspense>
       <LazyMount anchorId="faq">
         <Suspense fallback={null}>
           <FAQ />
         </Suspense>
       </LazyMount>
-      {/* Not lazy-mounted: the Hero and Navbar booking buttons jump straight
-          to #contact the instant the page loads. */}
       <Suspense fallback={null}>
         <Contact />
       </Suspense>

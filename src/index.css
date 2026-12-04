@@ -1,226 +1,163 @@
 @import "tailwindcss";
+@import "./styles/system.css";
 
 /* ===========================================================================
- * Baraka Events — visual identity 2027
- * Shock Orange #FF6A00 · Pure White #FFFFFF · Deep Black #111111.
- * Raleway (interface, body, buttons) · EB Garamond (headings, editorial).
+ * Baraka Events — reconstruction of the miscstudio.nl design system.
  *
- * Contrast (WCAG): black on orange 6.6:1 and orange on black 6.6:1 pass;
- * white on orange and orange on white are 2.9:1 and fail even for large text,
- * so on white orange is only ever a fill, a rule or a block, never text, and
- * every orange button carries black text.
+ * Type: Overused Grotesk (SIL OFL 1.1, public/fonts/OverusedGrotesk-OFL.txt),
+ * 500 weight, tight tracking. Colour: the reference's neutrals and surfaces
+ * with Baraka orange #FF960B as the accent. Orange fills carry #111 text
+ * (8.7:1); white on orange (2.2:1) and orange text on white are never used.
+ * On light surfaces accent text is the deep orange #9A4D00 (5.0:1 on #e9e9e9).
  *
- * Colour is set per section by tone (white, orange, black). Each tone
- * redefines the shared colour tokens, so every utility on every page that uses
- * a token (bg-ink, text-cream, text-mist, border-champagne, text-gold ...)
- * follows the section it sits in. White is the site default.
+ * The design system itself (tokens, surfaces, components) lives in
+ * styles/system.css. This file maps the older Tailwind colour tokens that the
+ * inner pages still use onto the same surfaces, so a `text-cream` or `bg-ink`
+ * follows whatever surface it sits on.
  * ======================================================================== */
 
 @theme {
-  /* surfaces (the white tone values; tones below redefine them) */
   --color-ink: #ffffff;
   --color-ink-2: #ffffff;
-  --color-ink-3: #f4f4f4;
+  --color-ink-3: #f5f5f5;
   --color-ink-4: #ededed;
   --color-ink-5: #e2e2e2;
 
-  /* the accent: a fill on white, a fill or text on black, black on orange */
-  --color-gold: #ff6a00;
-  --color-gold-hot: #ff6a00;
-  --color-gold-deep: #ff6a00;
+  --color-gold: #ff960b;
+  --color-gold-hot: #ff960b;
+  --color-gold-deep: #9a4d00;
   --color-gold-soft: #111111;
 
-  /* text and rules */
   --color-cream: #111111;
   --color-ivory: #111111;
-  --color-mist: #3a3a3a;
-  --color-mist-dim: #595959;
+  --color-mist: #686868;
+  --color-mist-dim: #686868;
   --color-champagne: #111111;
-  --color-bronze: #ff6a00;
+  --color-bronze: #ff960b;
   --color-bronze-deep: #111111;
 
-  /* fixed brand colours, never re-toned */
-  --color-flame: #ff6a00;
+  --color-flame: #ff960b;
   --color-paper: #ffffff;
   --color-coal: #111111;
+  --color-void: #141414;
 
-  --font-display: "Raleway", "Helvetica Neue", Arial, sans-serif;
-  --font-body: "Raleway", "Helvetica Neue", Arial, sans-serif;
-  --font-serif-display: "EB Garamond", Garamond, "Times New Roman", serif;
-  --font-heading: "EB Garamond", Garamond, "Times New Roman", serif;
+  --font-display: "Overused Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: "Overused Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-sans: "Overused Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-serif-display: "Overused Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-heading: "Overused Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-weight-light: 400;
 
-  /* square corners: the editorial language has no rounded containers */
-  --radius-xs: 0px;
-  --radius-sm: 0px;
-  --radius-md: 0px;
-  --radius-lg: 0px;
-  --radius-xl: 0px;
-  --radius-2xl: 0px;
-  --radius-3xl: 0px;
-  --radius-4xl: 0px;
+  --radius-xs: 0.375rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: clamp(1rem, 0.7rem + 1.2vw, 2rem);
+  --radius-3xl: clamp(1.5rem, 1.0628rem + 1.7937vw, 3rem);
+  --radius-4xl: clamp(1.5rem, 1.0628rem + 1.7937vw, 3rem);
 }
 
-:root { --heading-color: #111111; --link-rule: #ff6a00; }
-
-/* ---------- tones ---------- */
-.tone-white {
-  --color-ink: #ffffff; --color-ink-2: #ffffff; --color-ink-3: #f4f4f4; --color-ink-4: #ededed; --color-ink-5: #e2e2e2;
-  --color-cream: #111111; --color-ivory: #111111; --color-mist: #3a3a3a; --color-mist-dim: #595959;
-  --color-champagne: #111111; --color-gold-soft: #111111; --color-bronze: #ff6a00; --color-bronze-deep: #111111;
-  --color-gold: #ff6a00; --color-gold-hot: #ff6a00; --color-gold-deep: #ff6a00;
-  --heading-color: #111111; --link-rule: #ff6a00;
-  background-color: #ffffff; color: #111111;
+/* ---------- the old tone classes are now surfaces ---------- */
+:root, .tone-white, [data-surface="light"], [data-surface="paper"] {
+  --color-ink: #ffffff; --color-ink-2: #ffffff; --color-ink-3: #f5f5f5; --color-ink-4: #ededed; --color-ink-5: #e2e2e2;
+  --color-cream: #111111; --color-ivory: #111111; --color-mist: #686868; --color-mist-dim: #686868;
+  --color-champagne: #111111; --color-gold-soft: #111111; --color-bronze: #ff960b; --color-bronze-deep: #111111;
+  --color-gold: #ff960b; --color-gold-hot: #ff960b; --color-gold-deep: #9a4d00;
+  --heading-color: var(--ink); --link-rule: #ff960b; --accent-text: #9a4d00;
 }
-.tone-orange {
-  --color-ink: #ff6a00; --color-ink-2: #ff6a00; --color-ink-3: #ff7a1f; --color-ink-4: #ffffff; --color-ink-5: #111111;
-  --color-cream: #111111; --color-ivory: #111111; --color-mist: #111111; --color-mist-dim: #111111;
+[data-surface="paper"] { --color-ink: #f5f5f5; --color-ink-2: #f5f5f5; --color-ink-3: #ffffff; }
+.tone-black, [data-surface="void"] {
+  --color-ink: #141414; --color-ink-2: #141414; --color-ink-3: #1f1f1f; --color-ink-4: #262626; --color-ink-5: #333333;
+  --color-cream: #ffffff; --color-ivory: #ffffff; --color-mist: #a3a3a3; --color-mist-dim: #a3a3a3;
+  --color-champagne: #ffffff; --color-gold-soft: #ff960b; --color-bronze: #ff960b; --color-bronze-deep: #ff960b;
+  --color-gold: #ff960b; --color-gold-hot: #ff960b; --color-gold-deep: #ff960b;
+  --heading-color: #ffffff; --link-rule: #ff960b; --accent-text: #ff960b;
+}
+[data-surface="graphite"] {
+  --color-ink: #6a6a6a; --color-ink-2: #6a6a6a; --color-ink-3: #3f3f3f; --color-ink-4: #3f3f3f; --color-ink-5: #555555;
+  --color-cream: #ffffff; --color-ivory: #ffffff; --color-mist: #e6e6e6; --color-mist-dim: #e6e6e6;
+  --color-champagne: #ffffff; --color-gold-soft: #ffffff; --color-bronze: #ff960b; --color-bronze-deep: #ffffff;
+  --color-gold: #ff960b; --color-gold-hot: #ff960b; --color-gold-deep: #ffffff;
+  --heading-color: #ffffff; --link-rule: #ff960b; --accent-text: #ffffff;
+}
+.tone-orange, [data-surface="accent"] {
+  --color-ink: #ff960b; --color-ink-2: #ff960b; --color-ink-3: #ffa733; --color-ink-4: #ffffff; --color-ink-5: #111111;
+  --color-cream: #111111; --color-ivory: #111111; --color-mist: #2b2b2b; --color-mist-dim: #2b2b2b;
   --color-champagne: #111111; --color-gold-soft: #111111; --color-bronze: #111111; --color-bronze-deep: #111111;
   --color-gold: #111111; --color-gold-hot: #111111; --color-gold-deep: #111111;
-  --heading-color: #111111; --link-rule: #111111;
-  background-color: #ff6a00; color: #111111;
+  --heading-color: #111111; --link-rule: #111111; --accent-text: #111111;
 }
-.tone-black {
-  --color-ink: #111111; --color-ink-2: #111111; --color-ink-3: #1c1c1c; --color-ink-4: #262626; --color-ink-5: #333333;
-  --color-cream: #ffffff; --color-ivory: #ffffff; --color-mist: #c4c4c4; --color-mist-dim: #a3a3a3;
-  --color-champagne: #ff6a00; --color-gold-soft: #ff6a00; --color-bronze: #ff6a00; --color-bronze-deep: #ff6a00;
-  --color-gold: #ff6a00; --color-gold-hot: #ff6a00; --color-gold-deep: #ff6a00;
-  --heading-color: #ffffff; --link-rule: #ff6a00;
-  background-color: #111111; color: #ffffff;
-}
-/* an accent-coloured word: black on white and orange (orange text fails on white and
-   vanishes on orange), orange on black. Links carry their colour in the underline. */
-:root, .tone-white, .tone-orange { --accent-text: #111111; }
-.tone-black { --accent-text: #ff6a00; }
+.tone-white { --canvas: #ffffff; --ink: #111111; --ink-soft: #686868; --rule: #0000001f; --panel: #f5f5f5; --panel-ink: #111111; --field: #1111110d; --btn-border: #0000002e; --dot-field: rgb(17 17 17 / .12); background: var(--dots), var(--canvas); color: var(--ink); }
+.tone-black { color-scheme: dark; --canvas: #141414; --ink: #ffffff; --ink-soft: #a3a3a3; --rule: #ffffff2e; --panel: #1f1f1f; --panel-ink: #ffffff; --field: #ffffff0d; --btn-border: #ffffff47; --dot-field: rgb(255 255 255 / .07); background: var(--dots), var(--canvas); color: var(--ink); }
+.tone-orange { --canvas: #ff960b; --ink: #111111; --ink-soft: #2b2b2b; --rule: #1111112e; --panel: #ffffff; --panel-ink: #111111; --field: #ffffff3d; --btn-border: #11111159; --dot-field: rgb(17 17 17 / .1); background: var(--dots), var(--canvas); color: var(--ink); }
 .text-gold { color: var(--accent-text); }
 
-html { scroll-behavior: auto; }
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis.lenis-stopped { overflow: hidden; }
-
-body {
-  background: #ffffff;
-  color: #111111;
-  font-family: var(--font-body);
-  font-variant-numeric: lining-nums;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-}
-
-::selection { background: #ff6a00; color: #111111; }
-:focus-visible { outline: 2px solid #ff6a00; outline-offset: 3px; }
-.tone-orange :focus-visible { outline-color: #111111; }
-
-input, textarea, select { outline: none; }
-input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid #ff6a00; outline-offset: 0; }
-
+/* ---------- utilities the inner pages still reference ---------- */
 @layer components {
-  .font-serif-display { font-family: var(--font-serif-display); }
-  /* formerly the champagne italic "accent" phrase; now simply the editorial face */
-  .accent-serif {
-    font-family: var(--font-serif-display);
-    font-style: italic;
-    font-weight: 400;
-  }
+  .font-serif-display { font-family: var(--font); }
+  .accent-serif { font-family: var(--font); font-style: normal; font-weight: 500; color: var(--ink-soft); }
   .text-stroke { color: inherit; }
-
-  /* decorative repeated words painted from data-text (kept out of the page text) */
   .deco-text::before { content: attr(data-text); }
-
-  /* former light effects: flattened to solid colour */
   .text-flame, .text-hero-grad, .text-ignite { color: inherit; background: none; }
 
-  .marquee-track { animation: marquee var(--marquee-duration, 32s) linear infinite; }
+  .marquee-track { animation: legacy-marquee var(--marquee-duration, 32s) linear infinite; }
   .marquee-track[data-paused='true'] { animation-play-state: paused; }
   .marquee-reverse { animation-direction: reverse; }
-  @keyframes marquee { to { transform: translateX(var(--marquee-distance, -50%)); } }
+  @keyframes legacy-marquee { to { transform: translateX(var(--marquee-distance, -50%)); } }
   @keyframes wa-ping { 75%, 100% { transform: scale(1.6); opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
 
-  /* rules: solid, not gradients of light */
-  .hairline { height: 1px; background: currentColor; opacity: 0.2; }
-  .hairline-flame { height: 2px; background: var(--color-gold); }
-
-  /* photo treatments: only what a caption needs to stay legible */
+  .hairline { height: 1px; background: var(--rule, currentColor); }
+  .hairline-flame { height: 2px; background: var(--brand-accent); }
   .vignette { background: none; }
-  .grain { display: none; }
   .grade { background: linear-gradient(180deg, rgba(17, 17, 17, 0) 55%, rgba(17, 17, 17, 0.78) 100%); }
   .plate-glass { background: linear-gradient(180deg, rgba(17, 17, 17, 0) 0%, rgba(17, 17, 17, 0.85) 100%); }
+  .plate { background: var(--panel); border-radius: var(--radius-card); }
 
-  /* a surface: flat, ruled, no shadow */
-  .plate {
-    background: var(--color-ink);
-    border: 1px solid color-mix(in srgb, var(--color-cream) 16%, transparent);
+  /* legacy button classes: the reference's pill shape and colours */
+  .btn-flame, .btn-ghost {
+    border-radius: 9999px;
+    transition: background-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), scale .14s var(--ease-out);
   }
-
-  /* buttons: flat and square. Orange with black text on white and black;
-     black with white text on orange (where an orange button would vanish). */
-  .btn-flame {
-    color: #111111;
-    background: #ff6a00;
-    border: 2px solid #ff6a00;
-    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
-  }
-  .btn-flame:hover { background: #111111; color: #ffffff; border-color: #111111; }
-  .tone-black .btn-flame:hover { background: #ffffff; color: #111111; border-color: #ffffff; }
-  .tone-orange .btn-flame { background: #111111; color: #ffffff; border-color: #111111; }
-  .tone-orange .btn-flame:hover { background: #ffffff; color: #111111; border-color: #ffffff; }
-
-  .btn-ghost {
-    color: var(--color-cream);
-    background: transparent;
-    border: 2px solid currentColor;
-    transition: background-color 0.25s ease, color 0.25s ease;
-  }
-  .btn-ghost:hover { background: var(--color-cream); color: var(--color-ink); }
+  .btn-flame:active, .btn-ghost:active { scale: .97; }
+  .btn-flame { color: #111111; background: var(--brand-accent); }
+  .btn-flame:hover { background: var(--brand-ink); color: #ffffff; }
+  .tone-black .btn-flame:hover, [data-surface="void"] .btn-flame:hover, [data-surface="graphite"] .btn-flame:hover { background: #ffffff; color: #111111; }
+  .tone-orange .btn-flame, [data-surface="accent"] .btn-flame { background: #111111; color: #ffffff; }
+  .tone-orange .btn-flame:hover, [data-surface="accent"] .btn-flame:hover { background: #ffffff; color: #111111; }
+  .btn-ghost { color: var(--ink); background: transparent; box-shadow: inset 0 0 0 1px var(--btn-border); }
+  .btn-ghost:hover { background: var(--ink); color: var(--canvas); }
 }
 
-/* links: an orange rule under the word (a black rule on orange) */
 .gold-underline {
   text-decoration: underline;
   text-decoration-color: var(--link-rule);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-  transition: text-decoration-color 0.2s ease;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+  transition: text-decoration-color var(--dur-base) var(--ease-out);
 }
 .gold-underline:hover { text-decoration-color: currentColor; }
-/* navigation and lists use the plain, quiet version: rule on hover only */
 .link-quiet { text-decoration: none; }
-.link-quiet:hover { text-decoration: underline; text-decoration-color: var(--link-rule); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.link-quiet:hover { text-decoration: underline; text-decoration-color: var(--link-rule); text-underline-offset: .2em; }
 
-/* section reveal: a short rise as a block scrolls in. Position only, never opacity, so nothing can ever
-   render invisible (full-page captures, print, browsers without scroll timelines). Off under reduced motion. */
+/* legacy scroll reveal: a short rise, position only */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .reveal { animation: reveal-up linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
   }
 }
-@keyframes reveal-up { from { transform: translateY(28px); } }
+@keyframes reveal-up { from { transform: translateY(1.5rem); } }
 
-/* ---------------------------------------------------------------------------
- * Headings: EB Garamond, one colour per tone (--heading-color). Outside the
- * Tailwind layers so it wins over per-heading font and colour utilities and
- * the nested word spans of RevealText. Size, line-height and tracking stay
- * with each heading's own utilities.
- * ------------------------------------------------------------------------- */
-.font-display:is(.text-2xl, .text-3xl, .text-4xl, .text-5xl, .text-6xl, .text-7xl, .text-8xl, .text-9xl) {
-  font-family: var(--font-serif-display);
-}
-:is(h1, h2, h3, h4, h5, h6, [role="heading"]),
-:is(h1, h2, h3, h4, h5, h6, [role="heading"]) * {
-  font-family: var(--font-heading);
+/* Headings: one face, 500, tight. Outside the layers so it wins over older
+   per-heading utilities; size and line-height stay with each heading. */
+:where(h1, h2, h3, h4, h5, h6, [role="heading"]) {
+  font-family: var(--font);
   font-style: normal;
-  font-weight: 400;
-  color: var(--heading-color);
-  background-image: none;
-  animation: none;
+  font-weight: 500;
+  letter-spacing: var(--tracking-heading);
+  color: var(--heading-color, inherit);
 }
-:is(h1, [role="heading"][aria-level="1"]),
-:is(h1, [role="heading"][aria-level="1"]) * { font-weight: 500; }
-:is(h4, h5, h6), :is(h4, h5, h6) * { font-weight: 500; }
-/* editorial headlines set tight */
-:is(h1, h2) { letter-spacing: -0.015em; }
+:is(h1, h2, h3, h4, h5, h6, [role="heading"]) :is(span, em, strong) { font-family: inherit; font-style: normal; }
 
 /* Google Maps Store Locator theming (only renders with a Maps key) */
 .baraka-locator gmpx-store-locator {
@@ -228,17 +165,17 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px
   height: 100%;
   --gmpx-color-surface: #ffffff;
   --gmpx-color-on-surface: #111111;
-  --gmpx-color-on-surface-variant: #3a3a3a;
-  --gmpx-color-primary: #ff6a00;
+  --gmpx-color-on-surface-variant: #686868;
+  --gmpx-color-primary: #ff960b;
   --gmpx-color-on-primary: #111111;
-  --gmpx-color-outline: rgb(17 17 17 / 0.16);
+  --gmpx-color-outline: rgb(17 17 17 / 0.12);
   --gmpx-fixed-panel-width-row-layout: 22em;
   --gmpx-fixed-panel-height-column-layout: 45%;
-  --gmpx-font-family-base: 'Raleway', system-ui, sans-serif;
-  --gmpx-font-family-headings: 'EB Garamond', Garamond, serif;
+  --gmpx-font-family-base: 'Overused Grotesk', system-ui, sans-serif;
+  --gmpx-font-family-headings: 'Overused Grotesk', system-ui, sans-serif;
   --gmpx-font-size-base: 0.875rem;
   --gmpx-hours-color-open: #1a7f37;
   --gmpx-hours-color-closed: #b42318;
-  --gmpx-rating-color: #ff6a00;
+  --gmpx-rating-color: #ff960b;
   --gmpx-rating-color-empty: rgb(17 17 17 / 0.18);
 }

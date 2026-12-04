@@ -188,6 +188,27 @@ async function stripLoopClones(page: import('puppeteer').Page) {
   if (removed > 0) console.log(`    removed ${removed} loop-copy node(s) from the static snapshot`);
 }
 
+/**
+ * The reconstruction's motion is progressive: html.js hides [data-reveal]
+ * blocks until they scroll in, html[data-intro] runs the first-visit shutters,
+ * and the pinned process dial / work orbit switch on with .is-dial / .is-orbit.
+ * None of that may reach the static file, or a visitor without JavaScript (and
+ * any crawler that reads the HTML) would get hidden blocks and empty pinned
+ * tracks. The static page is the plain, fully visible layout; the client
+ * render adds the motion back.
+ */
+async function stripRuntimeState(page: import('puppeteer').Page) {
+  await page.evaluate(() => {
+    const root = document.documentElement;
+    root.classList.remove('js');
+    root.removeAttribute('data-intro');
+    const runtime = ['is-in', 'is-lit', 'is-dial', 'is-orbit', 'is-empty', 'is-switch', 'is-dotted', 'is-rolled', 'is-pointing', 'is-dragging'];
+    document.querySelectorAll(runtime.map((c) => '.' + c).join(',')).forEach((el) => el.classList.remove(...runtime));
+    document.querySelectorAll('[data-runtime-only]').forEach((el) => el.remove());
+    document.querySelectorAll('[data-runtime-style]').forEach((el) => el.removeAttribute('style'));
+  });
+}
+
 async function prerenderRoute(browser: import('puppeteer').Browser, path: string): Promise<void> {
   const page = await browser.newPage();
   try {
@@ -201,6 +222,7 @@ async function prerenderRoute(browser: import('puppeteer').Browser, path: string
 
     await stripInjectedTagScripts(page);
     await stripLoopClones(page);
+    await stripRuntimeState(page);
 
     const html = await page.evaluate(() => '<!doctype html>\n' + document.documentElement.outerHTML);
 

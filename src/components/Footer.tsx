@@ -1,116 +1,110 @@
-import { useSectionNav } from '../lib/useSectionNav';
+import { useState } from 'react';
+import { useLocation } from 'react-router-dom';
+import { services, shortServiceName } from '../lib/services';
 import { WHATSAPP_URL } from '../lib/whatsapp';
-import { services } from '../lib/services';
+import { textShape } from '../lib/dots';
+import { DotCanvas } from './Dots';
+import { Btn, SmartLink, Lines } from './ui';
 
-const nav = [
+const explore = [
   { label: 'About', href: '/about' },
   { label: 'Services', href: '/services' },
   { label: 'Experiences', href: '/experiences' },
   { label: 'Portfolio', href: '/portfolio' },
   { label: 'Gallery', href: '/gallery' },
   { label: 'Team', href: '/team' },
-  { label: 'Blog', href: '/blog' },
+  { label: 'Journal', href: '/blog' },
   { label: 'Venues', href: '/venues' },
   { label: 'Contact', href: '/contact' },
-  { label: 'FAQ', href: '#faq' },
+  { label: 'FAQ', href: '/#faq' },
 ];
 
-const socials = [
+const elsewhere = [
   { label: 'WhatsApp', href: WHATSAPP_URL },
-  { label: 'Facebook', href: 'https://facebook.com/Barakaeventsofficial' },
   { label: 'Instagram', href: 'https://instagram.com/Barakaeventsofficial' },
+  { label: 'Facebook', href: 'https://facebook.com/Barakaeventsofficial' },
   { label: 'YouTube', href: 'https://youtube.com/@Barakaeventsofficial' },
   { label: 'LinkedIn', href: 'https://linkedin.com/company/Barakaeventsofficial' },
 ];
 
-const colHead = 'mb-5 border-b-2 border-coal pb-3 text-[12px] font-semibold uppercase tracking-[0.16em] text-coal';
-const item = 'link-quiet text-[15px] text-coal';
+const wordmark = textShape('BARAKA', 600);
 
 export default function Footer() {
-  const go = useSectionNav();
+  const { pathname } = useLocation();
+  const [dotted, setDotted] = useState(false);
+  // the contact page already ends on the form, so its footer skips the closing call
+  const showClose = pathname !== '/contact';
 
   return (
-    <footer className="tone-orange relative pt-16 pb-24 lg:pb-12">
-      <div className="mx-auto max-w-[1400px] px-6 md:px-10">
-        {/* masthead: the logo exactly as supplied, on its black plate, beside the name set large */}
-        <div className="flex flex-col gap-8 border-b-2 border-coal pb-12 md:flex-row md:items-end md:justify-between">
-          <a href="/" onClick={(e) => { e.preventDefault(); go('/'); }} className="flex items-end gap-6" aria-label="Baraka Events, home">
-            <span className="flex shrink-0 items-center bg-coal p-4">
-              <img src="/media/logo.png" alt="Baraka Events logo" width={320} height={265} className="h-16 w-auto md:h-20" loading="lazy" />
-            </span>
-            <span className="font-serif-display text-[44px] leading-[0.9] tracking-[-0.02em] text-coal sm:text-[64px] lg:text-[96px]">
-              Baraka Events
-            </span>
-          </a>
-          <p className="max-w-xs text-[15px] leading-relaxed text-coal">
-            Event planning and management in Gulberg, Lahore: weddings, corporate events and private celebrations.
-          </p>
-        </div>
-
-        <div className="grid gap-12 pt-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1.3fr_1fr]">
-          <div>
-            <p className={colHead}>Visit &amp; contact</p>
-            <div className="space-y-3 text-[15px] text-coal">
-              <p>
-                <a
-                  href="https://maps.app.goo.gl/iXCcf5Ko2GKd6vjk7"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="link-quiet leading-relaxed"
-                >
-                  LG 13A, Big City Plaza, Liberty Roundabout,<br />Main Boulevard, Gulberg III, Lahore
-                </a>
-              </p>
-              <p><a href="tel:+923139999039" className="gold-underline font-semibold">+92 313 9999039</a></p>
-              <p><a href="mailto:Booking@barakaevents.com" className="gold-underline font-semibold">Booking@barakaevents.com</a></p>
+    <footer className="site-footer" data-surface="paper">
+      <div className="shell">
+        {showClose && (
+          <div className="footer__close">
+            <Lines lines={['This is where the page ends.', 'Your event starts here.']} className="t-display" />
+            <div className="btn-pair" data-reveal="" style={{ ['--d' as string]: 1 }}>
+              <Btn href="#contact" caption="Free · in person or by video">Book a consultation</Btn>
+              <Btn href={WHATSAPP_URL} variant="secondary" external extra={{ 'data-lead-placement': 'footer' }}>Message on WhatsApp</Btn>
             </div>
           </div>
+        )}
 
-          <div>
-            <p className={colHead}>Navigate</p>
-            <ul className="space-y-2.5">
-              {nav.map((l) => (
-                <li key={l.href}>
-                  <a href={l.href.startsWith('#') ? '/' + l.href : l.href} onClick={(e) => { e.preventDefault(); go(l.href); }} className={item}>
-                    {l.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+        <div className="footer__grid">
+          <div className="footer__brand">
+            <SmartLink to="/" className="brand" aria-label="Baraka Events, home">
+              <span className="brand__logo">
+                <img src="/media/logo.png" alt="Baraka Events logo" width={320} height={265} loading="lazy" />
+              </span>
+              <span className="brand__word">Baraka Events</span>
+            </SmartLink>
+            <p>Event planning and management in Gulberg, Lahore: weddings, corporate events and private celebrations, with catering from our own kitchen.</p>
+            <span className="status">Open for bookings · Lahore</span>
           </div>
 
-          {/* every service page, linked from every page */}
-          <div>
-            <p className={colHead}>Services</p>
-            <ul className="space-y-2.5">
-              {services.map((s) => (
-                <li key={s.slug}>
-                  <a href={`/services/${s.slug}`} onClick={(e) => { e.preventDefault(); go(`/services/${s.slug}`); }} className={item}>
-                    {s.title.replace(/ in Lahore$/, '')}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <nav className="footer__col" aria-label="Explore">
+            <p className="footer__heading">Explore</p>
+            {explore.map((l, i) => (
+              <SmartLink key={l.href} to={l.href}>
+                <span className="menu__index">{String(i + 1).padStart(2, '0')}</span>
+                {l.label}
+              </SmartLink>
+            ))}
+          </nav>
 
-          <div>
-            <p className={colHead}>Follow</p>
-            <ul className="space-y-2.5">
-              {socials.map((s) => (
-                <li key={s.label}>
-                  <a href={s.href} target="_blank" rel="noopener noreferrer" className={item}>
-                    {s.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-5 text-[13px] font-medium text-coal">@Barakaeventsofficial</p>
+          <nav className="footer__col" aria-label="Services">
+            <p className="footer__heading">Services</p>
+            {services.map((s) => (
+              <SmartLink key={s.slug} to={`/services/${s.slug}`}>{shortServiceName(s.title)}</SmartLink>
+            ))}
+          </nav>
+
+          <div className="footer__col">
+            <p className="footer__heading">Visit &amp; contact</p>
+            <a href="https://maps.app.goo.gl/iXCcf5Ko2GKd6vjk7" target="_blank" rel="noopener noreferrer">
+              LG 13A, Big City Plaza, Liberty Roundabout, Main Boulevard, Gulberg III, Lahore
+            </a>
+            <a href="tel:+923139999039">+92 313 9999039</a>
+            <a href="mailto:Booking@barakaevents.com">Booking@barakaevents.com</a>
+            <p className="footer__heading" style={{ marginTop: '1.25rem' }}>Elsewhere</p>
+            {elsewhere.map((s) => (
+              <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>
+            ))}
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col justify-between gap-3 border-t-2 border-coal pt-6 text-[13px] text-coal md:flex-row">
+        <div className="footer__bottom">
           <span>&copy; {new Date().getFullYear()} Baraka Events. All rights reserved.</span>
-          <span>Gulberg III, Lahore</span>
+          <span>@Barakaeventsofficial · Gulberg III, Lahore</span>
+        </div>
+
+        <div className={`footer__mark${dotted ? ' is-dotted' : ''}`} aria-hidden>
+          <span className="footer__mark-fallback">BARAKA</span>
+          <DotCanvas
+            shape={wordmark}
+            className="footer__particles"
+            style={{ ['--dot-color' as string]: '#ff960b' }}
+            options={{ step: (w) => Math.max(4, Math.round(w / 280)), size: 0.6, repel: 80, intro: 'rise' }}
+            onReady={() => setDotted(true)}
+          />
         </div>
       </div>
     </footer>

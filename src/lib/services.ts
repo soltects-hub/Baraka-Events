@@ -548,3 +548,6 @@ export const services: Service[] = [
 export function getService(slug: string): Service | undefined {
   return services.find((s) => s.slug === slug);
 }
+
+/** A service title without the city suffix, for menus and footers ("Wedding Planning"). */
+export const shortServiceName = (title: string) => title.replace(/ (in|for) Lahore.*$/, '').replace(/ & Management$/, '');

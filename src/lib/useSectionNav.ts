@@ -9,8 +9,15 @@ import { revealAllLazyMounts } from './lazyMountRegistry';
  * - '#about' elsewhere -> go home, then scroll (Home handles the hash)
  * - '/blog'            -> route navigation
  */
-/** Height of the fixed, solid navbar (64px, 76px from lg), so a section lands below it. */
-export const navOffset = () => (typeof window !== 'undefined' && window.innerWidth >= 1024 ? 76 : 64);
+/**
+ * Room for the floating header (--header-h: two gutters plus the 3rem pill), so a
+ * section lands below it. The gutter is clamp(1.5rem, 1.0628rem + 1.7937vw, 3rem).
+ */
+export const navOffset = () => {
+  if (typeof window === 'undefined') return 96;
+  const gutter = Math.min(48, Math.max(24, 17.0048 + 0.017937 * window.innerWidth));
+  return Math.round(gutter * 2 + 48) - 16;
+};
 
 export function useSectionNav() {
   const lenis = useLenis();

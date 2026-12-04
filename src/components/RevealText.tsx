@@ -1,7 +1,7 @@
 interface Props {
   text: string;
   className?: string;
-  /** kept for call-site compatibility; headings no longer animate word by word (2027 redesign) */
+  /** kept for call-site compatibility */
   delay?: number;
   as?: 'h1' | 'h2' | 'h3' | 'p' | 'span';
   once?: boolean;
@@ -9,9 +9,24 @@ interface Props {
   highlightClass?: string;
 }
 
-/** A heading's text, set once and left still. The per-word slide-and-rotate reveal on every
- *  heading was one of the template tells the redesign removes; sections fade in as a whole instead. */
+/**
+ * A heading in the reference's style: the text slides up out of a mask when it
+ * scrolls in. Headings ending in a second sentence drop it to the soft ink.
+ */
 export default function RevealText({ text, className = '', as = 'span' }: Props) {
   const Tag = as;
-  return <Tag className={className}>{text}</Tag>;
+  const m = text.match(/^(.+?[.?!:])\s+(.+)$/);
+  if (as === 'span' || as === 'p') return <Tag className={className}>{text}</Tag>;
+  return (
+    <Tag className={`lines ${className}`} data-reveal="">
+      {m ? (
+        <>
+          <span><span>{m[1]}</span></span>{' '}
+          <span><span className="soft">{m[2]}</span></span>
+        </>
+      ) : (
+        <span><span>{text}</span></span>
+      )}
+    </Tag>
+  );
 }

@@ -1,82 +1,54 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { faqs } from '../lib/faqs';
+import { Btn, Eyebrow, Lines, SmartLink } from './ui';
+
+// The on-page grouping only; the FAQPage schema still mirrors lib/faqs.ts in order.
+const groups = [
+  { title: 'Planning & booking', items: [0, 1, 8, 9] },
+  { title: 'What we do', items: [2, 3, 4, 6] },
+  { title: 'Where we work & what it costs', items: [5, 7] },
+];
 
 export default function FAQ() {
-  const [open, setOpen] = useState<number | null>(0);
-
   return (
-    <section id="faq" data-scene="11 · FAQ" className="tone-white border-t-2 border-coal py-20 md:py-32">
-      <div className="mx-auto grid max-w-[1440px] gap-10 px-6 md:px-10 lg:grid-cols-12">
-        <div className="lg:col-span-4">
-          <h2 className="text-[44px] leading-[0.98] md:text-[64px] lg:sticky lg:top-28">Questions people ask us</h2>
+    <section id="faq" className="section" data-surface="light" aria-labelledby="faq-heading">
+      <div className="shell faq">
+        <div className="faq__head">
+          <div className="section__intro">
+            <Eyebrow>FAQ</Eyebrow>
+            <Lines id="faq-heading" lines={['Your questions.', 'Our answers.']} />
+          </div>
+          <p className="section__aside" data-reveal="">Not on the list? Ask it in the form below or on WhatsApp; we reply within one business day.</p>
+          <div data-reveal=""><Btn href="#contact" variant="secondary">Ask a question</Btn></div>
         </div>
 
-        <div className="divide-y-2 divide-coal border-y-2 border-coal lg:col-span-8">
-          {faqs.map((f, i) => {
-            const isOpen = open === i;
-            const hasRelated = !!f.related && f.related.length > 0;
-            return (
-              <div key={f.q}>
-                <h3>
-                  <button
-                    id={`faq-q-${i}`}
-                    onClick={() => setOpen(isOpen ? null : i)}
-                    className="flex w-full items-center justify-between gap-6 py-6 text-left"
-                    aria-expanded={isOpen}
-                    aria-controls={`faq-a-${i}`}
-                  >
-                    <span className="text-[21px] leading-snug text-coal md:text-[25px]">
-                      {f.q}
-                    </span>
-                    <span
-                      aria-hidden
-                      className={`relative flex h-10 w-10 shrink-0 items-center justify-center transition-colors ${isOpen ? 'bg-flame' : 'bg-coal'}`}
-                    >
-                      <span className={`absolute h-[2px] w-4 ${isOpen ? 'bg-coal' : 'bg-paper'}`} />
-                      {!isOpen && <span className="absolute h-4 w-[2px] bg-paper" />}
-                    </span>
-                  </button>
-                </h3>
-                {/* Every answer stays mounted — collapsed to height 0, not removed.
-                    Mounting only the open answer meant 7 of the 8 answers were never
-                    in the prerendered HTML or in the DOM a crawler renders (they
-                    existed only in the FAQPage JSON-LD), on the page that carries
-                    most of the site's search impressions. `inert` keeps a collapsed
-                    answer out of the tab order and the accessibility tree. */}
-                <motion.div
-                  id={`faq-a-${i}`}
-                  initial={false}
-                  animate={{ height: isOpen ? 'auto' : 0, opacity: isOpen ? 1 : 0 }}
-                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                  className="overflow-hidden"
-                  inert={!isOpen}
-                >
-                  <p
-                    className={`max-w-3xl border-l-[6px] border-flame pl-5 text-[16px] leading-relaxed text-mist ${
-                      hasRelated ? 'mb-4' : 'mb-8'
-                    }`}
-                  >
-                    {f.a}
-                  </p>
-                  {hasRelated && (
-                    <p className="mb-8 max-w-3xl pl-[26px] text-[13px] font-semibold uppercase tracking-[0.1em] text-mist-dim">
-                      Related:{' '}
-                      {f.related!.map((l, j) => (
-                        <span key={l.to}>
-                          {j > 0 && ' · '}
-                          <Link to={l.to} className="gold-underline text-gold hover:text-gold-soft">
-                            {l.text}
-                          </Link>
-                        </span>
-                      ))}
-                    </p>
-                  )}
-                </motion.div>
-              </div>
-            );
-          })}
+        <div className="faq__list">
+          {groups.map((g) => (
+            <div key={g.title} className="faq__group" data-reveal="">
+              <h3 className="faq__group-title">{g.title}</h3>
+              {g.items.map((i) => {
+                const f = faqs[i];
+                if (!f) return null;
+                return (
+                  <details key={f.q} className="qa" name="faq" open={i === 0}>
+                    <summary>
+                      <span>{f.q}</span>
+                      <span className="qa__icon" aria-hidden />
+                    </summary>
+                    <div className="qa__answer">
+                      <p>{f.a}</p>
+                      {f.related && f.related.length > 0 && (
+                        <p style={{ marginTop: '.875rem', display: 'flex', flexWrap: 'wrap', gap: '.5rem 1.25rem', fontSize: '.875rem' }}>
+                          {f.related.map((l) => (
+                            <SmartLink key={l.to} to={l.to}>{l.text}</SmartLink>
+                          ))}
+                        </p>
+                      )}
+                    </div>
+                  </details>
+                );
+              })}
+            </div>
+          ))}
         </div>
       </div>
     </section>
