@@ -1,167 +1,78 @@
-import { useRef, useState, useEffect } from 'react';
-import { motion, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
+import { Link } from 'react-router-dom';
 
-const projects = [
-  {
-    title: 'A Branded LED Stage',
-    category: 'Corporate Event',
-    location: '',
-    year: '',
-    image: '/media/gallery/corporate-1.webp',
-    alt: 'Event hall with red truss arches, LED screens and a circular central platform',
-    stat: 'LED screens · truss lighting · stage platform',
-  },
-  {
-    title: 'A Birthday Backdrop',
-    category: 'Private Celebration',
-    location: '',
-    year: '',
-    image: '/media/gallery/celebration-4.webp',
-    alt: 'White flower wall with a Happy Birthday neon sign between two pink balloon columns',
-    stat: 'Flower wall · neon sign · balloon columns',
-  },
-  {
-    title: 'A Conference Stage',
-    category: 'Corporate Event',
-    location: '',
-    year: '',
-    image: '/media/gallery/corporate-2.webp',
-    alt: 'Conference stage with a large LED screen, a branded lectern and a lit stage edge',
-    stat: 'LED screen · lectern · lit stage steps',
-  },
+type Shot = { src: string; alt: string; category: string; title: string; note?: string };
+
+// Real Baraka Events productions from the approved Gallery library. The old homepage
+// showed many of these four times over (portfolio pan, tilt cards, 3D archive, showreel);
+// here each photograph appears once.
+const work: Shot[] = [
+  { src: '/media/gallery/wedding-17.webp', alt: 'Stage under a ceiling of blush flowers and hanging crystal garlands with a lotus-pattern lit floor', category: 'Walima reception', title: 'Arches and ambient light', note: 'A room reshaped with light, not just decor' },
+  { src: '/media/showreel-3.webp', alt: 'Rows of hanging crystal chandeliers and bead curtains over a pink lounge beside a white aisle at night', category: 'Baraat', title: 'The chandelier canopy', note: 'Hundreds of point-lights hung by hand' },
+  { src: '/media/gallery/corporate-1.webp', alt: 'Event hall with red truss arches, LED screens and a circular central platform', category: 'Corporate event', title: 'A branded LED stage', note: 'LED screens · truss lighting · stage platform' },
+  { src: '/media/showreel-5.webp', alt: 'Pastel draped ceiling with tassels and fairy lights above pink velvet lounge sofas and parasols', category: 'Mehndi night', title: 'Canopy and colour', note: 'Draped fabric, fairy light and a working lounge floor' },
+  { src: '/media/gallery/celebration-4.webp', alt: 'White flower wall with a Happy Birthday neon sign between two pink balloon columns', category: 'Private celebration', title: 'A birthday backdrop', note: 'Flower wall · neon sign · balloon columns' },
+  { src: '/media/showreel-6.webp', alt: 'Orange and white draped canopy over white lattice sofas with yellow and pink cushions in daylight', category: 'Mehndi night', title: 'Daylight production', note: 'The same discipline, shot in full sun' },
+  { src: '/media/showreel-4.webp', alt: 'Red arched panels, red flowers and a fairy-light ceiling of chandeliers around a round tufted sofa', category: 'Baraat', title: 'Colour as architecture', note: 'A full-red palette, built from floor to ceiling' },
+  { src: '/media/gallery/corporate-2.webp', alt: 'Conference stage with a large LED screen, a branded lectern and a lit stage edge', category: 'Corporate event', title: 'A conference stage', note: 'LED screen · lectern · lit stage steps' },
 ];
 
-export default function HorizontalPortfolio() {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const panLabelRef = useRef<HTMLSpanElement>(null);
-  const [maxX, setMaxX] = useState(0);
-
-  useEffect(() => {
-    const measure = () => {
-      if (trackRef.current) {
-        setMaxX(Math.max(0, trackRef.current.scrollWidth - window.innerWidth));
-      }
-    };
-    measure();
-    window.addEventListener('resize', measure);
-    const t = setTimeout(measure, 500);
-    return () => {
-      window.removeEventListener('resize', measure);
-      clearTimeout(t);
-    };
-  }, []);
-
-  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end end'] });
-  const x = useTransform(scrollYProgress, [0.04, 0.96], [0, -maxX]);
-  const progressWidth = useTransform(scrollYProgress, [0.04, 0.96], ['0%', '100%']);
-
-  // camera-pan parallax: as the head pans right, plates drift against the move
-  const plateX = useTransform(scrollYProgress, [0.04, 0.96], ['-7%', '7%']);
-  const pan = useTransform(scrollYProgress, [0.04, 0.96], [-32, 32]);
-  // Written straight to the DOM rather than through React state: this fires
-  // on nearly every scroll tick across the section, and routing that through
-  // setState was re-rendering the whole component (all 4 portfolio cards)
-  // on each tick — a real, measured source of scroll jank for a label that
-  // is otherwise purely cosmetic.
-  useMotionValueEvent(pan, 'change', (v) => {
-    const rounded = Math.round(v);
-    if (panLabelRef.current) {
-      panLabelRef.current.textContent = `pan ${rounded > 0 ? '+' : ''}${rounded}°`;
-    }
-  });
-
+function Frame({ s, className = '', imgClass = '' }: { s: Shot; className?: string; imgClass?: string }) {
   return (
-    <section
-      id="portfolio"
-      ref={sectionRef}
-      data-scene="05 · CAMERA PAN — SELECTED WORK"
-      className="relative bg-ink-2"
-      style={{ height: `${Math.max(300, (maxX / (typeof window !== 'undefined' ? window.innerHeight : 800)) * 100 + 120)}vh` }}
-    >
-      <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
-        {/* pan-head readout */}
-        <div className="absolute right-6 top-24 z-20 hidden items-center gap-3 md:right-10 md:flex">
-          <span ref={panLabelRef} className="font-mono text-[10px] uppercase tracking-[0.2em] text-mist-dim">
-            pan -32°
-          </span>
-          <div className="relative h-[1px] w-20 bg-champagne/15">
-            <motion.div
-              style={{ left: useTransform(scrollYProgress, [0.04, 0.96], ['0%', '100%']) }}
-              className="absolute top-1/2 h-2.5 w-[2px] -translate-x-1/2 -translate-y-1/2 bg-gold"
-            />
+    <figure className={`reveal group ${className}`}>
+      <div className="overflow-hidden">
+        <img
+          src={s.src}
+          alt={s.alt}
+          loading="lazy"
+          className={`w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] ${imgClass}`}
+        />
+      </div>
+      <figcaption className="mt-3 flex items-baseline justify-between gap-4 border-t border-paper/25 pt-3">
+        <span className="text-[17px] text-paper">{s.title}</span>
+        <span className="shrink-0 text-[11px] font-semibold uppercase tracking-[0.14em] text-flame">{s.category}</span>
+      </figcaption>
+    </figure>
+  );
+}
+
+/** Selected work + the gallery preview, one black section (anchors #portfolio and #gallery). */
+export default function HorizontalPortfolio() {
+  return (
+    <section id="portfolio" data-scene="05 · WORK" className="tone-black relative py-20 md:py-32">
+      <div className="mx-auto max-w-[1440px] px-6 md:px-10">
+        <div className="grid gap-8 pb-12 md:grid-cols-12 md:items-end md:pb-16">
+          <h2 className="text-[52px] leading-[0.95] md:col-span-7 md:text-[88px]">Selected work</h2>
+          <div className="md:col-span-5 md:justify-self-end">
+            <p className="max-w-md text-[16px] leading-relaxed text-mist">
+              Weddings, corporate stages and private celebrations from our own productions in Lahore.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-[15px] font-semibold">
+              <Link to="/portfolio" className="gold-underline text-paper">Full portfolio &rarr;</Link>
+              <Link to="/gallery" className="gold-underline text-paper">Gallery &rarr;</Link>
+            </div>
           </div>
         </div>
 
-        <motion.div ref={trackRef} style={{ x }} className="flex w-max items-stretch gap-6 pl-6 pr-6 md:gap-10 md:pl-10 md:pr-10">
-          <div className="flex w-[85vw] shrink-0 flex-col justify-center md:w-[38vw]">
-            <p className="mb-5 text-[11px] uppercase tracking-[0.3em] text-champagne">Selected Work</p>
-            <h2 className="font-display text-4xl font-light leading-[1.08] sm:text-5xl md:text-7xl">
-              Three events,{' '}<br /><em className="accent-serif">one standard</em>
-            </h2>
-            <p className="mt-6 max-w-md text-sm font-light leading-relaxed text-mist md:text-base">
-              A branded LED stage, a birthday backdrop and a conference stage —
-              different briefs from our archive.
-            </p>
-            <div className="mt-10 flex items-center gap-4 text-[11px] uppercase tracking-[0.3em] text-mist-dim">
-              <span>Scroll</span>
-              <motion.span animate={{ x: [0, 10, 0] }} transition={{ duration: 1.6, repeat: Infinity }} className="text-champagne">⟶</motion.span>
-            </div>
+        {/* row 1: one large frame, two stacked */}
+        <div className="grid gap-x-6 gap-y-10 md:grid-cols-12">
+          <Frame s={work[0]} className="md:col-span-8" imgClass="aspect-[4/3] md:aspect-[16/11]" />
+          <div className="grid gap-y-10 md:col-span-4">
+            <Frame s={work[1]} imgClass="aspect-[4/3]" />
+            <Frame s={work[2]} imgClass="aspect-[4/3]" />
           </div>
+        </div>
 
-          {projects.map((p, i) => (
-            <div
-              key={p.title}
-              className="group relative w-[85vw] shrink-0 overflow-hidden rounded-sm border border-champagne/10 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)] transition-[transform,box-shadow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 hover:shadow-[0_40px_90px_-30px_rgba(0,0,0,0.9),0_0_50px_-10px_rgba(230,197,138,0.12)] md:w-[58vw] lg:w-[48vw]"
-            >
-              <div className="relative h-[62vh] overflow-hidden md:h-[70vh]">
-                <motion.img
-                  src={p.image}
-                  alt={p.alt}
-                  loading="lazy"
-                  style={{ x: plateX, scale: 1.18 }}
-                  className="h-full w-full object-cover will-change-transform"
-                />
-                <div className="grade absolute inset-0" />
-                {p.year && (
-                  <div className="absolute right-6 top-6 rounded-full border border-champagne/25 bg-ink/70 px-4 py-1.5 text-[10px] uppercase tracking-[0.25em] text-ivory/80">
-                    {p.year}
-                  </div>
-                )}
-                <div className="absolute bottom-0 left-0 right-0 p-6 md:p-9">
-                  {/* hairline above the caption; lights to flame on hover */}
-                  <span aria-hidden className="relative mb-5 block h-px w-16 overflow-hidden">
-                    <span className="hairline absolute inset-0" />
-                    <span className="hairline-flame absolute inset-0 opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
-                  </span>
-                  <p className="mb-2 text-[10px] uppercase tracking-[0.3em] text-champagne">
-                    {String(i + 1).padStart(2, '0')} — {p.category}
-                  </p>
-                  <h3 className="font-display text-2xl font-light leading-tight sm:text-3xl md:text-5xl">{p.title}</h3>
-                  <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs font-light tracking-wide text-mist">
-                    {p.location && (
-                      <>
-                        <span>{p.location}</span>
-                        <span className="hidden h-1 w-1 rounded-full bg-bronze sm:block" />
-                      </>
-                    )}
-                    <span>{p.stat}</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          ))}
+        {/* row 2: the gallery preview, three across, stepped */}
+        <div id="gallery" className="mt-10 grid scroll-mt-24 gap-x-6 gap-y-10 md:mt-16 md:grid-cols-3">
+          <Frame s={work[3]} imgClass="aspect-[3/4]" />
+          <Frame s={work[4]} className="md:mt-20" imgClass="aspect-[3/4]" />
+          <Frame s={work[5]} imgClass="aspect-[3/4]" />
+        </div>
 
-          <div className="flex w-[70vw] shrink-0 flex-col items-center justify-center md:w-[30vw]">
-            <p className="accent-serif text-3xl md:text-4xl">Yours is next.</p>
-            <div aria-hidden className="hairline mt-5 w-24" />
-          </div>
-        </motion.div>
-
-        <div className="absolute bottom-10 left-6 right-6 md:left-10 md:right-10">
-          <div className="h-[2px] w-full bg-champagne/10">
-            <motion.div style={{ width: progressWidth }} className="h-full bg-gold" />
-          </div>
+        {/* row 3: one narrow, one wide */}
+        <div className="mt-10 grid gap-x-6 gap-y-10 md:mt-16 md:grid-cols-12">
+          <Frame s={work[6]} className="md:col-span-5" imgClass="aspect-[4/5]" />
+          <Frame s={work[7]} className="md:col-span-7 md:self-end" imgClass="aspect-[4/3]" />
         </div>
       </div>
     </section>

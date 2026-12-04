@@ -1,48 +1,29 @@
-import { Suspense, lazy, useState, useEffect } from 'react';
-import { AnimatePresence } from 'framer-motion';
+import { Suspense, lazy, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useLenis } from '../lib/useLenis';
+import { navOffset } from '../lib/useSectionNav';
 import { useSEO, routes, generateWebsiteSchema, generateFAQSchema, applyStructuredData, composeSchemaGraph } from '../seo';
-import Preloader from '../components/Preloader';
 import Hero from '../components/Hero';
 import { faqs } from '../lib/faqs';
 import LazyMount from '../components/LazyMount';
 import { revealAllLazyMounts } from '../lib/lazyMountRegistry';
-import { hasBootPosition } from '../lib/bootScroll';
 
-// Everything below Hero is code-split: none of it is needed for the
-// initial paint, and splitting it into separate chunks breaks up what was
-// previously one very long main-thread task into many small ones the
-// browser can interleave with rendering. Marquee/About/FAQ used to be
-// bundled eagerly with Hero (no stated reason) — pulling them into this
-// list shrank the main chunk further, since none of them are above the
-// fold.
-const Marquee = lazy(() => import('../components/Marquee'));
-const About = lazy(() => import('../components/About'));
-const FAQ = lazy(() => import('../components/FAQ'));
+// Everything below Hero is code-split, so none of it weighs on the first paint.
+// The 2027 redesign removed the splash screen and the purely decorative sections
+// (marquees, text strips, design studio, depth fly-through, 3D gallery).
 const StickyServices = lazy(() => import('../components/StickyServices'));
-const BrandsMarquee = lazy(() => import('../components/BrandsMarquee'));
-const FoodMenus = lazy(() => import('../components/FoodMenus'));
-const TextStrips = lazy(() => import('../components/TextStrips'));
-const DollyZoom = lazy(() => import('../components/DollyZoom'));
 const HorizontalPortfolio = lazy(() => import('../components/HorizontalPortfolio'));
-const DesignStudio = lazy(() => import('../components/DesignStudio'));
-const DepthFlythrough = lazy(() => import('../components/DepthFlythrough'));
-const Gallery = lazy(() => import('../components/Gallery'));
+const DollyZoom = lazy(() => import('../components/DollyZoom'));
+const About = lazy(() => import('../components/About'));
+const FoodMenus = lazy(() => import('../components/FoodMenus'));
 const Process = lazy(() => import('../components/Process'));
 const Team = lazy(() => import('../components/Team'));
 const Testimonials = lazy(() => import('../components/Testimonials'));
+const FAQ = lazy(() => import('../components/FAQ'));
 const Contact = lazy(() => import('../components/Contact'));
 const LocationMap = lazy(() => import('../components/LocationMap'));
 
-let hasLoadedOnce = false;
-
 export default function Home() {
-  // The splash is for arrivals at the top; a visitor already scrolling the prerendered page goes straight to the content.
-  const [loaded, setLoaded] = useState(() => {
-    if (hasBootPosition()) hasLoadedOnce = true;
-    return hasLoadedOnce;
-  });
   const lenis = useLenis();
   const { hash } = useLocation();
 
@@ -61,113 +42,71 @@ export default function Home() {
 
   // arriving from another page with a #section target
   useEffect(() => {
-    if (loaded && hash && lenis) {
+    if (hash && lenis) {
       revealAllLazyMounts();
-      const t = setTimeout(() => lenis.scrollTo(hash, { duration: 1.4 }), 350);
+      const t = setTimeout(() => lenis.scrollTo(hash, { duration: 1.2, offset: -navOffset() }), 350);
       return () => clearTimeout(t);
     }
-  }, [loaded, hash, lenis]);
+  }, [hash, lenis]);
 
   return (
-    <>
-      <AnimatePresence>
-        {!loaded && (
-          <Preloader
-            onDone={() => {
-              hasLoadedOnce = true;
-              setLoaded(true);
-            }}
-          />
-        )}
-      </AnimatePresence>
-      <main>
-        <Hero />
-        <LazyMount rootMargin="300% 0px">
-          <Suspense fallback={null}>
-            <Marquee />
-          </Suspense>
-        </LazyMount>
-        <LazyMount anchorId="about" rootMargin="300% 0px">
-          <Suspense fallback={null}>
-            <About />
-          </Suspense>
-        </LazyMount>
-        <LazyMount anchorId="experiences">
-          <Suspense fallback={null}>
-            <StickyServices />
-          </Suspense>
-        </LazyMount>
-        <LazyMount>
-          <Suspense fallback={null}>
-            <BrandsMarquee />
-          </Suspense>
-        </LazyMount>
-        <LazyMount>
-          <Suspense fallback={null}>
-            <FoodMenus />
-          </Suspense>
-        </LazyMount>
-        <LazyMount>
-          <Suspense fallback={null}>
-            <DollyZoom />
-          </Suspense>
-        </LazyMount>
-        {/* Not lazy-mounted: Hero's "See Our Work" button jumps straight to
-            #portfolio the instant the page loads, before any scrolling. */}
+    <main>
+      <Hero />
+      <LazyMount anchorId="experiences" rootMargin="300% 0px">
         <Suspense fallback={null}>
-          <HorizontalPortfolio />
+          <StickyServices />
         </Suspense>
-        <LazyMount>
-          <Suspense fallback={null}>
-            <DesignStudio />
-          </Suspense>
-        </LazyMount>
-        <LazyMount>
-          <Suspense fallback={null}>
-            <TextStrips />
-          </Suspense>
-        </LazyMount>
-        <LazyMount>
-          <Suspense fallback={null}>
-            <DepthFlythrough />
-          </Suspense>
-        </LazyMount>
-        <LazyMount anchorId="gallery">
-          <Suspense fallback={null}>
-            <Gallery />
-          </Suspense>
-        </LazyMount>
-        <LazyMount anchorId="process">
-          <Suspense fallback={null}>
-            <Process />
-          </Suspense>
-        </LazyMount>
-        <LazyMount anchorId="team">
-          <Suspense fallback={null}>
-            <Team />
-          </Suspense>
-        </LazyMount>
-        <LazyMount anchorId="testimonials">
-          <Suspense fallback={null}>
-            <Testimonials />
-          </Suspense>
-        </LazyMount>
-        <LazyMount anchorId="faq">
-          <Suspense fallback={null}>
-            <FAQ />
-          </Suspense>
-        </LazyMount>
-        {/* Not lazy-mounted: Hero and Navbar's "Book Consultation" buttons
-            jump straight to #contact the instant the page loads. */}
+      </LazyMount>
+      {/* Not lazy-mounted: Hero's "See our work" button jumps straight to
+          #portfolio (and the nav to #gallery) the instant the page loads. */}
+      <Suspense fallback={null}>
+        <HorizontalPortfolio />
+      </Suspense>
+      <LazyMount>
         <Suspense fallback={null}>
-          <Contact />
+          <DollyZoom />
         </Suspense>
-        <LazyMount>
-          <Suspense fallback={null}>
-            <LocationMap />
-          </Suspense>
-        </LazyMount>
-      </main>
-    </>
+      </LazyMount>
+      <LazyMount anchorId="about">
+        <Suspense fallback={null}>
+          <About />
+        </Suspense>
+      </LazyMount>
+      <LazyMount anchorId="menu">
+        <Suspense fallback={null}>
+          <FoodMenus />
+        </Suspense>
+      </LazyMount>
+      <LazyMount anchorId="process">
+        <Suspense fallback={null}>
+          <Process />
+        </Suspense>
+      </LazyMount>
+      <LazyMount anchorId="team">
+        <Suspense fallback={null}>
+          <Team />
+        </Suspense>
+      </LazyMount>
+      <LazyMount anchorId="testimonials">
+        <Suspense fallback={null}>
+          <Testimonials />
+        </Suspense>
+      </LazyMount>
+      <LazyMount anchorId="faq">
+        <Suspense fallback={null}>
+          <FAQ />
+        </Suspense>
+      </LazyMount>
+      {/* Not lazy-mounted: the Hero and Navbar booking buttons jump straight
+          to #contact the instant the page loads. */}
+      <Suspense fallback={null}>
+        <Contact />
+      </Suspense>
+      <LazyMount anchorId="location">
+        <Suspense fallback={null}>
+          <LocationMap />
+        </Suspense>
+      </LazyMount>
+    </main>
   );
 }

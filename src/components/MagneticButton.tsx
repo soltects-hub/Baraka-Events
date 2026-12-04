@@ -1,24 +1,24 @@
-import { useRef, type ReactNode, type MouseEvent as ReactMouseEvent } from 'react';
-import { m, useMotionValue, useSpring } from 'framer-motion';
+import type { ReactNode } from 'react';
 
 interface Props {
   children: ReactNode;
   className?: string;
+  /** kept for call-site compatibility; the cursor-following "magnet" was removed in the 2027 redesign */
   strength?: number;
   onClick?: () => void;
   href?: string;
   type?: 'button' | 'submit';
   size?: 'sm' | 'md';
-  /** 'primary' is the flame pill — one per view. 'ghost' is the champagne
-   *  outline for everything that sits next to it. */
+  /** 'primary': the solid button (orange with black text; black on orange sections).
+   *  'ghost': a 2px outline in the section's text colour. */
   variant?: 'primary' | 'ghost';
   disabled?: boolean;
 }
 
+/** The site's button. Square, flat, Raleway caps; colour comes from .btn-flame / .btn-ghost per section tone. */
 export default function MagneticButton({
   children,
   className = '',
-  strength = 0.35,
   onClick,
   href,
   type = 'button',
@@ -26,40 +26,12 @@ export default function MagneticButton({
   variant = 'primary',
   disabled = false,
 }: Props) {
-  const ref = useRef<HTMLDivElement>(null);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const springX = useSpring(x, { stiffness: 150, damping: 15, mass: 0.1 });
-  const springY = useSpring(y, { stiffness: 150, damping: 15, mass: 0.1 });
-
-  const handleMouseMove = (e: ReactMouseEvent) => {
-    const rect = ref.current?.getBoundingClientRect();
-    if (!rect) return;
-    x.set((e.clientX - (rect.left + rect.width / 2)) * strength);
-    y.set((e.clientY - (rect.top + rect.height / 2)) * strength);
-  };
-
-  const handleMouseLeave = () => {
-    x.set(0);
-    y.set(0);
-  };
-
-  const sizeClass = size === 'sm' ? 'px-5 py-2.5 text-[12px]' : 'px-9 py-4 text-[12px]';
-
-  // Material (colour, glow, sweep) lives in .btn-flame / .btn-ghost in
-  // index.css, which also own the transition so the shadow eases with the
-  // transform instead of snapping.
+  const sizeClass = size === 'sm' ? 'min-h-[40px] px-5 py-2 text-[12px]' : 'min-h-[52px] px-8 py-3.5 text-[13px]';
   const variantClass = variant === 'ghost' ? 'btn-ghost' : 'btn-flame';
-  const buttonClass = `inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-medium uppercase tracking-[0.22em] hover:scale-[1.03] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 ${variantClass} ${sizeClass} ${className}`;
+  const buttonClass = `inline-flex items-center justify-center gap-2.5 whitespace-nowrap font-semibold uppercase tracking-[0.14em] disabled:cursor-not-allowed disabled:opacity-50 ${variantClass} ${sizeClass} ${className}`;
 
   return (
-    <m.div
-      ref={ref}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{ x: springX, y: springY }}
-      className="inline-block"
-    >
+    <div className="inline-block">
       {href ? (
         <a
           href={href}
@@ -75,6 +47,6 @@ export default function MagneticButton({
           {children}
         </button>
       )}
-    </m.div>
+    </div>
   );
 }

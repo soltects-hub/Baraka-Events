@@ -1,13 +1,12 @@
-import { useState, useRef } from 'react';
+import { useState } from 'react';
 import { trackLead } from '../lib/leadTracking';
 import { useSearchParams } from 'react-router-dom';
-import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
-import RevealText from './RevealText';
+import { motion, AnimatePresence } from 'framer-motion';
 import MagneticButton from './MagneticButton';
 import { WHATSAPP_URL } from '../lib/whatsapp';
 
 const inputClass =
-  'w-full rounded-sm border border-champagne/12 bg-ink-4 px-5 py-4 text-sm font-light text-cream placeholder:text-mist-dim transition-[border-color,box-shadow] duration-300 focus:border-champagne/70 focus:shadow-[0_0_0_3px_rgba(230,197,138,0.08)]';
+  'w-full border-2 border-coal bg-paper px-4 py-3.5 text-[16px] text-coal placeholder:text-[#6b6b6b] transition-colors duration-200 focus:border-flame focus:outline-none';
 
 // Set in Vercel (and .env for local testing) as VITE_FORMSPREE_ENDPOINT,
 // e.g. https://formspree.io/f/xxxxxxxx — sign up at formspree.io, create a
@@ -20,49 +19,34 @@ export default function Contact() {
   // /contact?type=corporate (used by the corporate service page's quote button) opens with Corporate Event selected.
   const [params] = useSearchParams();
   const [eventType, setEventType] = useState(params.get('type') === 'corporate' ? 'Corporate Event' : '');
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const bgY = useTransform(scrollYProgress, [0, 1], ['-12%', '12%']);
 
   return (
-    <section id="contact" ref={ref} data-scene="12 · FINAL FRAME — CONTACT" className="relative overflow-hidden py-20 md:py-40">
-      <motion.div style={{ y: bgY }} className="absolute inset-[-15%]">
-        <img src="/media/contact-candles.webp" alt="" aria-hidden width={940} height={1672} className="h-full w-full object-cover" loading="lazy" />
-        {/* the photograph stays readable as a room; a bronze-tinted wash
-            and vignette instead of an 88% black sheet */}
-        <div className="absolute inset-0 bg-ink/70" />
-        <div className="absolute inset-0 bg-gradient-to-b from-ink via-transparent to-ink" />
-        <div className="vignette absolute inset-0" />
-      </motion.div>
-
-      <div className="relative mx-auto grid max-w-[1400px] gap-16 px-6 md:px-10 lg:grid-cols-2 lg:gap-24">
-        <div className="flex flex-col justify-center">
-          <p className="mb-4 text-[11px] uppercase tracking-[0.3em] text-champagne">Book a Consultation</p>
-          <RevealText
-            as="h2"
-            text="Tell us what you're planning."
-            className="font-display text-4xl font-light leading-[1.1] md:text-6xl"
-            highlightWords={[2, 3, 4]}
-            highlightClass="accent-serif"
-          />
-          <p className="mt-7 max-w-md text-sm font-light leading-relaxed text-mist md:text-base">
+    <section id="contact" data-scene="12 · CONTACT" className="tone-black relative py-20 md:py-32">
+      <div className="relative mx-auto grid max-w-[1440px] gap-14 px-6 md:px-10 lg:grid-cols-12 lg:gap-10">
+        <div className="flex flex-col lg:col-span-5">
+          <p className="mb-6 flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.16em] text-flame">
+            <span aria-hidden className="block h-[2px] w-10 bg-flame" />
+            Book a consultation
+          </p>
+          <h2 className="text-[48px] leading-[0.96] md:text-[80px]">Tell us what you&rsquo;re planning.</h2>
+          <p className="mt-7 max-w-md text-[16px] leading-relaxed text-mist">
             A wedding, a corporate event, a private celebration: tell us the basics
             and we will get back to you within one business day to arrange a free
             consultation, in person or by video.
           </p>
 
-          <div className="mt-12 space-y-5">
+          <div className="mt-12 border-t-2 border-paper/20">
             {[
               { label: 'Email', value: 'Booking@barakaevents.com', href: 'mailto:Booking@barakaevents.com' },
               { label: 'Phone', value: '+92 313 9999039', href: 'tel:+923139999039' },
               { label: 'Atelier', value: 'LG 13A, Big City Plaza, Liberty Roundabout, Main Boulevard, Gulberg III', href: undefined },
             ].map((c) => (
-              <div key={c.label} className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-6">
-                <span className="w-16 shrink-0 text-[10px] uppercase tracking-[0.3em] text-mist-dim">{c.label}</span>
+              <div key={c.label} className="flex flex-col gap-1 border-b-2 border-paper/20 py-4 sm:flex-row sm:items-baseline sm:gap-6">
+                <span className="w-20 shrink-0 text-[12px] font-semibold uppercase tracking-[0.14em] text-mist-dim">{c.label}</span>
                 {c.href ? (
-                  <a href={c.href} className="gold-underline font-display text-lg text-ivory md:text-xl">{c.value}</a>
+                  <a href={c.href} className="gold-underline break-all font-serif-display text-[20px] text-paper md:text-[22px]">{c.value}</a>
                 ) : (
-                  <span className="max-w-md font-display text-lg leading-snug text-ivory md:text-xl">{c.value}</span>
+                  <span className="max-w-md font-serif-display text-[20px] leading-snug text-paper md:text-[22px]">{c.value}</span>
                 )}
               </div>
             ))}
@@ -70,13 +54,12 @@ export default function Contact() {
 
           {/* socials */}
           <div className="mt-10">
-            <p className="mb-4 text-[10px] uppercase tracking-[0.3em] text-mist-dim">Follow @Barakaeventsofficial</p>
+            <p className="mb-4 text-[12px] font-semibold uppercase tracking-[0.14em] text-mist-dim">Follow @Barakaeventsofficial</p>
             <div className="flex flex-wrap items-center gap-3">
               {[
                 {
                   label: 'WhatsApp',
                   href: WHATSAPP_URL,
-                  color: '#25D366',
                   icon: (
                     <path d="M16.04 4C9.4 4 4 9.36 4 15.96c0 2.11.56 4.16 1.62 5.97L4 28l6.22-1.6a12.1 12.1 0 0 0 5.81 1.47h.01c6.63 0 12.03-5.36 12.03-11.96C28.07 9.36 22.67 4 16.04 4zm0 21.85h-.01a10.1 10.1 0 0 1-5.13-1.4l-.37-.22-3.69.95.99-3.58-.24-.37a9.85 9.85 0 0 1-1.53-5.27c0-5.5 4.5-9.97 10-9.97 2.67 0 5.18 1.04 7.07 2.92a9.86 9.86 0 0 1 2.93 7.06c0 5.5-4.51 9.88-10.02 9.88zm5.5-7.4c-.3-.15-1.78-.88-2.06-.98-.28-.1-.48-.15-.68.15-.2.3-.78.98-.95 1.18-.18.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.49-.9-.8-1.5-1.78-1.68-2.08-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.53.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.68-1.64-.93-2.24-.24-.59-.5-.51-.68-.52l-.58-.01c-.2 0-.53.07-.8.37-.28.3-1.05 1.03-1.05 2.5 0 1.48 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.78-.73 2.03-1.43.25-.7.25-1.3.17-1.43-.07-.13-.27-.2-.57-.35z" />
                   ),
@@ -84,13 +67,11 @@ export default function Contact() {
                 {
                   label: 'Facebook',
                   href: 'https://facebook.com/Barakaeventsofficial',
-                  color: '#1877F2',
                   icon: <path d="M18 4h3a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-3a1 1 0 0 0-1 1v3h4a1 1 0 0 1 .97 1.24l-.75 3A1 1 0 0 1 20.25 18H17v9a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1v-9H9a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h3v-3a6 6 0 0 1 6-6z" />,
                 },
                 {
                   label: 'Instagram',
                   href: 'https://instagram.com/Barakaeventsofficial',
-                  color: '#E4405F',
                   icon: (
                     <>
                       <path d="M11 4h10a7 7 0 0 1 7 7v10a7 7 0 0 1-7 7H11a7 7 0 0 1-7-7V11a7 7 0 0 1 7-7zm0 2.5A4.5 4.5 0 0 0 6.5 11v10a4.5 4.5 0 0 0 4.5 4.5h10a4.5 4.5 0 0 0 4.5-4.5V11a4.5 4.5 0 0 0-4.5-4.5H11z" />
@@ -102,7 +83,6 @@ export default function Contact() {
                 {
                   label: 'YouTube',
                   href: 'https://youtube.com/@Barakaeventsofficial',
-                  color: '#FF0000',
                   icon: (
                     <path d="M27.5 10.4a3 3 0 0 0-2.1-2.2C23.5 7.7 16 7.7 16 7.7s-7.5 0-9.4.5a3 3 0 0 0-2.1 2.2A31 31 0 0 0 4 16c0 1.9.17 3.8.5 5.6a3 3 0 0 0 2.1 2.2c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.2c.33-1.8.5-3.7.5-5.6 0-1.9-.17-3.8-.5-5.6zM13.6 19.7v-7.4l6.3 3.7-6.3 3.7z" />
                   ),
@@ -110,7 +90,6 @@ export default function Contact() {
                 {
                   label: 'LinkedIn',
                   href: 'https://linkedin.com/company/Barakaeventsofficial',
-                  color: '#0A66C2',
                   icon: (
                     <path d="M8.5 6.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM4 11h5v16H4V11zm8 0h4.8v2.2h.07c.67-1.27 2.3-2.6 4.74-2.6 5.07 0 6 3.33 6 7.67V27h-5v-7.8c0-1.86-.03-4.25-2.6-4.25-2.6 0-3 2.03-3 4.12V27h-5V11z" />
                   ),
@@ -122,10 +101,9 @@ export default function Contact() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Baraka Events on ${s.label}`}
-                  style={{ '--brand': s.color } as React.CSSProperties}
-                  className="group flex h-11 w-11 items-center justify-center rounded-full border border-champagne/20 bg-ink-3 transition-all duration-300 hover:border-[color:var(--brand)] hover:bg-[color:var(--brand)]/15 hover:shadow-[0_0_20px_color-mix(in_srgb,var(--brand)_35%,transparent)]"
+                  className="group flex h-12 w-12 items-center justify-center border-2 border-paper/40 transition-colors duration-200 hover:border-flame hover:bg-flame"
                 >
-                  <svg viewBox="0 0 32 32" className="h-[18px] w-[18px] fill-champagne transition-colors duration-300 group-hover:fill-[color:var(--brand)]">
+                  <svg viewBox="0 0 32 32" className="h-[18px] w-[18px] fill-paper transition-colors duration-200 group-hover:fill-coal">
                     {s.icon}
                   </svg>
                 </a>
@@ -134,7 +112,7 @@ export default function Contact() {
           </div>
         </div>
 
-        <div className="plate rounded-md p-7 md:p-10">
+        <div className="tone-white border-t-[10px] border-flame p-6 md:p-10 lg:col-span-7">
           <AnimatePresence mode="wait">
             {status === 'sent' ? (
               <motion.div
@@ -143,13 +121,13 @@ export default function Contact() {
                 animate={{ opacity: 1, y: 0 }}
                 className="flex h-full min-h-[420px] flex-col items-center justify-center text-center"
               >
-                <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full border border-champagne/60">
-                  <svg viewBox="0 0 24 24" className="h-7 w-7 stroke-champagne" fill="none" strokeWidth="1.5">
+                <div className="mb-6 flex h-16 w-16 items-center justify-center bg-flame">
+                  <svg viewBox="0 0 24 24" className="h-7 w-7 stroke-coal" fill="none" strokeWidth="2">
                     <path d="M4 12.5l5 5L20 6.5" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </div>
-                <h3 className="font-display text-3xl font-light">Request received</h3>
-                <p className="mt-4 max-w-sm text-sm font-light leading-relaxed text-mist">
+                <h3 className="text-[36px]">Request received</h3>
+                <p className="mt-4 max-w-sm text-[16px] leading-relaxed text-mist">
                   Shukriya — your consultation request is with our atelier.
                   Expect a personal reply within one business day.
                 </p>
@@ -189,22 +167,22 @@ export default function Contact() {
                     setStatus('error');
                   }
                 }}
-                className="space-y-5"
+                className="space-y-6"
               >
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="name" className="mb-2 block text-[10px] uppercase tracking-[0.3em] text-mist-dim">Full Name</label>
+                    <label htmlFor="name" className="mb-2 block text-[12px] font-semibold uppercase tracking-[0.14em] text-coal">Full Name</label>
                     <input id="name" name="name" required placeholder="Ayesha Khan" className={inputClass} />
                   </div>
                   <div>
-                    <label htmlFor="email" className="mb-2 block text-[10px] uppercase tracking-[0.3em] text-mist-dim">Email</label>
+                    <label htmlFor="email" className="mb-2 block text-[12px] font-semibold uppercase tracking-[0.14em] text-coal">Email</label>
                     <input id="email" name="email" type="email" required placeholder="you@email.com" className={inputClass} />
                   </div>
                 </div>
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="type" className="mb-2 block text-[10px] uppercase tracking-[0.3em] text-mist-dim">Event Type</label>
-                    <select id="type" name="eventType" required value={eventType} onChange={(e) => setEventType(e.target.value)} className={`${inputClass} appearance-none [&>option]:bg-ink-2`}>
+                    <label htmlFor="type" className="mb-2 block text-[12px] font-semibold uppercase tracking-[0.14em] text-coal">Event Type</label>
+                    <select id="type" name="eventType" required value={eventType} onChange={(e) => setEventType(e.target.value)} className={`${inputClass} appearance-none [&>option]:bg-paper`}>
                       <option value="" disabled>Select an occasion</option>
                       <option>Wedding (Mehndi · Baraat · Nikkah · Walima)</option>
                       <option>Corporate Event</option>
@@ -214,12 +192,12 @@ export default function Contact() {
                     </select>
                   </div>
                   <div>
-                    <label htmlFor="date" className="mb-2 block text-[10px] uppercase tracking-[0.3em] text-mist-dim">Preferred Date</label>
-                    <input id="date" name="preferredDate" type="date" className={`${inputClass} [color-scheme:dark]`} />
+                    <label htmlFor="date" className="mb-2 block text-[12px] font-semibold uppercase tracking-[0.14em] text-coal">Preferred Date</label>
+                    <input id="date" name="preferredDate" type="date" className={`${inputClass} [color-scheme:light]`} />
                   </div>
                 </div>
                 <div>
-                  <label htmlFor="message" className="mb-2 block text-[10px] uppercase tracking-[0.3em] text-mist-dim">{eventType === 'Corporate Event' ? 'Event Brief' : 'Tell Us Your Vision'}</label>
+                  <label htmlFor="message" className="mb-2 block text-[12px] font-semibold uppercase tracking-[0.14em] text-coal">{eventType === 'Corporate Event' ? 'Event Brief' : 'Tell Us Your Vision'}</label>
                   <textarea
                     id="message"
                     name="message"
@@ -234,7 +212,7 @@ export default function Contact() {
                   />
                 </div>
                 {status === 'error' && (
-                  <p className="text-sm font-light text-red-400">
+                  <p role="alert" className="border-l-[6px] border-[#b00020] pl-4 text-[15px] text-[#8a0019]">
                     Something went wrong sending your request. Please email{' '}
                     <a href="mailto:Booking@barakaevents.com" className="underline">Booking@barakaevents.com</a>, call{' '}
                     <a href="tel:+923139999039" className="underline">+92 313 9999039</a> or use{' '}
