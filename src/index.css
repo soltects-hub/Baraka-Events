@@ -58,10 +58,13 @@
   --color-mist: #b9ae9d;
   --color-mist-dim: #7e7466;
 
-  --font-display: "Oswald", "Arial Narrow", sans-serif;
-  --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
-  --font-serif-display: "Playfair Display", "Georgia", serif;
-  --font-heading: "Roboto", sans-serif;
+  --font-display: "Raleway", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Raleway", "Helvetica Neue", Arial, sans-serif;
+  --font-serif-display: "EB Garamond", Garamond, "Times New Roman", serif;
+  --font-heading: "EB Garamond", Garamond, "Times New Roman", serif;
+  /* Raleway's 300 is much thinner than Inter's was; 350 (variable axis) keeps the
+     light, airy body copy readable on the dark backgrounds. */
+  --font-weight-light: 350;
 }
 
 html {
@@ -85,6 +88,8 @@ body {
   background: var(--color-ink);
   color: var(--color-cream);
   font-family: var(--font-body);
+  /* Raleway defaults to old-style figures; phone numbers, prices and dates read better lining */
+  font-variant-numeric: lining-nums;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -126,9 +131,8 @@ body {
     color: transparent;
   }
 
-  /* Playfair Display italic is the site's single "emotion" voice: one phrase
-     per headline, in champagne. Oswald ships no italic, so every `italic`
-     display span used to be a browser-synthesised slant. */
+  /* EB Garamond italic is the site's single "emotion" voice: one phrase
+     per headline, in champagne (owner's 2027 typography: Raleway + Garamond). */
   .font-serif-display {
     font-family: var(--font-serif-display);
   }
@@ -398,8 +402,8 @@ input, textarea, select {
   --gmpx-color-outline: rgb(255 255 255 / 0.12);
   --gmpx-fixed-panel-width-row-layout: 22em;
   --gmpx-fixed-panel-height-column-layout: 45%;
-  --gmpx-font-family-base: 'Inter', system-ui, sans-serif;
-  --gmpx-font-family-headings: 'Roboto', system-ui, sans-serif;
+  --gmpx-font-family-base: 'Raleway', system-ui, sans-serif;
+  --gmpx-font-family-headings: 'EB Garamond', Garamond, serif;
   --gmpx-font-size-base: 0.875rem;
   --gmpx-hours-color-open: #4ade80;
   --gmpx-hours-color-closed: #f87171;
@@ -482,7 +486,8 @@ body { background-color: #000000; }
 [data-scene^="02 "] [style*="text-shadow"] { text-shadow: 0 0 6px #f9f3ee, 0 0 3px #f9f3ee !important; }
 
 /* ---------------------------------------------------------------------------
- * Heading typography (2026-10-21): every heading is Roboto in Baraka orange.
+ * Heading typography (2026-10-21; font 2026-12-03): every heading is EB Garamond
+ * in Baraka orange (owner's 2027 typography: Raleway + Garamond).
  * One rule, outside the Tailwind layers so it wins over the per-heading
  * font-display / font-light / text-ivory / accent-serif utilities and the
  * gradient-clipped hero words without !important. Descendants are included
@@ -493,6 +498,14 @@ body { background-color: #000000; }
  * The colour comes from --heading-color so a background that cannot carry
  * orange can swap it in one place (see the orange sections below).
  * ------------------------------------------------------------------------- */
+/* Owner's 2027 typography: Raleway for interface and labels, Garamond for editorial
+   display. `font-display` serves both small uppercase labels and large display words
+   (stats, the mobile menu, the footer wordmark, numerals); at display sizes it takes
+   Garamond, so wide Raleway never has to fit spaces sized for condensed Oswald. */
+.font-display:is(.text-2xl, .text-3xl, .text-4xl, .text-5xl, .text-6xl, .text-7xl, .text-8xl, .text-9xl) {
+  font-family: var(--font-serif-display);
+}
+
 :root { --heading-color: #ff960b; }
 
 :is(h1, h2, h3, h4, h5, h6, [role="heading"]),
