@@ -1,6 +1,6 @@
 # Task board
 
-Updated: 3 Dec 2026. Status: ✅ done · 🔄 in progress · ⏳ waiting on owner · 🟠 blocked · 📋 ready for approval
+Updated: 4 Dec 2026. Status: ✅ done · 🔄 in progress · ⏳ waiting on owner · 🟠 blocked · 📋 ready for approval
 
 ## Waiting on the owner
 
@@ -24,7 +24,7 @@ Updated: 3 Dec 2026. Status: ✅ done · 🔄 in progress · ⏳ waiting on owne
 | O16 | **Do not archive** the session "Baraka Events — Daily Growth Routine (home session)" | It holds the routine's repo and connector access | ℹ️ |
 | O17 | Approve the **catering page** release candidate (then PR #93, the venues article, which stacks on it) (PR #90: Sprint 1 + AEO + `/services/catering-services`) and confirm the menu prices (O10) | "catering services lahore": 1,000 searches/mo, 0 impressions today | ✅ released 3 Dec via #106 |
 | O18 | GA4 lead tracking | Released 1 Dec: PR #97 → `ad80363`, verified live (`generate_lead` with method/link_section; no duplicates) | ✅ |
-| O29 | **Vercel security checkpoint on automated visitors.** From about 09:50 UTC on 3 Dec, this cloud session gets HTTP 403 "Vercel Security Checkpoint" on every path, robots.txt, sitemap.xml and llms.txt included. Check Vercel → Firewall for Attack Challenge Mode or a bot or challenge rule. If one is on, allow verified bots and AI crawlers (or turn it off) | AI assistants and the routine's audit may be blocked right after the GEO/LLMO release (`ops/technical-issues.md` T19). It may be specific to this IP: the live checks at about 09:48 UTC passed | ⏳ check |
+| O29 | **Vercel security checkpoint on automated visitors.** From about 09:50 UTC on 3 Dec, this cloud session gets HTTP 403 "Vercel Security Checkpoint" on every path, robots.txt, sitemap.xml and llms.txt included. Check Vercel → Firewall for Attack Challenge Mode or a bot or challenge rule. If one is on, allow verified bots and AI crawlers (or turn it off) | AI assistants and the routine's audit may be blocked right after the GEO/LLMO release (`ops/technical-issues.md` T19). It may be specific to this IP: the live checks at about 09:48 UTC passed | ✅ cleared by 4 Dec 04:00 UTC (all 200 again); still worth a look at the Vercel Firewall log |
 | O28 | **Search Console after release:** resubmit `sitemap.xml`; URL Inspection → Request indexing for `/`, `/services/catering-services`, `/services/event-management`, `/services/wedding-planning`, `/services/corporate-events` | Starts the 14/28-day measurement of release #106 | ⏳ |
 | O27 | Review **PR #105** (entity markup + `/llms.txt`; stacked on #100). Release order: #90 → #93 → #96 → #99 → #100 → #105 | Brand collision with "Al Baraka Events"; AI assistants get a factual summary | ✅ released 3 Dec via #106 |
 | O26 | **GA4 settings** (property 544826662): (1) Admin → Events (or Key events) → mark `generate_lead` as a key event; (2) Admin → Custom definitions → create event-scoped dimensions `method` and `link_section`; (3) **unmark** `page_view`, `session_start`, `first_visit` and `user_engagement` as key events (they make every visit a conversion) | The connector can read GA4 but has no write permission | ⏳ |
@@ -59,5 +59,5 @@ Updated: 3 Dec 2026. Status: ✅ done · 🔄 in progress · ⏳ waiting on owne
 - ✅ Tue 1 Dec (competitors): 0 new competitor pages; Keyword Planner refreshed; B1 part 2 → draft PR #99.
 - ✅ Wed 2 Dec (AEO): 0 new questions; every question with impressions is answered or waits on O23 (no content invented). B8 external-link check done.
 - ✅ Thu 3 Dec (GEO): Baraka 0/5 (Q02, Q04, Q05, Q13, Q16). The brand query still does not return barakaevents.com. Peony is named in 5/5. 2 unverified directory prospects (Sortlist, Bridebook) for the owner to check.
-- Fri 4 Dec (LLMO): 20 queries in Claude + logged-out ChatGPT.
+- ✅ Fri 4 Dec (LLMO): Claude 0/20 (same as 27 Nov); the brand query now finds no Baraka source at all. ChatGPT UNTESTED (Cloudflare human check).
 - Sat 5 Dec (content): `/services/event-management` focus on "event management company in Lahore" (H1, intro, internal links).

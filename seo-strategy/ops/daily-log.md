@@ -519,3 +519,37 @@ Fired by the one-shot scheduled task "Baraka Events — scheduled E2E test" at 1
   - Not verified from here: whether real visitors or Googlebot are challenged.
   - The owner checks the Vercel Firewall settings. Nothing was changed here.
 - **Next:** Fri 4 Dec. The site audit will report the checkpoint as non-200 if it is still on. Confirm the deploy (catering page live, homepage title) once it is reachable.
+
+## 2026-12-04 (Fri) — LLMO tests (scheduled run)
+
+- **Task:** Friday LLMO mission, then EXECUTION. Ran in the home session from the 08:58 PKT scheduled task. Docs branch at start: `067925e`. It included the 3 Dec interactive work:
+  - draft PR #108, the campaign "The 2027 Celebration Edit" (off until owner approval);
+  - draft PR #109, Raleway + EB Garamond typography;
+  - `ops/operating-charter-2027.md`, read and followed.
+- **Collectors: OK** (seo, keywords, site-audit, analytics).
+  - **Site reachable again (T19/O29 cleared):** `/`, `/robots.txt`, `/llms.txt` and `/services/catering-services` all return 200 at 04:00 UTC.
+  - **Site audit** of the post-#106 production site: **54 pages** (+1, the catering page), 0 non-200, **0 pages with SEO issues** (down from 4: the title-length fixes are live), and phone and lead path on every page. The bare domain is still 503 (O4).
+  - **GA4** (`raw-2026-12-04.json`):
+    - 151 human sessions, 27 WhatsApp clicks (Paid 9, Direct 5, Organic 5, AI Assistant 4, Social 2, Unassigned 2), 5 form starts.
+    - `generate_lead` rose 9 → 13, all 4 new ones Direct, plus Direct form_start 3 → 4. These fall on 3 Dec, release day for #106, when live lead tests were run (`evidence/release-review-2026-12-02/live-leads.txt`). They are likely test events and are not counted.
+    - Customer leads since the baseline started (2 Dec): 0 confirmed.
+  - **Search Console:** no new snapshot (`seo-report/2026-12-03` is the newest). The tracker now covers 38 keywords: 3 in the top 10, but only because "lahore event planner" (4.0) and "event organizers near me" (8.0) were added to the tracker, not because anything moved. 12 are ranked by the wrong page. The release's first measurable Search Console window starts about 4–5 Dec.
+- **LLMO (measured):** `sprint-2/evidence/ai-2026-12-04-claude-web-search.md`; tracker +21 rows.
+  - **Claude web search: Baraka in 0 of 20 answers**, the same as 24 and 27 Nov. Most named: A2Z Events Solutions 10 of 20, Peony 8 of 20. Directories: Shadiyana, Wezoree, OLX, and Clutch/TechBehemoths/Sortlist for corporate queries.
+  - Q13 (catering per head) quotes 4 Shadiyana caterer ranges; Baraka's live catering page has not been picked up yet (live for less than 1 day).
+  - **Brand query** `"Baraka Events" Lahore`: no Baraka source at all. d7leadfinder, the only previous source, dropped out. barakaevents.com is still not returned (B12; B0/O4 bare-domain fix still pending).
+  - **ChatGPT (logged-out): UNTESTED.** Every attempt (Q02, Q03, Q07, Q08) showed only a Cloudflare "Verify you are human" check. It was not bypassed; screenshot saved. From the cloud, ChatGPT can no longer be tested, so it depends on the owner's manual tests (O13).
+- **Execution:** no `ready` item can be executed today.
+  - B14 is weekly and was scanned on 3 Dec.
+  - B12 waits for B0 (DNS).
+  - B1, B2, B3, B5, B7 and B15 are in `measure`, with readings due 17 and 31 Dec.
+  - Everything else is owner-blocked. Per the charter ("don't open PRs just to look productive") and the routine's quality rule, nothing was invented. No website change.
+- **Blockers:**
+  - O4 bare domain 503.
+  - O25 contact form (Formspree variable not reaching Production).
+  - O28 Search Console resubmission.
+  - PR #108 and #109 approvals.
+  - O23 event types, O2 reviews, O7 listings, O26 GA4 key events, O13 manual AI tests (ChatGPT now blocked from the cloud).
+- **Next:** Sat 5 Dec content.
+  - The task board's "event management company in Lahore" focus was largely shipped in #106 (B5), and nothing measurable has changed yet, so re-check the newest Search Console snapshot first.
+  - Pick a different existing-page improvement only if there is evidence for it; otherwise record a measurement-only day.
