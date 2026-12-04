@@ -1,30 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, m } from 'framer-motion';
 import { WHATSAPP_URL } from '../lib/whatsapp';
-import { whenGtag } from '../lib/leadTracking';
+import { sendWhatsAppAdsConversion } from '../lib/adsConversion';
 
 // The published business number (Footer, Contact, service pages).
 const PHONE_HREF = 'tel:+923139999039';
 
-// Google Ads WhatsApp conversion (unchanged label). The send waits for gtag, because on
-// phones the tap that opens WhatsApp can be the visitor's first interaction, which is
-// what makes index.html load the tags. wa.me opens in a new tab or the app, so the
-// page stays alive long enough for the send.
-// A double tap within 2 s counts once, matching the GA4 lead dedupe.
-let lastAdsConversion = 0;
-const sendWhatsAppAdsConversion = () => {
-  const now = Date.now();
-  if (now - lastAdsConversion < 2000) return;
-  lastAdsConversion = now;
-  whenGtag((gtag) =>
-    gtag('event', 'conversion', {
-      send_to: 'AW-669423654/zjY6CMLNpMwZEKawmr8C',
-      value: 1.0,
-      currency: 'PKR',
-      transaction_id: '',
-    }),
-  );
-};
+// Google Ads WhatsApp conversion: src/lib/adsConversion.ts (shared with the campaign page).
 
 function PhoneIcon({ className }: { className?: string }) {
   return (
