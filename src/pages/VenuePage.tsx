@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import RevealText from '../components/RevealText';
 import MagneticButton from '../components/MagneticButton';
 import IndependentListingNotice from '../components/IndependentListingNotice';
 import VenueVisual from '../components/VenueVisual';
@@ -10,6 +9,7 @@ import { WHATSAPP_URL } from '../lib/whatsapp';
 import { getVenue, publishedVenues, type Venue } from '../lib/venues';
 import { getService } from '../lib/services';
 import { getPost } from '../lib/posts';
+import PageHero from '../components/PageHero';
 import {
   useSEO,
   seoConfig,
@@ -74,23 +74,18 @@ export default function VenuePage() {
   const faqs = gatewayFaqs(venue);
 
   return (
-    <main className="bg-ink">
+    <main>
       {/* hero */}
-      <section className="tone-black relative flex min-h-[45vh] items-end overflow-hidden pt-32 md:min-h-[55vh]">
-        <VenueVisual venue={venue} showLabel={false} className="absolute inset-0 h-full w-full" />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 via-35% to-ink/25" />
-        <div className="relative mx-auto w-full max-w-[900px] px-6 pb-10 md:px-10 md:pb-14">
-          <Link to={routes.venues} className="text-[10px] uppercase tracking-[0.3em] text-mist-dim transition-colors hover:text-champagne">
-            &#10229; All Venues
-          </Link>
-          <p className="mt-5 text-[11px] uppercase tracking-[0.3em] text-champagne">{venue.category} &middot; {venue.area}</p>
-          <RevealText
-            as="h1"
-            text={venue.name}
-            className="mt-4 max-w-4xl text-[40px] leading-[1] sm:text-[52px] md:text-[76px]"
-          />
-        </div>
-      </section>
+      <PageHero
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Venues', to: routes.venues }, { label: venue.name }]}
+        eyebrow={<>{venue.category} &middot; {venue.area}</>}
+        title={venue.name}
+        side={
+          <div className="hero-tile">
+            <VenueVisual venue={venue} className="h-full w-full" />
+          </div>
+        }
+      />
 
       <article className="mx-auto max-w-[900px] px-6 py-12 md:px-10 md:py-16">
         <IndependentListingNotice />
@@ -173,7 +168,7 @@ export default function VenuePage() {
         )}
 
         {/* CTA — the only conversion path on this page is Baraka's own */}
-        <div className="tone-black mt-16 border-t-[10px] border-flame p-8 text-center md:p-10">
+        <div className="cta-card" data-surface="accent">
           <p className="font-display text-2xl font-light md:text-3xl">
             Plan Your Event <em className="accent-serif">With Baraka Events</em>
           </p>

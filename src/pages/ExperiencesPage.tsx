@@ -5,6 +5,7 @@ import RevealText from '../components/RevealText';
 import MagneticButton from '../components/MagneticButton';
 import { useSectionNav } from '../lib/useSectionNav';
 import { galleryImgProps, GALLERY_SIZES } from '../lib/galleryImages';
+import PageHero from '../components/PageHero';
 import {
   useSEO,
   seoConfig,
@@ -127,45 +128,21 @@ export default function ExperiencesPage() {
   }, []);
 
   return (
-    <main className="bg-ink">
-      {/* header */}
-      <section className="tone-orange relative overflow-hidden border-b-2 border-coal pt-32 pb-16 md:pt-40 md:pb-20">
-        <div className="relative mx-auto max-w-[1200px] px-6 md:px-10">
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="mb-4 text-[11px] uppercase tracking-[0.3em] text-champagne"
-          >
-            What We Plan
-          </motion.p>
-          <RevealText
-            as="h1"
-            text="Weddings, corporate events and private celebrations in Lahore."
-            className="max-w-5xl text-[44px] leading-[0.98] sm:text-[60px] md:text-[84px]"
-          />
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.35 }}
-            className="mt-6 max-w-2xl text-sm font-light leading-relaxed text-mist md:text-base"
-          >
+    <main>
+      <PageHero
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Experiences' }]}
+        eyebrow="What We Plan"
+        title="Weddings, corporate events and private celebrations in Lahore."
+        lede={
+          <p>
             Whether it is a week-long wedding, a corporate launch or a milestone
             birthday, we plan and produce the event as one project, not a checklist
             of separate vendors.
-          </motion.p>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.45 }}
-            className="mt-4 text-[12px] uppercase tracking-[0.2em]"
-          >
-            <Link to="/services" className="gold-underline text-mist hover:text-champagne">
-              See every individual service &rarr;
-            </Link>
-          </motion.p>
-        </div>
-      </section>
+          </p>
+        }
+      >
+        <Link to="/services" className="link-arrow">See every individual service &rarr;</Link>
+      </PageHero>
 
       {/* jump nav */}
       <nav aria-label="Experience categories" className="tone-black border-y-2 border-coal">
@@ -222,7 +199,7 @@ export default function ExperiencesPage() {
       ))}
 
       {/* service areas */}
-      <section className="tone-black py-20 md:py-28">
+      <section className="section" data-surface="void">
         <div className="mx-auto max-w-[1200px] px-6 text-center md:px-10">
           <p className="mb-4 text-[11px] uppercase tracking-[0.3em] text-champagne">Where We Work</p>
           <RevealText
@@ -248,7 +225,7 @@ export default function ExperiencesPage() {
       </section>
 
       {/* CTA */}
-      <section className="tone-black px-6 py-24 text-center md:px-10 md:py-32">
+      <section className="cta-close" data-surface="accent">
         <RevealText
           as="h2"
           text="Tell us which one you're planning."

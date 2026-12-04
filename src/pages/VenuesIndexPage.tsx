@@ -8,6 +8,7 @@ import VenueVisual from '../components/VenueVisual';
 import { useSectionNav } from '../lib/useSectionNav';
 import { publishedVenues } from '../lib/venues';
 import { useSEO, seoConfig, routes, generateBreadcrumbSchema, applyStructuredData, composeSchemaGraph } from '../seo';
+import PageHero from '../components/PageHero';
 
 /**
  * Independent venue guide index (Phase 2 pilot, approved 2026-09-29).
@@ -39,22 +40,19 @@ export default function VenuesIndexPage() {
   }, []);
 
   return (
-    <main className="bg-ink">
-      <section className="tone-orange relative overflow-hidden border-b-2 border-coal pt-32 pb-12 md:pt-40 md:pb-16">
-        <div className="relative mx-auto max-w-[1200px] px-6 md:px-10">
-          <p className="mb-4 text-[11px] uppercase tracking-[0.3em] text-champagne">Independent Venue Guide</p>
-          <RevealText
-            as="h1"
-            text="Real Lahore venues, plainly described."
-            className="max-w-5xl text-[44px] leading-[0.98] sm:text-[60px] md:text-[84px]"
-          />
-          <p className="mt-6 max-w-2xl text-sm font-light leading-relaxed text-mist md:text-base">
+    <main>
+      <PageHero
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Venues' }]}
+        eyebrow="Independent Venue Guide"
+        title="Real Lahore venues, plainly described."
+        lede={
+          <p>
             A small, hand-checked guide to real event venues across Lahore — halls, capacity and facilities,
             independently compiled by Baraka Events. Interested in one? Baraka Events can help you explore it and
             plan your event around it.
           </p>
-        </div>
-      </section>
+        }
+      />
 
       <section className="mx-auto max-w-[1200px] px-6 pb-8 md:px-10">
         <IndependentListingNotice plural />
@@ -84,7 +82,7 @@ export default function VenuesIndexPage() {
         </div>
       </section>
 
-      <section className="tone-black px-6 py-24 text-center md:px-10 md:py-32">
+      <section className="cta-close" data-surface="accent">
         <RevealText
           as="h2"
           text="Already chosen a venue?"

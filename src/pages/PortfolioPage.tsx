@@ -6,6 +6,7 @@ import MagneticButton from '../components/MagneticButton';
 import { useSectionNav } from '../lib/useSectionNav';
 import { galleryImgProps, GALLERY_SIZES } from '../lib/galleryImages';
 import { useSEO, seoConfig, routes, generateWebsiteSchema, generateBreadcrumbSchema, applyStructuredData, composeSchemaGraph } from '../seo';
+import PageHero from '../components/PageHero';
 
 const projects = [
   {
@@ -91,38 +92,20 @@ export default function PortfolioPage() {
   }, []);
 
   return (
-    <main className="bg-ink">
-      {/* header */}
-      <section className="tone-orange relative overflow-hidden border-b-2 border-coal pt-32 pb-16 md:pt-40 md:pb-20">
-        <div className="relative mx-auto max-w-[1200px] px-6 md:px-10">
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="mb-4 text-[11px] uppercase tracking-[0.3em] text-champagne"
-          >
-            Portfolio
-          </motion.p>
-          <RevealText
-            as="h1"
-            text="A sample of what we've planned and produced."
-            className="max-w-5xl text-[44px] leading-[0.98] sm:text-[60px] md:text-[84px]"
-          />
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.35 }}
-            className="mt-6 max-w-2xl text-sm font-light leading-relaxed text-mist md:text-base"
-          >
+    <main>
+      <PageHero
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Portfolio' }]}
+        eyebrow="Portfolio"
+        title="A sample of what we've planned and produced."
+        lede={
+          <p>
             Representative examples of weddings,{' '}
-            <Link to="/services/corporate-events" className="gold-underline text-gold hover:text-gold-soft">
-              corporate productions
-            </Link>{' '}
+            <Link to="/services/corporate-events">corporate productions</Link>{' '}
             and private celebrations across Lahore, each planned by the same team from the first
             meeting to the last guest. Captions are generalized.
-          </motion.p>
-        </div>
-      </section>
+          </p>
+        }
+      />
 
       {/* grid */}
       <section className="mx-auto max-w-[1200px] px-6 pb-24 md:px-10 md:pb-32">
@@ -215,7 +198,7 @@ export default function PortfolioPage() {
       </section>
 
       {/* CTA */}
-      <section className="tone-black py-24 text-center md:py-32">
+      <section className="cta-close" data-surface="accent">
         <div className="mx-auto max-w-[1200px] px-6 md:px-10">
           <RevealText
             as="h2"

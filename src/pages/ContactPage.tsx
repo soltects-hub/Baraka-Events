@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
-import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import RevealText from '../components/RevealText';
+import PageHero from '../components/PageHero';
+import { Eyebrow } from '../components/ui';
 import Contact from '../components/Contact';
 import LocationMap from '../components/LocationMap';
 import { useSEO, seoConfig, routes, generateWebsiteSchema, generateBreadcrumbSchema, applyStructuredData, composeSchemaGraph } from '../seo';
@@ -37,59 +37,40 @@ export default function ContactPage() {
   }, []);
 
   return (
-    <main className="bg-ink">
-      {/* header */}
-      <section className="tone-orange relative overflow-hidden border-b-2 border-coal pt-32 pb-16 md:pt-40 md:pb-20">
-        <div className="relative mx-auto max-w-[1200px] px-6 md:px-10">
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="mb-4 text-[11px] uppercase tracking-[0.3em] text-champagne"
-          >
-            Contact
-          </motion.p>
-          <RevealText
-            as="h1"
-            text="Hire an event planner in Lahore who answers."
-            className="max-w-5xl text-[44px] leading-[0.98] sm:text-[60px] md:text-[84px]"
-          />
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.35 }}
-            className="mt-6 max-w-2xl text-sm font-light leading-relaxed text-mist md:text-base"
-          >
+    <main>
+      <PageHero
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Contact' }]}
+        eyebrow="Contact"
+        title="Hire an event planner in Lahore who answers."
+        lede={
+          <p>
             Whether you're comparing{' '}
-            <Link to="/services/event-management" className="gold-underline text-gold hover:text-gold-soft">
-              event management companies in Lahore
-            </Link>{' '}
+            <Link to="/services/event-management">event management companies in Lahore</Link>{' '}
             or already know
             you want Baraka, the fastest way to find out what's possible for your date and
             budget is a short, free conversation with our atelier.
-          </motion.p>
-
-          <div className="mt-12 grid gap-8 sm:grid-cols-3">
-            {reasons.map((r, i) => (
-              <motion.div
-                key={r.h}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.5 + i * 0.1 }}
-              >
-                <h2 className="font-display text-lg font-light text-gold-soft">{r.h}</h2>
-                <p className="mt-1.5 text-sm font-light leading-relaxed text-mist">{r.p}</p>
-              </motion.div>
-            ))}
-          </div>
+          </p>
+        }
+      >
+        <div className="reason-grid">
+          {reasons.map((r, i) => (
+            <div key={r.h} className="reason">
+              <span className="card__num">{String(i + 1).padStart(2, '0')}</span>
+              <h2 className="t-heading">{r.h}</h2>
+              <p>{r.p}</p>
+            </div>
+          ))}
         </div>
-      </section>
+      </PageHero>
 
       {/* what to include in a first message */}
-      <section className="mx-auto max-w-[1200px] px-6 pb-16 md:px-10 md:pb-20">
-        <div className="max-w-3xl">
-          <h2 className="font-display text-2xl font-light md:text-3xl">What to include in your first message</h2>
-          <div className="mt-5 space-y-4 text-sm font-light leading-relaxed text-mist md:text-base">
+      <section className="section section--tight" data-surface="light">
+        <div className="shell split-copy">
+          <div className="section__intro">
+            <Eyebrow>Before you write</Eyebrow>
+            <h2 className="lines t-display" data-reveal=""><span><span>What to include in your first message</span></span></h2>
+          </div>
+          <div className="prose-baraka" data-reveal="">
             <p>
               You do not need a finished plan. For a useful first conversation we ask about your guest count, budget range and
               dates, and what you want the day to feel like. For a wedding, say which functions you want help with (mehndi,
@@ -97,29 +78,17 @@ export default function ContactPage() {
             </p>
             <p>
               Not sure which service fits? See{' '}
-              <Link to="/services/wedding-planning" className="gold-underline text-gold hover:text-gold-soft">
-                wedding planning
-              </Link>
+              <Link to="/services/wedding-planning">wedding planning</Link>
               ,{' '}
-              <Link to="/services/corporate-events" className="gold-underline text-gold hover:text-gold-soft">
-                corporate event management
-              </Link>
+              <Link to="/services/corporate-events">corporate event management</Link>
               ,{' '}
-              <Link to="/services/birthday-events" className="gold-underline text-gold hover:text-gold-soft">
-                birthday party planning
-              </Link>
+              <Link to="/services/birthday-events">birthday party planning</Link>
               ,{' '}
-              <Link to="/services/event-decoration" className="gold-underline text-gold hover:text-gold-soft">
-                event decoration
-              </Link>{' '}
+              <Link to="/services/event-decoration">event decoration</Link>{' '}
               and{' '}
-              <Link to="/services/event-management" className="gold-underline text-gold hover:text-gold-soft">
-                event management
-              </Link>
+              <Link to="/services/event-management">event management</Link>
               , or browse every service on the{' '}
-              <Link to="/services" className="gold-underline text-gold hover:text-gold-soft">
-                services page
-              </Link>
+              <Link to="/services">services page</Link>
               .
             </p>
           </div>

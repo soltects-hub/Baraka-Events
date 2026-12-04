@@ -6,6 +6,7 @@ import MagneticButton from '../components/MagneticButton';
 import { useSectionNav } from '../lib/useSectionNav';
 import { services } from '../lib/services';
 import { galleryImgProps, GALLERY_SIZES } from '../lib/galleryImages';
+import PageHero from '../components/PageHero';
 import {
   useSEO,
   seoConfig,
@@ -123,41 +124,23 @@ export default function ServicesIndexPage() {
   }, []);
 
   return (
-    <main className="bg-ink">
-      {/* header */}
-      <section className="tone-orange relative overflow-hidden border-b-2 border-coal pt-32 pb-16 md:pt-40 md:pb-20">
-        <div className="relative mx-auto max-w-[1200px] px-6 md:px-10">
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="mb-4 text-[11px] uppercase tracking-[0.3em] text-champagne"
-          >
-            Services
-          </motion.p>
-          <RevealText
-            as="h1"
-            text="Every service, from one event planner in Lahore."
-            className="max-w-5xl text-[44px] leading-[0.98] sm:text-[60px] md:text-[84px]"
-          />
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.35 }}
-            className="mt-6 max-w-2xl text-sm font-light leading-relaxed text-mist md:text-base"
-          >
+    <main>
+      <PageHero
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Services' }]}
+        eyebrow="Services"
+        title="Every service, from one event planner in Lahore."
+        lede={
+          <p>
             Whether you are searching for an event planner, an event organizer or an{' '}
-            <Link to="/services/event-management" className="gold-underline text-gold hover:text-gold-soft">
-              event management company in Lahore
-            </Link>
+            <Link to="/services/event-management">event management company in Lahore</Link>
             , you are looking for the same
             thing: one team that handles the decisions, the vendors and the day
             itself. We cover everything from full wedding planning down to a
             single function, and take on corporate work such as board dinners, conferences and product launches. Each service
             below can be booked on its own or as part of a larger project.
-          </motion.p>
-        </div>
-      </section>
+          </p>
+        }
+      />
 
       {/* services grid */}
       <section className="mx-auto max-w-[1200px] px-6 pb-24 md:px-10 md:pb-32">
@@ -269,7 +252,7 @@ export default function ServicesIndexPage() {
       </section>
 
       {/* CTA */}
-      <section className="tone-black px-6 py-24 text-center md:px-10 md:py-32">
+      <section className="cta-close" data-surface="accent">
         <RevealText
           as="h2"
           text="Tell us which one you're planning."

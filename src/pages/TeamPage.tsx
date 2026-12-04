@@ -6,6 +6,7 @@ import MagneticButton from '../components/MagneticButton';
 import LeadershipProfile from '../components/LeadershipProfile';
 import { useSectionNav } from '../lib/useSectionNav';
 import { useSEO, seoConfig, routes, generateWebsiteSchema, generateBreadcrumbSchema, applyStructuredData, composeSchemaGraph } from '../seo';
+import PageHero from '../components/PageHero';
 
 const expertise = [
   { h: 'Production & Operations', p: 'Load-ins, cues and contingencies run by a dedicated operator head — the difference between a professional event planner in Lahore and a vendor who only shows up on the day.' },
@@ -38,35 +39,19 @@ export default function TeamPage() {
   }, []);
 
   return (
-    <main className="bg-ink">
-      {/* header */}
-      <section className="tone-orange relative overflow-hidden border-b-2 border-coal pt-32 pb-16 md:pt-40 md:pb-20">
-        <div className="relative mx-auto max-w-[1200px] px-6 md:px-10">
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="mb-4 text-[11px] uppercase tracking-[0.3em] text-champagne"
-          >
-            The Atelier
-          </motion.p>
-          <RevealText
-            as="h1"
-            text="The person behind every Baraka production."
-            className="max-w-5xl text-[44px] leading-[0.98] sm:text-[60px] md:text-[84px]"
-          />
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.35 }}
-            className="mt-6 max-w-2xl text-sm font-light leading-relaxed text-mist md:text-base"
-          >
+    <main>
+      <PageHero
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Team' }]}
+        eyebrow="The Atelier"
+        title="The person behind every Baraka production."
+        lede={
+          <p>
             One obsessive founder who reviews every production personally — the
             same person you speak to at your first consultation is the one
             running your event on the night itself.
-          </motion.p>
-        </div>
-      </section>
+          </p>
+        }
+      />
 
       {/* leadership profile */}
       <section className="pb-24 md:pb-32">
@@ -74,7 +59,7 @@ export default function TeamPage() {
       </section>
 
       {/* expertise */}
-      <section className="tone-black py-24 md:py-32">
+      <section className="section" data-surface="void">
         <div className="mx-auto max-w-[1200px] px-6 md:px-10">
           <p className="mb-4 text-[11px] uppercase tracking-[0.3em] text-champagne">How We Work</p>
           <RevealText
@@ -130,7 +115,7 @@ export default function TeamPage() {
       </section>
 
       {/* CTA */}
-      <section className="tone-black px-6 py-24 text-center md:px-10 md:py-32">
+      <section className="cta-close" data-surface="accent">
         <RevealText
           as="h2"
           text="Ready to meet the team in person?"

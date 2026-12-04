@@ -1,10 +1,11 @@
-import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence, animate, useMotionValue, useReducedMotion } from 'framer-motion';
 import RevealText from '../components/RevealText';
 import MagneticButton from '../components/MagneticButton';
 import { Link } from 'react-router-dom';
 import { useSectionNav } from '../lib/useSectionNav';
 import { useSEO, seoConfig, routes, generateWebsiteSchema, generateBreadcrumbSchema, applyStructuredData, composeSchemaGraph } from '../seo';
+import PageHero from '../components/PageHero';
 
 type Category = 'Weddings' | 'Corporate' | 'Celebrations' | 'Production';
 
@@ -291,37 +292,27 @@ function FilterNav({ active, onSelect, onWarm }: { active: FilterKey; onSelect: 
   }, [active]);
 
   return (
-    <nav aria-label="Filter gallery by event category" className="relative -mx-6 md:mx-0">
-      <div role="tablist" className="scrollbar-none flex items-center overflow-x-auto px-6 md:flex-wrap md:overflow-visible md:px-0">
-        {FILTERS.map((tag, i) => {
+    <nav aria-label="Filter gallery by event category" className="filter-row">
+      <div role="tablist" className="filter-row__list">
+        {FILTERS.map((tag) => {
           const isActive = tag === active;
           return (
-            <Fragment key={tag}>
-              {i > 0 && <span aria-hidden className="mx-2.5 h-[3px] w-[3px] shrink-0 bg-champagne/35 md:mx-3.5" />}
-              <button
-                ref={isActive ? activeRef : undefined}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => onSelect(tag)}
-                onPointerEnter={() => onWarm(tag)}
-                onFocus={() => onWarm(tag)}
-                className={`relative flex h-11 shrink-0 items-center whitespace-nowrap text-[10px] uppercase tracking-[0.22em] transition-colors duration-300 md:text-[11px] ${
-                  isActive ? 'text-champagne' : 'text-mist-dim hover:text-ivory'
-                }`}
-              >
-                {tag}
-                <span
-                  aria-hidden
-                  className={`absolute inset-x-0 bottom-2 h-px bg-champagne transition-opacity duration-300 ${isActive ? 'opacity-100' : 'opacity-0'}`}
-                />
-              </button>
-            </Fragment>
+            <button
+              key={tag}
+              ref={isActive ? activeRef : undefined}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              onClick={() => onSelect(tag)}
+              onPointerEnter={() => onWarm(tag)}
+              onFocus={() => onWarm(tag)}
+              className="filter-chip"
+            >
+              {tag}
+            </button>
           );
         })}
       </div>
-      <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-6 bg-gradient-to-r from-ink to-ink/0 md:hidden" />
-      <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-l from-ink to-ink/0 md:hidden" />
     </nav>
   );
 }
@@ -428,46 +419,22 @@ export default function GalleryPage() {
   }, []);
 
   return (
-    <main className="bg-ink">
-      {/* header + filters: same max-width container as the fixed navbar
-          (Navbar.tsx, max-w-[1400px]) so the logo, the title and the filter
-          line share one left edge; top padding clears the unscrolled bar
-          without the old half-viewport of dark space above the media */}
-      <section className="tone-orange relative overflow-hidden border-b-2 border-coal pt-24 pb-12 md:pt-28 md:pb-16">
-        {/* `closest-side` keeps the glow fully faded inside its own 300px
-            box, so the now-compact header never clips it into a visible
-            horizontal edge above the stage */}
-        <div className="relative mx-auto max-w-[1400px] px-6 md:px-10">
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="mb-3 text-[11px] uppercase tracking-[0.3em] text-champagne"
-          >
-            Gallery
-          </motion.p>
-          <RevealText
-            as="h1"
-            text="Real events, produced by Baraka."
-            className="max-w-5xl text-[44px] leading-[0.98] sm:text-[60px] md:text-[84px]"
-            highlightWords={[0, 1]}
-            highlightClass="accent-serif"
-          />
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.35 }}
-            className="mt-3 max-w-4xl text-sm font-light leading-relaxed text-mist md:text-[15px]"
-          >
+    <main>
+      {/* header + filters */}
+      <PageHero
+        className="page-hero--compact"
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Gallery' }]}
+        eyebrow="Gallery"
+        title="Real events, produced by Baraka."
+        lede={
+          <p>
             Our own production archive across Lahore. Choose a function to filter, and select
             any photograph to view it full-screen.
-          </motion.p>
-
-          <div className="mt-5 md:mt-6">
-            <FilterNav active={active} onSelect={selectFilter} onWarm={warm} />
-          </div>
-        </div>
-      </section>
+          </p>
+        }
+      >
+        <FilterNav active={active} onSelect={selectFilter} onWarm={warm} />
+      </PageHero>
 
       {/* the drum stays mounted across filter changes; only its photo list
           swaps, inside this opacity/scale crossfade. will-change promotes the
@@ -539,7 +506,7 @@ export default function GalleryPage() {
       </section>
 
       {/* CTA */}
-      <section className="mt-14 tone-black py-20 text-center md:mt-20 md:py-28">
+      <section className="cta-close" data-surface="accent">
         <div className="mx-auto max-w-[1400px] px-6 md:px-10">
           <RevealText
             as="h2"

@@ -1,11 +1,9 @@
 import { useEffect, type ReactNode } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import RevealText from '../components/RevealText';
-import MagneticButton from '../components/MagneticButton';
-import { useSectionNav } from '../lib/useSectionNav';
-import { getService, services } from '../lib/services';
-import { galleryImgProps, GALLERY_SIZES } from '../lib/galleryImages';
+import { Btn, Eyebrow, Lines, ArrowUpRight } from '../components/ui';
+import PageHero from '../components/PageHero';
+import { getService, services, shortServiceName } from '../lib/services';
+import { processSteps } from '../lib/process';
 import { WHATSAPP_URL, whatsAppUrl } from '../lib/whatsapp';
 import {
   useSEO,
@@ -18,8 +16,7 @@ import {
   composeSchemaGraph,
 } from '../seo';
 
-// Service copy can link to a guide or a sister service with [text](/path); the
-// links use the same style as the "Related" line below the FAQs.
+// Service copy can link to a guide or a sister service with [text](/path).
 const INLINE_LINK = /\[([^\]]+)\]\((\/[^)\s]*)\)/g;
 
 function withLinks(text: string) {
@@ -28,7 +25,7 @@ function withLinks(text: string) {
   for (const m of text.matchAll(INLINE_LINK)) {
     out.push(text.slice(last, m.index));
     out.push(
-      <Link key={`${m.index}-${m[2]}`} to={m[2]} className="gold-underline text-gold hover:text-gold-soft">
+      <Link key={`${m.index}-${m[2]}`} to={m[2]} className="text-link">
         {m[1]}
       </Link>
     );
@@ -38,10 +35,11 @@ function withLinks(text: string) {
   return out;
 }
 
+const pad = (n: number) => String(n).padStart(2, '0');
+
 export default function ServicePage() {
   const { slug } = useParams();
   const service = slug ? getService(slug) : undefined;
-  const go = useSectionNav();
 
   useSEO({
     title: service ? service.seoTitle : 'Services — Baraka Events',
@@ -73,11 +71,15 @@ export default function ServicePage() {
 
   if (!service) return <Navigate to="/services" replace />;
 
+  const index = services.findIndex((s) => s.slug === service.slug);
   const related = services.filter((s) => service.relatedServices.includes(s.slug));
+  const name = shortServiceName(service.title);
+  const chips = service.included.map((pt) => pt.h).filter((h) => h.length <= 30).slice(0, 5);
 
   // Services with an enquiry path (corporate) send the quoting details by
   // WhatsApp and email and open the contact page; the rest keep the generic CTA.
   const enquiry = service.enquiry;
+  const quoteHref = enquiry ? '/contact?type=corporate' : '#contact';
   const waUrl = enquiry ? whatsAppUrl(enquiry.whatsappText) : WHATSAPP_URL;
   const mailtoUrl = enquiry
     ? `mailto:${seoConfig.organization.contact.email}?subject=${encodeURIComponent(enquiry.emailSubject)}&body=${encodeURIComponent(enquiry.emailBody.join('\r\n'))}`
@@ -85,127 +87,170 @@ export default function ServicePage() {
   const track = (method: string) => () => window.gtag?.('event', 'contact_click', { method, service: service.slug });
 
   return (
-    <main className="bg-ink">
+    <main>
       {/* hero */}
-      <section className="tone-black relative flex min-h-[55vh] items-end overflow-hidden pt-32 md:min-h-[65vh]">
-        <div className="absolute inset-0">
-          <img src={service.image} alt={service.imageAlt} fetchPriority="high" className="h-full w-full object-cover" />
-          {/* vignette + foot fade: the photograph stays in colour, the copy
-              sits on the darkened lower third */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/45 via-35% to-ink/35" />
+      <PageHero
+        className="svc-hero"
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Services', to: '/services' }, { label: name }]}
+        eyebrow={<>Service {pad(index + 1)} · {service.tag}</>}
+        title={service.heading ?? service.title}
+        lede={<p>{service.seoDescription}</p>}
+        side={
+          <figure className="hero-tile">
+            <img src={service.image} alt={service.imageAlt} fetchPriority="high" />
+          </figure>
+        }
+        foot={<span className="counter"><b>{pad(index + 1)}</b> / {pad(services.length)} services</span>}
+      >
+        {chips.length > 0 && (
+          <div className="pills">
+            {chips.map((c) => <span key={c} className="pill">{c}</span>)}
+          </div>
+        )}
+        <div className="btn-pair">
+          <Btn href={quoteHref} caption="Free · in person or by video">Book a consultation</Btn>
+          <Btn href={waUrl} variant="secondary" external onClick={enquiry ? track('whatsapp') : undefined}>WhatsApp us</Btn>
         </div>
-        <div className="relative mx-auto w-full max-w-[1000px] px-6 pb-14 md:px-10 md:pb-20">
-          <Link to="/services" className="text-[10px] uppercase tracking-[0.3em] text-mist-dim transition-colors hover:text-champagne">
-            &#10229; All Services
-          </Link>
-          <p className="mt-5 text-[11px] uppercase tracking-[0.3em] text-champagne">{service.tag}</p>
-          <RevealText
-            as="h1"
-            text={service.heading ?? service.title}
-            className="mt-4 max-w-4xl text-[40px] leading-[1] sm:text-[52px] md:text-[76px]"
-          />
+      </PageHero>
+
+      {/* overview */}
+      <section className="section" data-surface="void">
+        <div className="grain" aria-hidden />
+        <div className="shell svc-overview">
+          <div className="section__intro">
+            <Eyebrow>Overview</Eyebrow>
+            <Lines lines={[`${name}.`, 'Planned and run by one team.']} className="t-display" />
+          </div>
+          <p className="svc-overview__text" data-reveal="">{service.intro}</p>
         </div>
       </section>
 
-      {/* intro + included */}
-      <article className="mx-auto max-w-[900px] px-6 py-14 md:px-10 md:py-20">
-        <motion.p
-          className="text-base font-light leading-[1.9] text-cream/75 md:text-lg"
-        >
-          {service.intro}
-        </motion.p>
-
-        <div className="mt-14 space-y-10 border-t border-champagne/10 pt-10">
-          {service.included.map((pt) => (
-            <motion.div
-              key={pt.h}
-            >
-              <h2 className="font-display text-xl font-light text-gold-soft md:text-2xl">{pt.h}</h2>
-              <p className="mt-2 text-sm font-light leading-relaxed text-mist md:text-base">{withLinks(pt.p)}</p>
-            </motion.div>
-          ))}
+      {/* what is included */}
+      <section className="section" data-surface="light">
+        <div className="shell">
+          <div className="section__head">
+            <div className="section__intro">
+              <Eyebrow>What&rsquo;s included</Eyebrow>
+              <Lines lines={['Everything', 'the service covers.']} className="t-display" />
+            </div>
+          </div>
+          <div className="svc-cards">
+            {service.included.map((pt, i) => (
+              <article key={pt.h} className="card svc-card" data-reveal="" style={{ ['--d' as string]: i % 3 }}>
+                <span className="svc-card__top">
+                  <span className="svc-card__dot" aria-hidden />
+                  <span className="card__num">{pad(i + 1)}</span>
+                </span>
+                <h2 className="t-heading svc-card__title">{pt.h}</h2>
+                <p>{withLinks(pt.p)}</p>
+              </article>
+            ))}
+          </div>
         </div>
+      </section>
 
-        {/* FAQs */}
-        <div className="mt-16 border-t border-champagne/10 pt-10">
-          <h2 className="font-display text-2xl font-light md:text-3xl">Frequently Asked Questions</h2>
-          <div className="mt-8 space-y-6">
+      {/* how we work */}
+      <section className="section" data-surface="void">
+        <div className="grain" aria-hidden />
+        <div className="shell">
+          <div className="section__head">
+            <div className="section__intro">
+              <Eyebrow>Process</Eyebrow>
+              <Lines lines={['How we work.', 'From first call to the event.']} className="t-display" />
+            </div>
+          </div>
+          <ol className="svc-steps">
+            {processSteps.map((st, i) => (
+              <li key={st.title} className="card svc-step" data-reveal="" style={{ ['--d' as string]: i }}>
+                <span className="svc-card__top">
+                  <span className="card__num">Step {pad(i + 1)}</span>
+                  <span className="svc-card__dot" aria-hidden />
+                </span>
+                <h3 className="t-heading">{st.title}</h3>
+                <p>{st.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* questions */}
+      <section className="section" data-surface="light">
+        <div className="shell faq">
+          <div className="faq__head">
+            <Eyebrow>FAQ</Eyebrow>
+            <h2 className="lines t-display" data-reveal="">
+              <span><span>Frequently Asked</span></span> <span><span className="soft">Questions</span></span>
+            </h2>
+          </div>
+          <div className="faq__list">
             {service.faqs.map((f) => (
-              <div key={f.q}>
-                <h3 className="font-display text-base font-light md:text-lg">{f.q}</h3>
-                <p className="mt-1.5 text-sm font-light leading-relaxed text-mist">{f.a}</p>
-              </div>
+              <details key={f.q} className="qa" name="service-faq">
+                <summary>
+                  <h3 className="qa__q">{f.q}</h3>
+                  <span className="qa__icon" aria-hidden />
+                </summary>
+                <div className="qa__answer"><p>{f.a}</p></div>
+              </details>
             ))}
+            {service.relatedLinks.length > 0 && (
+              <p className="svc-related-links">
+                <span className="faq__group-title">Related</span>
+                {service.relatedLinks.map((r) => (
+                  <Link key={r.to} to={r.to} className="link-arrow">{r.text}</Link>
+                ))}
+              </p>
+            )}
           </div>
         </div>
+      </section>
 
-        {/* related reading */}
-        {service.relatedLinks.length > 0 && (
-          <p className="mt-10 text-[12px] uppercase tracking-[0.15em] text-mist-dim">
-            Related:{' '}
-            {service.relatedLinks.map((r, ri) => (
-              <span key={r.to}>
-                {ri > 0 && ' · '}
-                <Link to={r.to} className="gold-underline text-gold hover:text-gold-soft">
-                  {r.text}
-                </Link>
-              </span>
-            ))}
-          </p>
-        )}
-
-        {/* CTA */}
-        <div className="tone-black mt-16 border-t-[10px] border-flame p-8 text-center md:p-10">
-          {/* This used to interpolate service.tag, which rendered as
-              "Planning your corporate?" and "Planning your weddings?" on two
-              of the money pages. ctaSubject is the event noun instead. */}
-          <p className="font-display text-2xl font-light md:text-3xl">
-            Planning your <em className="accent-serif">{service.ctaSubject}</em>?
-          </p>
-          <p className="mx-auto mt-3 max-w-md text-sm font-light leading-relaxed text-mist">
-            {enquiry?.copy ?? 'Book a complimentary consultation with our atelier in Gulberg, or reach us directly for a quote.'}
-          </p>
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
-            <MagneticButton onClick={() => go(enquiry ? '/contact?type=corporate' : '#contact')}>Get a Quote</MagneticButton>
-            <MagneticButton variant="ghost" href={waUrl} onClick={enquiry ? track('whatsapp') : undefined}>WhatsApp Us</MagneticButton>
-            <MagneticButton variant="ghost" href="tel:+923139999039" onClick={enquiry ? track('call') : undefined}>Call Now</MagneticButton>
-          </div>
-          {mailtoUrl && (
-            <p className="mt-6 text-sm font-light text-mist">
-              Prefer email?{' '}
-              <a href={mailtoUrl} onClick={track('email')} className="gold-underline text-gold hover:text-gold-soft">
-                Send a ready-made brief
-              </a>
-              , with the details we need to quote already laid out.
+      {/* call to action */}
+      <section className="svc-cta" data-surface="accent">
+        <div className="grain" aria-hidden />
+        <div className="shell svc-cta__inner">
+          <div className="section__intro">
+            <h2 className="lines t-mega" data-reveal="">
+              <span><span>Planning your {service.ctaSubject}?</span></span>
+            </h2>
+            <p className="svc-cta__copy" data-reveal="" style={{ ['--d' as string]: 1 }}>
+              {enquiry?.copy ?? 'Book a complimentary consultation with our atelier in Gulberg, or reach us directly for a quote.'}
             </p>
-          )}
+            {mailtoUrl && (
+              <p className="svc-cta__copy">
+                Prefer email? <a href={mailtoUrl} onClick={track('email')} className="text-link">Send a ready-made brief</a>, with the details we need to quote already laid out.
+              </p>
+            )}
+          </div>
+          <div className="btn-pair" data-reveal="" style={{ ['--d' as string]: 2 }}>
+            <Btn href={quoteHref} variant="ink">Get a quote</Btn>
+            <Btn href={waUrl} variant="white" external onClick={enquiry ? track('whatsapp') : undefined}>WhatsApp us</Btn>
+            <Btn href="tel:+923139999039" variant="white" onClick={enquiry ? track('call') : undefined}>Call now</Btn>
+          </div>
         </div>
-      </article>
+      </section>
 
-      {/* related services */}
+      {/* more services */}
       {related.length > 0 && (
-        <section className="mx-auto max-w-[1200px] px-6 pb-28 md:px-10 md:pb-36">
-          <h3 className="mb-8 font-display text-2xl font-light md:text-3xl">Related Services</h3>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {related.map((s) => (
-              <Link key={s.slug} to={routes.servicePage(s.slug)} className="group block overflow-hidden plate rounded-sm">
-                <div className="relative h-44 overflow-hidden">
-                  <img
-                    src={s.image}
-                    {...galleryImgProps(s.image, GALLERY_SIZES.card)}
-                    alt={s.imageAlt}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-[1.4s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
-                  />
-                </div>
-                <div className="p-5">
-                  <span className="text-[10px] uppercase tracking-[0.3em] text-champagne">{s.tag}</span>
-                  <h4 className="mt-2 font-display text-lg font-light leading-snug transition-colors duration-300 group-hover:text-gold-soft">
-                    {s.title}
-                  </h4>
-                </div>
-              </Link>
-            ))}
+        <section className="section" data-surface="light">
+          <div className="shell">
+            <div className="section__head">
+              <div className="section__intro">
+                <Eyebrow>More services</Eyebrow>
+                <Lines lines={['Explore what', 'else we plan.']} className="t-display" />
+              </div>
+            </div>
+            <div className="svc-rows">
+              {related.map((s) => (
+                <Link key={s.slug} to={routes.servicePage(s.slug)} className="svc-row" data-reveal="">
+                  <span className="svc-row__copy">
+                    <span className="card__num">Service {pad(services.indexOf(s) + 1)} · {s.tag}</span>
+                    <span className="t-heading">{s.title}</span>
+                  </span>
+                  <span className="svc-row__go" aria-hidden><ArrowUpRight /></span>
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
       )}

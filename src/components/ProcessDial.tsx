@@ -3,15 +3,7 @@ import { stepIcons } from '../lib/dots';
 import type { DotField } from '../lib/dots';
 import { DotCanvas } from './Dots';
 import { Eyebrow, SmartLink, Arrow } from './ui';
-
-// Baraka's own five steps (unchanged from the previous process section).
-const steps = [
-  { title: 'Discovery', text: 'A first conversation about your guest count, budget range, dates and what you actually want the day to feel like. This shapes everything that follows.', pills: ['Guest count', 'Budget range', 'Dates', 'The feel of the day'], link: { to: '/#contact', text: 'Book a consultation' } },
-  { title: 'Concept & Design', text: 'We put together a design direction for the space: layout, florals, lighting, stage and table setup. You see and approve it before any vendor is booked.', pills: ['Layout', 'Florals', 'Lighting', 'Stage'], link: { to: '/services/event-decoration', text: 'Design & decor' } },
-  { title: 'Vendor Coordination', text: 'We bring in caterers, musicians, decor teams and technicians from our own network, or work with vendors you already trust and hold them to the same brief.', pills: ['Caterers', 'Musicians', 'Decor teams', 'Technicians'] },
-  { title: 'Production', text: 'A detailed run-of-show with timings and backup plans. Rehearsals, load-ins and technical checks happen before the event, not during it.', pills: ['Run-of-show', 'Rehearsals', 'Load-ins', 'Technical checks'], link: { to: '/services/event-management', text: 'Event management' } },
-  { title: 'The Event', text: 'On the day, our team handles vendor calls, timing and problem-solving so you do not have to. You attend your own event as a guest, not a project manager.', pills: ['Vendor calls', 'Timing', 'Problem-solving'], link: { to: '/portfolio', text: 'See our work' } },
-];
+import { processSteps as steps } from '../lib/process';
 
 const N = steps.length;
 const pad = (n: number) => String(n).padStart(2, '0');
