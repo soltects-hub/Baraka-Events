@@ -147,12 +147,13 @@ export default function Navbar() {
         // top edge rather than a separate full-bleed strip. Every other
         // state — scrolled, or any other route — is pixel-identical to the
         // bar's previous full-bleed behavior.
-        className={`fixed z-[100] transition-all duration-500 ${
+        // navbar-light (index.css): solid white bar with dark link text, in every state.
+        className={`navbar-light fixed z-[100] bg-white transition-all duration-500 ${
           scrolled
-            ? 'top-0 left-0 right-0 py-2.5 bg-ink/72 backdrop-blur-md'
+            ? 'top-0 left-0 right-0 py-2.5'
             : isHome
-              ? 'top-3 left-3 right-3 py-5 bg-transparent sm:top-4 sm:left-4 sm:right-4 md:top-6 md:left-6 md:right-6'
-              : 'top-0 left-0 right-0 py-5 bg-transparent'
+              ? 'top-3 left-3 right-3 py-5 rounded-t-[26px] sm:top-4 sm:left-4 sm:right-4 sm:rounded-t-[32px] md:top-6 md:left-6 md:right-6 md:rounded-t-[40px]'
+              : 'top-0 left-0 right-0 py-5'
         }`}
       >
         <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 md:px-10">
@@ -161,11 +162,14 @@ export default function Navbar() {
             onClick={(e) => { e.preventDefault(); go('/'); }}
             className="flex shrink-0 items-center gap-3"
           >
-            <img
-              src="/media/logo.png"
-              alt="Baraka Events logo"
-              className={`w-auto transition-all duration-500 ${scrolled ? 'h-9' : 'h-11'}`}
-            />
+            {/* the logo's lettering is white, so on the white bar it sits on a small dark plate (logo file unchanged) */}
+            <span className="navbar-logo-plate">
+              <img
+                src="/media/logo.png"
+                alt="Baraka Events logo"
+                className={`w-auto transition-all duration-500 ${scrolled ? 'h-9' : 'h-11'}`}
+              />
+            </span>
             <span className="hidden font-display text-xl tracking-[0.18em] text-cream sm:block lg:hidden 2xl:block">
               BARAKA<span className="text-champagne">.</span>
             </span>

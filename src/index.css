@@ -892,3 +892,36 @@ body { background-color: #000000; }
   .menu-card:not([data-pos='0']) { display: none; }
   .fm-layer { display: none; }
 }
+
+/* ---------------------------------------------------------------------------
+ * White navbar (2026-12-02). Scoped to the header only: the link, wordmark and
+ * menu-icon colours inside it switch to dark text; nothing outside the header
+ * changes. The Services dropdown panel keeps its existing dark styling, so its
+ * original text colours are restored inside it. The orange button uses
+ * --color-ink for its text, which is not redefined here, so it is unchanged.
+ * ------------------------------------------------------------------------- */
+.navbar-light {
+  --color-cream: #171717;
+  --color-mist: #171717;
+  --color-ivory: #c96f06;
+  --color-champagne: #946327;
+  box-shadow: 0 1px 0 #e8e8e8;
+}
+.navbar-light .plate {
+  --color-cream: #f4eee3;
+  --color-mist: #b9ae9d;
+  --color-ivory: #f3e4c7;
+  --color-champagne: #e6c58a;
+}
+.navbar-logo-plate {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.45rem;
+  border-radius: 0.6rem;
+  background: #171717;
+}
+/* the mobile menu button was a dark translucent circle; on the white bar it gets a white fill and a light outline */
+.navbar-light button[aria-label="Toggle menu"] {
+  background-color: #ffffff;
+  border-color: #e8e8e8;
+}
