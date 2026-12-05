@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Btn, Eyebrow, Lines } from './ui';
 import { isStoreLocatorConfigured } from '../lib/storeLocatorConfig';
 import { seoConfig } from '../seo/seoConfig';
@@ -14,7 +14,49 @@ const MAP_COORDS = '31.5104519,74.3401031';
 // different places.
 const MAP_PLACE_URL = seoConfig.organization.mapUrl;
 
+const MAP_EMBED = `https://www.google.com/maps?q=${MAP_COORDS}&z=17&output=embed`;
+const MAP_NOSCRIPT = `<iframe title="Baraka Events office location — Big City Plaza, Gulberg III, Lahore" src="${MAP_EMBED.replace(/&/g, '&amp;')}" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+
+/**
+ * The embedded map is a whole Google Maps app; on phones it often shares the
+ * page's main thread, and `loading="lazy"` starts it while the visitor is
+ * still swiping towards it (measured: 130ms frames in the middle of the
+ * scroll). It is loaded once the section is close and the page has stopped
+ * moving for a moment instead.
+ */
+function useMapWhenSettled() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [load, setLoad] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || load) return;
+    let near = false;
+    let timer = 0;
+    const go = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        if (!near) return;
+        if (typeof requestIdleCallback === 'function') requestIdleCallback(() => setLoad(true), { timeout: 800 });
+        else setLoad(true);
+      }, 250);
+    };
+    const io = new IntersectionObserver(([e]) => {
+      near = e.isIntersecting;
+      if (near) go();
+    }, { rootMargin: '400px 0px' });
+    io.observe(el);
+    window.addEventListener('scroll', go, { passive: true });
+    return () => {
+      io.disconnect();
+      window.removeEventListener('scroll', go);
+      window.clearTimeout(timer);
+    };
+  }, [load]);
+  return [ref, load] as const;
+}
+
 export default function LocationMap() {
+  const [mapRef, loadMap] = useMapWhenSettled();
   return (
     <section id="location" className="section" data-surface="light" aria-labelledby="location-heading">
       <div className="shell">
@@ -31,7 +73,7 @@ export default function LocationMap() {
           </div>
         </div>
 
-        <div className="findus__map" data-reveal="">
+        <div className="findus__map" data-reveal="" ref={mapRef}>
           {/* The Store Locator replaces the plain embed only once a Maps API key
               and Map ID are configured; otherwise the keyless iframe keeps working. */}
           {isStoreLocatorConfigured() ? (
@@ -39,13 +81,19 @@ export default function LocationMap() {
               <StoreLocator />
             </Suspense>
           ) : (
-            <iframe
-              title="Baraka Events office location — Big City Plaza, Gulberg III, Lahore"
-              src={`https://www.google.com/maps?q=${MAP_COORDS}&z=17&output=embed`}
-              loading="lazy"
-              allowFullScreen
-              referrerPolicy="no-referrer-when-downgrade"
-            />
+            <>
+              <iframe
+                title="Baraka Events office location — Big City Plaza, Gulberg III, Lahore"
+                src={loadMap ? MAP_EMBED : undefined}
+                loading="lazy"
+                allowFullScreen
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+              {/* without JavaScript the map loads as it always did (set as
+                  markup: React leaves a noscript's children out of the page,
+                  so they would never reach the prerendered HTML) */}
+              <noscript dangerouslySetInnerHTML={{ __html: MAP_NOSCRIPT }} />
+            </>
           )}
           {!isStoreLocatorConfigured() && (
             <div className="findus__chip">

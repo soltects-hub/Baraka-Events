@@ -47,7 +47,9 @@ export default function ProcessDial() {
         if (!li) return;
         const d = i - s;
         const a = Math.abs(d);
-        const hidden = a > 0.95;
+        // opacity reaches 0 at a = 1/1.35: from there the step is hidden, so
+        // the browser stops blurring a layer nobody can see
+        const hidden = a >= 1 / 1.35;
         put(li, i, 'visibility', hidden ? 'hidden' : 'visible');
         if (written[i].aria !== String(a > 0.5)) {
           written[i].aria = String(a > 0.5);
@@ -103,7 +105,10 @@ export default function ProcessDial() {
               className="pdial__particles"
               style={{ ['--dot-color' as string]: '#ff960b' }}
               options={{ step: (w) => (w < 700 ? 6 : 8), size: 0.5, repel: 80, intro: 'scatter' }}
-              fieldRef={(f) => { field.current = f; }}
+              fieldRef={(f) => {
+                field.current = f;
+                f?.prepare(stepIcons.slice(1));
+              }}
             />
           </>
         )}

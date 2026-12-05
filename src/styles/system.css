@@ -1070,6 +1070,9 @@ html[data-intro] .hero__grid { animation: intro-zoom 1.5s cubic-bezier(.76, 0, .
 /* ── Find us ────────────────────────────────────────────────────── */
 .findus__map { position: relative; overflow: clip; border-radius: var(--radius-card); background: var(--panel); }
 .findus__map iframe { display: block; width: 100%; height: clamp(22rem, 40vw, 32rem); border: 0; }
+/* LocationMap loads the map once the page settles near it; without JavaScript
+   the <noscript> copy shows instead of the empty frame */
+html:not(.js) .findus__map iframe:not([src]) { display: none; }
 .findus__chip { position: absolute; left: var(--space-sm); bottom: var(--space-sm); max-width: 26rem; padding: 1rem 1.25rem; border-radius: var(--radius-well); background: color-mix(in srgb, var(--brand-void) 88%, transparent); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); color: #fff; font-size: .875rem; pointer-events: none; }
 .findus__chip b { display: block; font-weight: 500; color: var(--brand-accent); font-size: var(--text-caption); text-transform: uppercase; margin-bottom: .25rem; }
 .findus__facts { display: grid; gap: var(--space-xs); margin: var(--space-md) 0 0; }
