@@ -186,7 +186,10 @@ export function createOrbit(
   accent = '#ff960b'
 ): OrbitApi {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  // touch screens draw at up to 1.5x: on 3x phones that is half the pixels of
+  // 2x for the same look at arm's length (the dot pattern scales with it)
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, finePointer ? 2 : 1.5));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
@@ -205,7 +208,25 @@ export function createOrbit(
   const qBack = new THREE.Quaternion().setFromEuler(new THREE.Euler(LEAN_BACK, 0, -TILT * TIP_BACK, 'ZXY'));
 
   const geometry = screenGeometry();
-  const loader = new THREE.TextureLoader();
+  // Photos are decoded off the main thread (img.decode) and uploaded as soon
+  // as each one arrives, one per task, ahead of the ring coming into view.
+  // TextureLoader left both to the first visible frame: the decode and six
+  // uploads landed together and froze the page on entering the section.
+  const loadPhoto = (src: string, onLoad: (tex: THREE.Texture) => void) => {
+    const img = new Image();
+    img.decoding = 'async';
+    img.src = src;
+    img.decode().then(
+      () => {
+        if (destroyed) return;
+        const tex = new THREE.Texture(img);
+        tex.needsUpdate = true;
+        onLoad(tex);
+        renderer.initTexture(tex);
+      },
+      () => new THREE.TextureLoader().load(src, onLoad)
+    );
+  };
   const maxAniso = renderer.capabilities.getMaxAnisotropy();
   const textures: THREE.Texture[] = [];
   const screenAspect = CARD_W / CARD_H;
@@ -260,7 +281,7 @@ export function createOrbit(
       const draw = () => done(slotTexture(title, sub, accent));
       (document.fonts?.load ? document.fonts.load('500 104px "Overused Grotesk"') : Promise.resolve()).then(draw, draw);
     } else if (item.src) {
-      loader.load(item.src, done);
+      loadPhoto(item.src, done);
     }
     return mesh;
   });
@@ -285,9 +306,11 @@ export function createOrbit(
   let pointing = false;
   const pointer = new THREE.Vector2(-9, -9);
 
+  // read on resize, not every frame: a computed-style read per frame forced a
+  // style recalculation in the middle of scrolling
+  let pad = 0;
   const pinned = () => {
     const r = section.getBoundingClientRect();
-    const pad = parseFloat(getComputedStyle(section).paddingTop) || 0;
     return { total: r.height - pad - window.innerHeight, into: -(r.top + pad) };
   };
   const readScroll = () => {
@@ -297,6 +320,7 @@ export function createOrbit(
   };
 
   const resize = () => {
+    pad = parseFloat(getComputedStyle(section).paddingTop) || 0;
     const w = stage.clientWidth;
     const h = stage.clientHeight;
     if (!w || !h) return;
@@ -429,6 +453,7 @@ export function createOrbit(
 
   // MARK: input — horizontal drag / flick turns the ring; a click (not a drag) opens
   let startX = 0;
+  let startTarget = 0;
   let lastX = 0;
   let moved = 0;
   let vel = 0;
@@ -442,6 +467,7 @@ export function createOrbit(
     if (e.button !== 0) return;
     dragging = true;
     startX = lastX = e.clientX;
+    startTarget = dragTarget;
     moved = 0;
     vel = 0;
     lastT = performance.now();
@@ -472,6 +498,14 @@ export function createOrbit(
       canvas.releasePointerCapture(e.pointerId);
     } catch {
       /* already released */
+    }
+    // a cancel without a sideways drag means the browser took the touch as a
+    // page scroll: leave the scroll alone (snapping here moved the page under
+    // the finger and stopped its fling) and undo any sideways jitter
+    if (e.type === 'pointercancel' && moved < 24) {
+      dragTarget = startTarget;
+      wake();
+      return;
     }
     if (moved < 6 && e.type === 'pointerup') {
       const hit = pick();

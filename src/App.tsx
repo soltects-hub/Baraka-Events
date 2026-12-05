@@ -7,7 +7,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
 import CursorHalo from './components/CursorHalo';
-import { RevealObserver } from './components/ui';
+import { RevealObserver, LoopPauser } from './components/ui';
 // SmokeCursor (WebGL fluid cursor trail) is intentionally not mounted: it was
 // measured on production as the cause of 100% of main-thread long tasks
 // (951ms blocking across ~15s of normal hover+scroll; 0ms with it disabled).
@@ -96,6 +96,7 @@ export default function App() {
           <PageTransitions preload={preloadRoute}>
           <OrganizationSchema />
           <RevealObserver />
+          <LoopPauser />
           <div>
             <Navbar />
             <div id="main" tabIndex={-1} style={{ outline: 'none' }}>

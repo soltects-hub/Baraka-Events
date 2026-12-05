@@ -21,11 +21,24 @@ export default function ProcessDial() {
     const el = root.current!;
     let raf = 0;
     let last = -1;
+    let drawn = '';
+    // what was last written to each step, so unchanged values are not rewritten
+    const written: Record<string, string>[] = steps.map(() => ({}));
+    const put = (li: HTMLElement, i: number, prop: 'transform' | 'opacity' | 'filter' | 'visibility', value: string) => {
+      if (written[i][prop] === value) return;
+      written[i][prop] = value;
+      li.style[prop] = value;
+    };
     const update = () => {
       raf = 0;
       const r = el.getBoundingClientRect();
       const span = r.height - window.innerHeight;
       const p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
+      // scroll anywhere else on the page leaves p pinned at 0 or 1: nothing
+      // to redraw, so the dial costs nothing outside its own section
+      const key = `${p}|${window.innerWidth}`;
+      if (key === drawn) return;
+      drawn = key;
       const s = p * (N - 1);
       const narrow = window.innerWidth < 1024;
       const angle = narrow ? 17 : 28;
@@ -34,11 +47,17 @@ export default function ProcessDial() {
         if (!li) return;
         const d = i - s;
         const a = Math.abs(d);
-        li.style.transform = `translateY(calc(-50% + ${d * 38}vh))`;
-        li.style.opacity = String(Math.max(0, 1 - a * 1.35));
-        li.style.filter = a > 0.02 ? `blur(${Math.min(12, a * 10)}px)` : 'none';
-        li.style.visibility = a > 0.95 ? 'hidden' : 'visible';
-        li.setAttribute('aria-hidden', a > 0.5 ? 'true' : 'false');
+        const hidden = a > 0.95;
+        put(li, i, 'visibility', hidden ? 'hidden' : 'visible');
+        if (written[i].aria !== String(a > 0.5)) {
+          written[i].aria = String(a > 0.5);
+          li.setAttribute('aria-hidden', written[i].aria);
+        }
+        // a hidden step keeps its last look; it is redrawn when it comes back
+        if (hidden && written[i].transform) return;
+        put(li, i, 'transform', `translateY(calc(-50% + ${(d * 38).toFixed(2)}vh))`);
+        put(li, i, 'opacity', String(Math.max(0, 1 - a * 1.35).toFixed(3)));
+        put(li, i, 'filter', a > 0.02 ? `blur(${Math.min(12, a * 10).toFixed(1)}px)` : 'none');
       });
       const now = Math.round(s);
       if (now !== last) {
