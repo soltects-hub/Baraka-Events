@@ -1,6 +1,6 @@
 # Task board
 
-Updated: 4 Dec 2026. Status: ✅ done · 🔄 in progress · ⏳ waiting on owner · 🟠 blocked · 📋 ready for approval
+Updated: 5 Dec 2026. Status: ✅ done · 🔄 in progress · ⏳ waiting on owner · 🟠 blocked · 📋 ready for approval
 
 ## Waiting on the owner
 
@@ -60,4 +60,5 @@ Updated: 4 Dec 2026. Status: ✅ done · 🔄 in progress · ⏳ waiting on owne
 - ✅ Wed 2 Dec (AEO): 0 new questions; every question with impressions is answered or waits on O23 (no content invented). B8 external-link check done.
 - ✅ Thu 3 Dec (GEO): Baraka 0/5 (Q02, Q04, Q05, Q13, Q16). The brand query still does not return barakaevents.com. Peony is named in 5/5. 2 unverified directory prospects (Sortlist, Bridebook) for the owner to check.
 - ✅ Fri 4 Dec (LLMO): Claude 0/20 (same as 27 Nov); the brand query now finds no Baraka source at all. ChatGPT UNTESTED (Cloudflare human check).
-- Sat 5 Dec (content): `/services/event-management` focus on "event management company in Lahore" (H1, intro, internal links).
+- ✅ Sat 5 Dec (content): measurement-only. The event-management focus was already shipped in #106, and every candidate page changed in the 3–4 Dec releases (#106, #109, #112, #113), so a new edit would muddy the 17 Dec reading.
+- Sun 6 Dec: weekly report (with the external-link check).
