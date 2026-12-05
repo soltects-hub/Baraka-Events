@@ -93,8 +93,10 @@ float hash(vec2 c) { return fract(sin(dot(c, vec2(12.9898, 78.233))) * 43758.545
 void main() {
   vec2 p = (vUv - 0.5) * vec2(uAspect, 1.0);
   float d = roundedBox(p, vec2(uAspect, 1.0) * 0.5, uRadius);
+  // the edge is smoothed here, entirely inside the screen's outline, so the
+  // canvas needs no multisampling (which roughly doubled the GPU's work)
   float aa = fwidth(d);
-  float mask = 1.0 - smoothstep(-aa, aa, d);
+  float mask = 1.0 - smoothstep(-2.0 * aa, 0.0, d);
   vec4 tex = texture2D(uTex, vUv * uCrop.xy + uCrop.zw);
   // The screen is built from the 4px dot grid: each cell grows from a 2px
   // accent dot to the full cell as the screen comes round to the front (or
@@ -106,8 +108,9 @@ void main() {
   float side = v >= 1.0 ? 1.0 : (v > 0.0 ? mix(0.5, 1.0, v) : 0.0);
   float inDot = side > 0.0 ? step(max(abs(f.x), abs(f.y)), side * 0.5) : 0.0;
   vec3 col = v >= 1.0 ? tex.rgb : uDot;
+  // photos are sampled as stored (sRGB) and written out unchanged: no decode
+  // to linear light and re-encode per pixel, which only cancelled out
   gl_FragColor = vec4(col, mask * inDot);
-  #include <colorspace_fragment>
   // a soft diagonal glare and a faint rim, added in screen colour
   float sheen = smoothstep(0.55, 0.0, abs(vUv.x - vUv.y * 0.35 - 0.45)) * 0.09;
   float rim = 1.0 - smoothstep(0.0, 0.012, -d);
@@ -172,7 +175,6 @@ function slotTexture(title: string, sub: string, accent: string) {
   x.fillStyle = '#686868';
   x.fillText(sub, c.width / 2, 710);
   const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace;
   return t;
 }
 
@@ -185,8 +187,11 @@ export function createOrbit(
   getLenis: () => Lenis | null,
   accent = '#ff960b'
 ): OrbitApi {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: 'high-performance' });
+  // touch screens draw at up to 1.5x: on 3x phones that is half the pixels of
+  // 2x for the same look at arm's length (the dot pattern scales with it)
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, finePointer ? 2 : 1.5));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
@@ -205,7 +210,25 @@ export function createOrbit(
   const qBack = new THREE.Quaternion().setFromEuler(new THREE.Euler(LEAN_BACK, 0, -TILT * TIP_BACK, 'ZXY'));
 
   const geometry = screenGeometry();
-  const loader = new THREE.TextureLoader();
+  // Photos are decoded off the main thread (img.decode) and uploaded as soon
+  // as each one arrives, one per task, ahead of the ring coming into view.
+  // TextureLoader left both to the first visible frame: the decode and six
+  // uploads landed together and froze the page on entering the section.
+  const loadPhoto = (src: string, onLoad: (tex: THREE.Texture) => void) => {
+    const img = new Image();
+    img.decoding = 'async';
+    img.src = src;
+    img.decode().then(
+      () => {
+        if (destroyed) return;
+        const tex = new THREE.Texture(img);
+        tex.needsUpdate = true;
+        onLoad(tex);
+        renderer.initTexture(tex);
+      },
+      () => new THREE.TextureLoader().load(src, onLoad)
+    );
+  };
   const maxAniso = renderer.capabilities.getMaxAnisotropy();
   const textures: THREE.Texture[] = [];
   const screenAspect = CARD_W / CARD_H;
@@ -228,14 +251,13 @@ export function createOrbit(
         uAlong: { value: 0 },
         uSpan: { value: SPAN },
         uCell: { value: 4 * renderer.getPixelRatio() },
-        uDot: { value: new THREE.Color(accent) },
+        uDot: { value: new THREE.Color().setStyle(accent, THREE.LinearSRGBColorSpace) },
       },
     });
     const mesh = new THREE.Mesh(geometry, mat) as unknown as Screen;
     mesh.userData = { index: i, hover: 0, ready: 0, loaded: false };
     scene.add(mesh);
     const done = (tex: THREE.Texture) => {
-      tex.colorSpace = THREE.SRGBColorSpace;
       tex.anisotropy = maxAniso;
       // cover-fit the photo into the 16:10 screen
       const img = tex.image as { width?: number; height?: number } | undefined;
@@ -260,7 +282,7 @@ export function createOrbit(
       const draw = () => done(slotTexture(title, sub, accent));
       (document.fonts?.load ? document.fonts.load('500 104px "Overused Grotesk"') : Promise.resolve()).then(draw, draw);
     } else if (item.src) {
-      loader.load(item.src, done);
+      loadPhoto(item.src, done);
     }
     return mesh;
   });
@@ -285,9 +307,11 @@ export function createOrbit(
   let pointing = false;
   const pointer = new THREE.Vector2(-9, -9);
 
+  // read on resize, not every frame: a computed-style read per frame forced a
+  // style recalculation in the middle of scrolling
+  let pad = 0;
   const pinned = () => {
     const r = section.getBoundingClientRect();
-    const pad = parseFloat(getComputedStyle(section).paddingTop) || 0;
     return { total: r.height - pad - window.innerHeight, into: -(r.top + pad) };
   };
   const readScroll = () => {
@@ -297,6 +321,7 @@ export function createOrbit(
   };
 
   const resize = () => {
+    pad = parseFloat(getComputedStyle(section).paddingTop) || 0;
     const w = stage.clientWidth;
     const h = stage.clientHeight;
     if (!w || !h) return;
@@ -325,8 +350,34 @@ export function createOrbit(
 
   let dragging = false;
 
-  const frame = () => {
+  // Adaptive resolution, touch screens only: while the ring turns, if most
+  // frames take longer than ~28ms (under ~36fps) the canvas steps down to
+  // fewer pixels per CSS pixel (1.5 → 1.25 → 1), never below 1. Phones that
+  // keep up stay at full sharpness; the dot grid stays 4 CSS px either way.
+  let lastFrame = 0;
+  let sampled = 0;
+  let slow = 0;
+  const adapt = (now: number) => {
+    if (finePointer) return;
+    const dt = lastFrame ? now - lastFrame : 0;
+    lastFrame = now;
+    if (!dt || dt > 120 || !meshes.every((m) => m.userData.loaded)) return;
+    sampled++;
+    if (dt > 28) slow++;
+    if (sampled < 45) return;
+    const pr = renderer.getPixelRatio();
+    if (slow > sampled / 2 && pr > 1) {
+      const next = Math.max(1, pr - 0.25);
+      renderer.setPixelRatio(next);
+      for (const m of meshes) m.material.uniforms.uCell.value = 4 * next;
+      resize();
+    }
+    sampled = slow = 0;
+  };
+
+  const frame = (now: number) => {
     if (!running || destroyed) return;
+    adapt(now);
     readScroll();
     drag += (dragTarget - drag) * 0.12;
     const goal = scrollRot + drag;
@@ -339,6 +390,9 @@ export function createOrbit(
 
     for (const m of meshes) {
       const along = m.userData.index * STEP - rot;
+      // a screen that has fully dissolved (its nearest edge past FADE_TO) draws
+      // nothing, so it is not drawn at all
+      m.visible = Math.abs(along) - SPAN / 2 < FADE_TO;
       m.position.set(RADIUS * Math.sin(along), 0, RADIUS * Math.cos(along)).applyQuaternion(ring.quaternion);
       qUpright.setFromAxisAngle(yAxis, along);
       qTipped.copy(lean < 0 ? qBack : qForward).multiply(qUpright);
@@ -379,6 +433,7 @@ export function createOrbit(
       meshes.every((m) => m.userData.loaded && m.userData.ready > 0.995 && Math.abs(m.userData.hover - (m === hovered ? 1 : 0)) < 0.005);
     if (settled || !visible) {
       running = false;
+      lastFrame = 0;
       return;
     }
     requestAnimationFrame(frame);
@@ -429,6 +484,7 @@ export function createOrbit(
 
   // MARK: input — horizontal drag / flick turns the ring; a click (not a drag) opens
   let startX = 0;
+  let startTarget = 0;
   let lastX = 0;
   let moved = 0;
   let vel = 0;
@@ -442,6 +498,7 @@ export function createOrbit(
     if (e.button !== 0) return;
     dragging = true;
     startX = lastX = e.clientX;
+    startTarget = dragTarget;
     moved = 0;
     vel = 0;
     lastT = performance.now();
@@ -472,6 +529,14 @@ export function createOrbit(
       canvas.releasePointerCapture(e.pointerId);
     } catch {
       /* already released */
+    }
+    // a cancel without a sideways drag means the browser took the touch as a
+    // page scroll: leave the scroll alone (snapping here moved the page under
+    // the finger and stopped its fling) and undo any sideways jitter
+    if (e.type === 'pointercancel' && moved < 24) {
+      dragTarget = startTarget;
+      wake();
+      return;
     }
     if (moved < 6 && e.type === 'pointerup') {
       const hit = pick();

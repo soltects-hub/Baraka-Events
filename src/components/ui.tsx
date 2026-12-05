@@ -203,3 +203,42 @@ export function RevealObserver() {
   }, [pathname]);
   return null;
 }
+
+/* ── looping decorations pause off screen ───────────────────────────
+   The status pulse, hero sheen, marquee and gradient title loop forever,
+   and most of them animate properties that make the browser repaint on
+   every frame, even while they are out of view. */
+const LOOPS = '.status, .sheen, .marquee__track, .gradient-text';
+export function LoopPauser() {
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) e.target.classList.toggle('is-offscreen', !e.isIntersecting);
+      },
+      { rootMargin: '10% 0px' }
+    );
+    const watched = new Set<Element>();
+    const scan = () => {
+      for (const el of watched) {
+        if (!el.isConnected) {
+          io.unobserve(el);
+          watched.delete(el);
+        }
+      }
+      document.querySelectorAll(LOOPS).forEach((el) => {
+        if (watched.has(el)) return;
+        watched.add(el);
+        io.observe(el);
+      });
+    };
+    scan();
+    const mo = new MutationObserver(scan);
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      io.disconnect();
+      mo.disconnect();
+    };
+  }, []);
+  return null;
+}

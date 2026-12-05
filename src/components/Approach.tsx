@@ -24,6 +24,7 @@ function Statement() {
       return;
     }
     let raf = 0;
+    let lit = -1;
     const update = () => {
       raf = 0;
       const r = el.getBoundingClientRect();
@@ -31,6 +32,9 @@ function Statement() {
       // lit from when the paragraph's top reaches 85% of the screen until its bottom reaches 45%
       const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.4)));
       const n = Math.round(p * words.length);
+      // only touch the words when the count changes (not on every scroll frame)
+      if (n === lit) return;
+      lit = n;
       words.forEach((w, i) => w.classList.toggle('is-lit', i < n));
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
