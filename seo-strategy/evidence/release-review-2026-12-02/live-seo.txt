@@ -1,0 +1,29 @@
+PASS homepage title is the release title
+PASS homepage canonical unchanged
+PASS exactly one LocalBusiness on / (1)
+PASS alternateName "Baraka Events Lahore"
+PASS OfferCatalog has 11 services (11)
+PASS areaServed includes Valencia and Lake City
+PASS /services/catering-services → 200
+PASS /services/catering-services has FAQPage and one LocalBusiness (LocalBusiness,Service,FAQPage,BreadcrumbList)
+PASS catering page shows Rs. 2,200–6,700 (owner-confirmed)
+PASS catering page has Service schema
+PASS /services/event-management → 200
+PASS /services/event-management H1 "Event Management Company in Lahore"
+PASS /services/event-management has FAQPage and one LocalBusiness (LocalBusiness,Service,FAQPage,BreadcrumbList)
+PASS event-management price-list and contact FAQs present
+PASS /services/wedding-planning → 200
+PASS /services/wedding-planning H1 "Wedding Planner in Lahore: Planning & Management"
+PASS /services/wedding-planning has FAQPage and one LocalBusiness (LocalBusiness,Service,FAQPage,BreadcrumbList)
+PASS blog post (venue guide) has FAQPage
+PASS /llms.txt 200 text/plain; charset=utf-8
+PASS /llms.txt content correct, 0 prices
+PASS sitemap 54 URLs incl. catering (54)
+PASS /index.html → 301 /
+PASS   / → 200 (single hop)
+PASS /blog/top-wedding-decoration-trends-in-lahore-for-2026 → 301 /blog/viral-pakistani-wedding-trends-2026
+PASS   /blog/viral-pakistani-wedding-trends-2026 → 200 (single hop)
+PASS all 54 sitemap URLs return 200 directly 
+PASS no JavaScript errors on load 
+
+ALL PASSED

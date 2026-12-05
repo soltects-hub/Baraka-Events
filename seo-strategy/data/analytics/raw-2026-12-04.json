@@ -1,0 +1,133 @@
+{
+  "source": "GA4 property 544826662 via AdvisorPPC advisor_read ga4_run_report_tool, fetched 2026-12-04T03:59Z (daily routine collectors)",
+  "dateRange": "28daysAgo..yesterday",
+  "channels": [
+    {
+      "channel": "Direct",
+      "sessions": 6041,
+      "engagedSessions": 6041,
+      "users": 5996
+    },
+    {
+      "channel": "Paid Search",
+      "sessions": 43,
+      "engagedSessions": 43,
+      "users": 41
+    },
+    {
+      "channel": "Organic Search",
+      "sessions": 42,
+      "engagedSessions": 42,
+      "users": 35
+    },
+    {
+      "channel": "AI Assistant",
+      "sessions": 33,
+      "engagedSessions": 33,
+      "users": 23
+    },
+    {
+      "channel": "Unassigned",
+      "sessions": 23,
+      "engagedSessions": 1,
+      "users": 23
+    },
+    {
+      "channel": "Referral",
+      "sessions": 20,
+      "engagedSessions": 20,
+      "users": 20
+    },
+    {
+      "channel": "Organic Social",
+      "sessions": 13,
+      "engagedSessions": 13,
+      "users": 13
+    }
+  ],
+  "outboundClicks": [
+    {
+      "domain": "wa.me",
+      "clicks": 27
+    },
+    {
+      "domain": "instagram.com",
+      "clicks": 2
+    },
+    {
+      "domain": "linkedin.com",
+      "clicks": 2
+    },
+    {
+      "domain": "facebook.com",
+      "clicks": 1
+    }
+  ],
+  "whatsappClicksByChannel": [
+    {
+      "channel": "Paid Search",
+      "clicks": 9
+    },
+    {
+      "channel": "Direct",
+      "clicks": 5
+    },
+    {
+      "channel": "Organic Search",
+      "clicks": 5
+    },
+    {
+      "channel": "AI Assistant",
+      "clicks": 4
+    },
+    {
+      "channel": "Organic Social",
+      "clicks": 2
+    },
+    {
+      "channel": "Unassigned",
+      "clicks": 2
+    }
+  ],
+  "events": [
+    {
+      "event": "page_view",
+      "count": 15638
+    },
+    {
+      "event": "session_start",
+      "count": 6229
+    },
+    {
+      "event": "first_visit",
+      "count": 6126
+    },
+    {
+      "event": "user_engagement",
+      "count": 97
+    },
+    {
+      "event": "scroll",
+      "count": 75
+    },
+    {
+      "event": "click",
+      "count": 32
+    },
+    {
+      "event": "generate_lead",
+      "count": 13
+    },
+    {
+      "event": "form_start",
+      "count": 5
+    }
+  ],
+  "generateLeadByChannel": [
+    {
+      "channel": "Direct",
+      "count": 13
+    }
+  ],
+  "notes": "generate_lead 9 -> 13 (+4, all Direct) and Direct form_start 3 -> 4 on 3 Dec, the #106 production release day, when live lead tests were run (release-review live-leads.txt). Likely test events, not counted as leads. wa.me 26 -> 27: Organic Search 6 -> 5 (window roll), Unassigned 0 -> 2 (new). 'click' = 27+2+2+1."
+}
