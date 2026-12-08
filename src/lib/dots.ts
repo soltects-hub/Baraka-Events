@@ -47,6 +47,10 @@ export class DotField {
   private first = true;
   private color = '#ff960b';
   private still: boolean;
+  // dot positions per shape at the current size: sampling draws the shape and
+  // reads every pixel back, so a morph to a shape seen before costs nothing
+  private sampled = new Map<ShapeDraw, { x: number; y: number }[]>();
+  private sampledKey = '';
   private onMove = (e: PointerEvent) => {
     const r = this.canvas.getBoundingClientRect();
     this.px = e.clientX - r.left;
@@ -85,6 +89,20 @@ export class DotField {
     this.retarget(false);
   }
 
+  /** Work out the dots of shapes this field will morph to, while the page is idle. */
+  prepare(draws: ShapeDraw[]) {
+    const idle: (cb: () => void) => void =
+      typeof requestIdleCallback === 'function' ? (cb) => requestIdleCallback(cb, { timeout: 2000 }) : (cb) => setTimeout(cb, 200);
+    const queue = draws.slice();
+    const next = () => {
+      const d = queue.shift();
+      if (!d) return;
+      if (this.w >= 2 && this.h >= 2) this.sample(d);
+      idle(next);
+    };
+    idle(next);
+  }
+
   destroy() {
     cancelAnimationFrame(this.raf);
     this.io?.disconnect();
@@ -108,8 +126,15 @@ export class DotField {
     this.first = false;
   }
 
-  private sample(): { x: number; y: number }[] {
+  private sample(draw: ShapeDraw = this.draw): { x: number; y: number }[] {
     const step = typeof this.opts.step === 'function' ? this.opts.step(this.w) : this.opts.step;
+    const key = `${Math.ceil(this.w)}x${Math.ceil(this.h)}@${step}`;
+    if (key !== this.sampledKey) {
+      this.sampled.clear();
+      this.sampledKey = key;
+    }
+    const known = this.sampled.get(draw);
+    if (known) return known;
     const off = document.createElement('canvas');
     const W = Math.ceil(this.w);
     const H = Math.ceil(this.h);
@@ -118,7 +143,7 @@ export class DotField {
     const c = off.getContext('2d', { willReadFrequently: true })!;
     c.fillStyle = '#000';
     c.strokeStyle = '#000';
-    this.draw(c, W, H);
+    draw(c, W, H);
     const data = c.getImageData(0, 0, W, H).data;
     const pts: { x: number; y: number }[] = [];
     for (let y = step / 2; y < H; y += step) {
@@ -126,6 +151,7 @@ export class DotField {
         if (data[(Math.floor(y) * W + Math.floor(x)) * 4 + 3] > 110) pts.push({ x, y });
       }
     }
+    this.sampled.set(draw, pts);
     return pts;
   }
 

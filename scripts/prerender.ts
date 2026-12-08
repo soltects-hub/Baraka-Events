@@ -202,7 +202,8 @@ async function stripRuntimeState(page: import('puppeteer').Page) {
     const root = document.documentElement;
     root.classList.remove('js');
     root.removeAttribute('data-intro');
-    const runtime = ['is-in', 'is-lit', 'is-dial', 'is-orbit', 'is-empty', 'is-switch', 'is-dotted', 'is-rolled', 'is-pointing', 'is-dragging'];
+    root.removeAttribute('data-scroll');
+    const runtime = ['is-in', 'is-lit', 'is-dial', 'is-orbit', 'is-empty', 'is-switch', 'is-dotted', 'is-rolled', 'is-pointing', 'is-dragging', 'is-offscreen'];
     document.querySelectorAll(runtime.map((c) => '.' + c).join(',')).forEach((el) => el.classList.remove(...runtime));
     document.querySelectorAll('[data-runtime-only]').forEach((el) => el.remove());
     document.querySelectorAll('[data-runtime-style]').forEach((el) => el.removeAttribute('style'));

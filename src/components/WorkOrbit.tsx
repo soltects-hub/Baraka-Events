@@ -57,12 +57,15 @@ export default function WorkOrbit() {
       if (!e.isIntersecting || api.current) return;
       io.disconnect();
       const { createOrbit } = await import('../lib/orbit');
+      const compact = window.innerWidth < 768 || !matchMedia('(hover: hover) and (pointer: fine)').matches;
       if (disposed || !canvas.current || !stage.current) return;
       api.current = createOrbit(
         el,
         stage.current,
         canvas.current,
-        [...work.map((w) => ({ src: w.src })), { card: { title: `${SLOT.title}.`, sub: `${SLOT.tag}.` } }],
+        // phones get the 640px copies: the ring shows each photo at a few
+        // hundred pixels there, and full-size photos cost long uploads to the GPU
+        [...work.map((w) => ({ src: compact ? w.src.replace(/\.webp$/, '-640.webp') : w.src })), { card: { title: `${SLOT.title}.`, sub: `${SLOT.tag}.` } }],
         {
           onIndex(i) {
             setActive(i);
