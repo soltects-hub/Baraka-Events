@@ -23,3 +23,5 @@ date,version,category,score,coverage_pct,status,evidence,note
 2026-11-24,v2-recheck,Brand trust,21,100,live,sprint-2/3-authority-outreach.md,"Outreach drafted, none sent -> B3/B4 unchanged. No change."
 2026-11-29,v2,SEO,32,100,live,data/seo/2026-11-29.json (targets: event planner lahore 18.8); scoring-framework.md §1,S2 re-measured 21.4->18.8 (band <=20: 2->4); S1/S3/S4/S5 carried from 24 Nov (not re-measured)
 2026-11-29,v2,GEO,23,100,live,sprint-2/6-ai-visibility-tracker.csv (ChatGPT Q01-Q06 24+27 Nov; Claude Q01-Q20 27 Nov); scoring-framework.md §4,G1 now all 6 test-set queries: 6/2/10/0/6/0 avg 4.0 (was 6 over 3); G2 re-measured 0/6; G3+G4 carried. Fuller measurement not a measured decline
+2026-12-09,v2-recheck,SEO,32,100,live,data/seo/2026-12-09.md (event planner lahore 12.3); data/weekly/2026-12-09.md,"S2 re-measured 12.3 (band <=20 unchanged: 4). S1/S3/S4/S5 carried (release 3 Dec; 14-day reading due 17 Dec). No change."
+2026-12-09,v2-recheck,GEO,23,100,live,sprint-2/6-ai-visibility-tracker.csv (Claude Q01-Q20 4 Dec; ChatGPT UNTESTED: Cloudflare),"Claude 0/20 unchanged; ChatGPT not testable from the cloud -> G1 carried. No change."

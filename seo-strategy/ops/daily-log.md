@@ -586,3 +586,44 @@ Fired by the one-shot scheduled task "Baraka Events — scheduled E2E test" at 1
   - O4 bare domain.
   - O23 event types, O2 reviews, O7 listings, O26 GA4 key events, O13 manual AI tests.
 - **Next:** Sun 6 Dec weekly report (external-link check runs; scores move only on live evidence, and the first post-release Search Console data may just start appearing).
+
+## 2026-12-06 → 2026-12-08 — missed runs
+- The daily scheduled task fired on 6, 7 and 8 Dec, but the home session was not woken. All three triggers, plus today's, were delivered together at 03:58 UTC on 9 Dec.
+- Missed: the Sunday weekly report (written late today), the Monday SEO intelligence run and the Tuesday competitor run (folded into today's collectors).
+- No data was lost: GA4 is a rolling window and the Search Console snapshots are on `seo-report/2026-12-05…08`.
+- If this repeats, the owner should check the scheduled task's run history (`trig_01PLPz1DgaFVcxiQsHP62ZMT`).
+
+## 2026-12-09 (Wed) — AEO + late weekly report + B14 scan 3 (scheduled run)
+
+- **Task:** Wednesday AEO mission, the missed Sunday weekly report, and the Tuesday competitor module, then EXECUTION. Docs branch at start: `ab27ca7` (no commits since 5 Dec). Main gained `ad683ff`, `16052f8` and `5eb5c1e` (mobile scroll performance, owner-released 5–8 Dec).
+- **Collectors: OK** (seo, keywords, site-audit with the external-link check, analytics, competitors, aeo, weekly). Competitors was degraded: see below.
+  - **Search Console** `seo-report/2026-12-08` (window 8 Nov–5 Dec, so only 3 post-release days): 33 clicks, 4,259 impressions (+16% week on week), position 22.6.
+    - "event planner lahore" **12.3** (was 16.8).
+    - Wedding-planner queries fell (21.6 and 28.3) on tiny samples.
+    - Cannibalised queries 7 → 15: mostly service pages newly appearing for their own queries (event-management ×4, wedding-planning ×1). `/` still outranks them.
+    - **URL Inspection: `/services/catering-services` is still "URL is unknown to Google"** (6 days after release): O28.
+  - **Site audit:** 54 pages, 0 non-200, 0 SEO issues. External links: 14 checked, 0 broken, 2 bot-blocked. Bare domain still 503.
+  - **GA4** (`raw-2026-12-09.json`):
+    - 158 human sessions, 31 WhatsApp clicks, 8 form starts.
+    - `generate_lead` still 21 (20 Direct test-day events, plus 1 Organic Search on 4 Dec). **0 new lead events on 5–8 Dec.**
+    - A 4th call (generate_lead by date) ignored its filter; discarded.
+  - **Competitors:** **degraded data.**
+    - Peony and a2z served "One moment, please…" bot challenges, and Tulips returned WordPress HTTP 500.
+    - The "removed pages" counts (441, 1,070, 52) are fetch artefacts, not real removals. a2z's 5 "new" URLs come from a partial sitemap and are unverified.
+    - HJ Planners and Black Tie unchanged.
+- **AEO (measured):** 144 questions, 44 unanswered, **5 new since 2 Dec**:
+  - "best product launch planner in lahore": launches are covered on the corporate page (an earlier matcher miss).
+  - "event planner price in lahore": answered by the cost guide.
+  - "best wedding planner" and "best wedding planners in pakistan": national, off-market.
+  - "best event management company for corporate near me": generic "near me"; corporate page exists.
+  - **Decision:** no `seo/aeo-2026-12-09` branch. Nothing new is answerable without inventing facts, and the remaining real gaps wait on O23.
+- **Weekly report (late):** `ops/weekly-reports/2026-12-09.md`, sent with SendUserFile. Email: not sent (no Gmail tool).
+  - **Scores:** re-checked and unchanged (SEO 32, GEO 23), rows added to `score-history.csv`.
+  - **Top 3:** (1) catering page indexing (O28); (2) contact form delivery (O25); (3) 14-day release reading on 17 Dec.
+- **Execution, B14 scan 3:** 0 unlinked Baraka mentions. The only new listings found are lead aggregators (d7leadfinder, Leadstal), already marked "do not list" in `sprint-2/1-directory-listings.md`. Next scan around 16 Dec. No website change.
+- **Blockers:**
+  - Missed runs 6–8 Dec (platform).
+  - O28 indexing, O25 contact form, O4 bare domain.
+  - O23 event types, O2 reviews, O7 listings, O26 GA4 key events, O13 manual AI tests.
+  - PR #108 approval.
+- **Next:** Thu 10 Dec GEO. Thu 17 Dec: 14-day release reading.
