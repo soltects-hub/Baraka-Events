@@ -627,3 +627,27 @@ Fired by the one-shot scheduled task "Baraka Events — scheduled E2E test" at 1
   - O23 event types, O2 reviews, O7 listings, O26 GA4 key events, O13 manual AI tests.
   - PR #108 approval.
 - **Next:** Thu 10 Dec GEO. Thu 17 Dec: 14-day release reading.
+
+## 2026-12-10 (Thu) — GEO (scheduled run)
+
+- **Task:** Thursday GEO mission, then EXECUTION. Docs branch at start: `7ca6d3a` (no new commits). Main unchanged since `5eb5c1e` (8 Dec).
+- **Collectors: OK** (seo, keywords, site-audit, analytics).
+  - **Search Console** `seo-report/2026-12-09` (window 9 Nov–6 Dec): 32 clicks, 4,360 impressions, position 22.6; 15 cannibalised queries (unchanged).
+  - **URL Inspection: `/services/catering-services` moved from "URL is unknown to Google" to "Discovered – currently not indexed".** Google has now found it, but hasn't crawled it yet. Request indexing (O28) would speed this up.
+  - **Keyword tracker:** 3/38 in the top 10, 15 at 11–30 (+1), 12 ranked by the wrong page.
+  - **Site audit:** 54 pages, 0 non-200, 0 SEO issues. Bare domain still 503.
+  - **GA4** (`raw-2026-12-10.json`):
+    - 159 human sessions, 31 WhatsApp clicks, 8 form starts.
+    - **`generate_lead` rose 21 → 24 on 9 Dec, a day with no release or test: Organic Search +2 (1 → 3) and Direct +1.** These are probable real enquiries (2 of them from Google search), but GA4 cannot confirm them. The Direct one had no matching WhatsApp or form change, so it was likely a phone or email tap.
+    - Probable real lead events since the baseline (2 Dec): **4** (Organic 3, Direct 1).
+- **GEO (measured):** `sprint-2/evidence/geo-2026-12-10-claude-citations.md`. Claude web search for Q07, Q08, Q14, Q15 and Q17, plus the brand query.
+  - **Baraka in 0 of 5.** The brand query found no Baraka page at all; barakaevents.com is still not returned.
+  - **Q14 (Gulberg):** Peony and a2z are named with Gulberg addresses taken from lead-aggregator listings ("do not list" per the directory pack). The legitimate equivalents are the Google Business Profile and the Bing and Apple listings (O7, O11).
+  - **Q17:** Qasr-e-Noor's stage décor is "only via an approved panel" (Shadiyana). That is a possible venue-panel referral route, noted for the owner; unverified, so not added to the outreach list.
+  - **No new verified source with a contact route**, so `sprint-2/3-authority-outreach.md` is unchanged.
+- **Execution:** nothing `ready`. B14 was scanned on 9 Dec (next about 16 Dec), B12 waits for B0, six items are in `measure` (reading 17 Dec), and the rest are owner-blocked. No website change.
+- **Blockers:**
+  - O28 indexing, O25 contact form, O4 bare domain.
+  - O23 event types, O2 reviews, O7 listings, O11 Business Profile, O26 GA4 key events, O13 manual AI tests.
+  - PR #108 approval.
+- **Next:** Fri 11 Dec LLMO (Claude 20; ChatGPT only if the Cloudflare check is gone).

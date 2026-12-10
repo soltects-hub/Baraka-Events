@@ -1,6 +1,6 @@
 # Task board
 
-Updated: 9 Dec 2026. Status: ✅ done · 🔄 in progress · ⏳ waiting on owner · 🟠 blocked · 📋 ready for approval
+Updated: 10 Dec 2026. Status: ✅ done · 🔄 in progress · ⏳ waiting on owner · 🟠 blocked · 📋 ready for approval
 
 ## Waiting on the owner
 
@@ -63,4 +63,5 @@ Updated: 9 Dec 2026. Status: ✅ done · 🔄 in progress · ⏳ waiting on owne
 - ✅ Sat 5 Dec (content): measurement-only. The event-management focus was already shipped in #106, and every candidate page changed in the 3–4 Dec releases (#106, #109, #112, #113), so a new edit would muddy the 17 Dec reading.
 - ⚠️ Sun 6 – Tue 8 Dec: missed (scheduled task did not wake the home session; triggers arrived together on 9 Dec).
 - ✅ Wed 9 Dec: AEO (0 actionable new questions) + late weekly report `ops/weekly-reports/2026-12-09.md` + B14 scan 3.
-- Thu 10 Dec (GEO); Thu 17 Dec: 14-day release reading (B1/B2/B3/B5/B7/B15).
+- ✅ Thu 10 Dec (GEO): Baraka 0/5 (Q07, Q08, Q14, Q15, Q17); the brand query still finds no Baraka page. The catering page moved to "Discovered – currently not indexed". 3 probable real lead events on 9 Dec.
+- Thu 17 Dec: 14-day release reading (B1/B2/B3/B5/B7/B15).
