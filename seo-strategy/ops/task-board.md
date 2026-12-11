@@ -1,6 +1,6 @@
 # Task board
 
-Updated: 10 Dec 2026. Status: ✅ done · 🔄 in progress · ⏳ waiting on owner · 🟠 blocked · 📋 ready for approval
+Updated: 11 Dec 2026. Status: ✅ done · 🔄 in progress · ⏳ waiting on owner · 🟠 blocked · 📋 ready for approval
 
 ## Waiting on the owner
 
@@ -64,4 +64,5 @@ Updated: 10 Dec 2026. Status: ✅ done · 🔄 in progress · ⏳ waiting on own
 - ⚠️ Sun 6 – Tue 8 Dec: missed (scheduled task did not wake the home session; triggers arrived together on 9 Dec).
 - ✅ Wed 9 Dec: AEO (0 actionable new questions) + late weekly report `ops/weekly-reports/2026-12-09.md` + B14 scan 3.
 - ✅ Thu 10 Dec (GEO): Baraka 0/5 (Q07, Q08, Q14, Q15, Q17); the brand query still finds no Baraka page. The catering page moved to "Discovered – currently not indexed". 3 probable real lead events on 9 Dec.
+- ✅ Fri 11 Dec (LLMO): Claude 0/20 (unchanged); ChatGPT UNTESTED (Cloudflare). Search Console: "event planner lahore" 11.5, average position 19.5, 5/38 keywords in the top 10.
 - Thu 17 Dec: 14-day release reading (B1/B2/B3/B5/B7/B15).

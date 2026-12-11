@@ -651,3 +651,30 @@ Fired by the one-shot scheduled task "Baraka Events — scheduled E2E test" at 1
   - O23 event types, O2 reviews, O7 listings, O11 Business Profile, O26 GA4 key events, O13 manual AI tests.
   - PR #108 approval.
 - **Next:** Fri 11 Dec LLMO (Claude 20; ChatGPT only if the Cloudflare check is gone).
+
+## 2026-12-11 (Fri) — LLMO tests (scheduled run)
+
+- **Task:** Friday LLMO mission, then EXECUTION. Docs branch at start: `90a0bce` (no new commits). Main unchanged (`5eb5c1e`).
+- **Collectors: OK** (seo, keywords, site-audit, analytics).
+  - **Search Console** `seo-report/2026-12-10` (window 10 Nov–7 Dec, with 5 post-release days): 32 clicks, 3,955 impressions, **average position 19.5** (was 22.6).
+    - **"event planner lahore" 11.5** (week ago 16.9; baseline 22.0).
+    - "event planner in lahore" 11.5; "event management company in lahore" 37.9 (was 44.8); "wedding event planner in lahore" 24.5 (was 33.9).
+    - "wedding planner lahore" 7.0, but on only 3 impressions.
+    - 13 cannibalised queries (was 15).
+    - Catering page still "Discovered – currently not indexed".
+  - **Keyword tracker:** **5/38 in the top 10** (was 3). New in the top 10: "wedding planner lahore" (3 impressions) and "event organizers near me" (2 impressions); both are small samples. 12 ranked by the wrong page.
+  - **Site audit:** 54 pages, 0 non-200, 0 SEO issues. Bare domain still 503.
+  - **GA4** (`raw-2026-12-11.json`):
+    - 169 human sessions (Organic Search 55 → 60, Organic Social 13 → 17), 30 WhatsApp clicks, 8 form starts.
+    - `generate_lead` still 24: 0 new lead events on 10 Dec.
+- **LLMO (measured):** `sprint-2/evidence/ai-2026-12-11-claude-web-search.md`; tracker +21 rows.
+  - **Claude: Baraka in 0 of 20 answers**, the same as 24 Nov, 27 Nov and 4 Dec. barakaevents.com was not returned for any query.
+  - **ChatGPT: UNTESTED.** One attempt hit the Cloudflare check again; it was not bypassed.
+  - AI answers still cite directories and competitors' own sites, not the 3 Dec release. Expected, because AI search indexes lag and the catering page isn't indexed yet.
+- **Execution:** nothing `ready`. B14 is next due about 16 Dec, B12 waits for B0, six items are in `measure`, and the rest are owner-blocked. No website change.
+- **Early release signal (not the formal reading):** the average position and "event planner lahore" are both improving with only 5 post-release days in the window. The 14-day reading on 17 Dec decides whether this holds.
+- **Blockers:**
+  - O28 indexing, O25 contact form, O4 bare domain.
+  - O23 event types, O2 reviews, O7 listings, O11 Business Profile, O26 GA4 key events, O13 manual AI tests.
+  - PR #108 approval.
+- **Next:** Sat 12 Dec content. Measurement-only unless the evidence supports a change to a page not touched by the 3–8 Dec releases.
