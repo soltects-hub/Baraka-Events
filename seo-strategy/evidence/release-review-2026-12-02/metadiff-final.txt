@@ -1,0 +1,104 @@
+pages only in main build: []
+pages only in main+chain build: ['services/catering-services.html']
+
+blog/anniversary-celebration-ideas-lahore.html
+  schema: +['FAQPage'] -[]
+
+blog/aqeeqah-celebration-planning-lahore.html
+  schema: +['FAQPage'] -[]
+
+blog/birthday-party-planning-lahore-guide.html
+  schema: +['FAQPage'] -[]
+
+blog/destination-multi-day-shaadi-lahore.html
+  schema: +['FAQPage'] -[]
+
+blog/event-planning-cost-budget-lahore.html
+  title: 'What Event Planning in Lahore Costs | Baraka Events'
+     -> 'Event Planner Charges & Costs in Lahore | Baraka Events'
+  description: 'Why we do not publish an event planner price list in Lahore, what a very cheap quote usual'
+     -> 'What event planners and event management companies in Lahore charge for, what sits inside '
+  schema: +['FAQPage'] -[]
+
+blog/farmhouse-wedding-raiwind-road-lahore.html
+  schema: +['FAQPage'] -[]
+
+blog/how-to-choose-wedding-planner-lahore.html
+  schema: +['FAQPage'] -[]
+
+blog/how-to-choose-wedding-venue-lahore-guide.html
+  schema: +['FAQPage'] -[]
+
+blog/luxury-event-catering-menu-lahore.html
+  schema: +['FAQPage'] -[]
+
+blog/outdoor-garden-wedding-lahore-guide.html
+  schema: +['FAQPage'] -[]
+
+blog/rukhsati-ceremony-planning-lahore.html
+  schema: +['FAQPage'] -[]
+
+blog/top-wedding-venues-lahore-2025.html
+  schema: +['FAQPage'] -[]
+
+index.html
+  title: 'Baraka Events Lahore — Best Event Planner for Luxury Weddings'
+     -> 'Event Planner in Lahore for Luxury Weddings | Baraka Events'
+
+services.html
+  schema: +[] -[]
+
+services/barat-events.html
+  h1: 'Baraat Planning in Lahore'
+     -> 'Baraat (Barat) Event Planner in Lahore'
+
+services/birthday-events.html
+  h1: 'Birthday Party Planning in Lahore'
+     -> 'Birthday Event Planner in Lahore'
+
+services/corporate-events.html
+  h1: 'Corporate Event Management in Lahore'
+     -> 'Corporate Event Planner & Management in Lahore'
+
+services/event-decoration.html
+  h1: 'Event Decoration & Design in Lahore'
+     -> 'Wedding Decorators & Event Decoration in Lahore'
+
+services/event-management.html
+  h1: 'Event Management in Lahore'
+     -> 'Event Management Company in Lahore'
+
+services/mehndi-events.html
+  h1: 'Mehndi Night Planning in Lahore'
+     -> 'Mehndi Event Planner in Lahore'
+
+services/nikkah-events.html
+  h1: 'Nikkah Ceremony Planning in Lahore'
+     -> 'Nikkah Event Planner in Lahore'
+
+services/walima-events.html
+  description: 'Walima planner in Lahore for formal stage and floral design, catering coordination and gue'
+     -> 'Walima planner in Lahore for formal stage and floral design, in-house catering and guest f'
+  h1: 'Walima Reception Planning in Lahore'
+     -> 'Walima Planner in Lahore'
+
+services/wedding-planning.html
+  description: 'Luxury wedding planner and wedding event management company in Lahore — mehndi, baraat, ni'
+     -> 'Luxury wedding planner in Lahore with 15+ years of experience. Mehndi, baraat, nikkah and '
+  h1: 'Wedding Planning & Management in Lahore'
+     -> 'Wedding Planner in Lahore: Planning & Management'
+
+venues/royal-palm-golf-country-club.html
+  title: 'Royal Palm Golf & Country Club — Lahore Venue Guide | Baraka Events'
+     -> 'Royal Palm Golf & Country Club Lahore — Venue Guide'
+
+venues/sumbal-chak-farmhouse.html
+  description: 'Public venue information for Sumbal Chak Farmhouse on Raiwind Road — lawn capacity and fac'
+     -> "Sumbal Chak Farmhouse on Raiwind Road: lawn capacity and facilities, from Baraka Events' i"
+
+venues/the-nishat-hotel-gulberg.html
+  title: 'The Nishat Hotel Gulberg — Lahore Venue Guide | Baraka Events'
+     -> 'The Nishat Hotel Gulberg — Venue Guide | Baraka Events'
+
+fields changed (page counts): {'title': 4, 'description': 4, 'canonical': 0, 'robots': 0, 'og:url': 0, 'h1': 9, 'schema': 13}
+pages with invalid JSON-LD in main+chain: []
