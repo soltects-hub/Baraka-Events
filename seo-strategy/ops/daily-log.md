@@ -678,3 +678,29 @@ Fired by the one-shot scheduled task "Baraka Events — scheduled E2E test" at 1
   - O23 event types, O2 reviews, O7 listings, O11 Business Profile, O26 GA4 key events, O13 manual AI tests.
   - PR #108 approval.
 - **Next:** Sat 12 Dec content. Measurement-only unless the evidence supports a change to a page not touched by the 3–8 Dec releases.
+
+## 2026-12-12 (Sat) — content (measurement-only) (scheduled run)
+
+- **Task:** Saturday content mission, then EXECUTION. Docs branch at start: `d651fbc` (no new commits). Main unchanged (`5eb5c1e`).
+- **Collectors: OK** (seo, keywords, site-audit, analytics).
+  - **Search Console** `seo-report/2026-12-11` (window 11 Nov–8 Dec): 34 clicks, 3,971 impressions, position 19.6.
+    - "event planner lahore" **11.3** (week ago 15.6), 109 impressions.
+    - "event planner in lahore" 11.0.
+    - **"event management company in lahore" 36.4** (week ago 48.4).
+    - 13 cannibalised queries.
+  - **URL Inspection:** `/services/catering-services` reads "URL is unknown to Google" again, after "Discovered – currently not indexed" on 10–11 Dec. Inspection results fluctuate. Either way the page is **not indexed 9 days after release**, so O28 (Request indexing) is still the fix.
+  - **Keyword tracker:** 5/38 in the top 10, 15 at 11–30, 12 ranked by the wrong page.
+  - **Site audit:** 54 pages, 0 non-200, 0 SEO issues. Bare domain still 503.
+  - **GA4** (`raw-2026-12-12.json`): 170 human sessions, 30 WhatsApp clicks, 8 form starts. `generate_lead` still 24: 0 new lead events on 11 Dec.
+- **Content decision: measurement-only, no `seo/content-2026-12-12` branch.** Page-1 opportunities were checked:
+  - The event-planner and event-management queries map to pages changed in #106 (3 Dec), and those queries are improving. Editing them now would confound the 17 Dec 14-day reading.
+  - "best pop-up event planner" (22 impressions, position 12.5) waits on O23.
+  - "book party planner" ranks with the birthday guide; "best seminar planner" is covered by the #106 seminar FAQ.
+  - "wedding planning classes near me" and "party planning classes near me" are off-target (Baraka doesn't teach classes).
+  - No evidence-backed edit to an untouched page exists today.
+- **Execution:** nothing `ready`. B14 is due about 16 Dec, B12 waits for B0, six items are in `measure`, and the rest are owner-blocked.
+- **Blockers:**
+  - O28 indexing, O25 contact form, O4 bare domain.
+  - O23 event types, O2 reviews, O7 listings, O11 Business Profile, O26 GA4 key events, O13 manual AI tests.
+  - PR #108 approval.
+- **Next:** Sun 13 Dec weekly report (external-link check, scores only on live evidence).
