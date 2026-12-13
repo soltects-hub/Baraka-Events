@@ -704,3 +704,26 @@ Fired by the one-shot scheduled task "Baraka Events — scheduled E2E test" at 1
   - O23 event types, O2 reviews, O7 listings, O11 Business Profile, O26 GA4 key events, O13 manual AI tests.
   - PR #108 approval.
 - **Next:** Sun 13 Dec weekly report (external-link check, scores only on live evidence).
+
+## 2026-12-13 (Sun) — weekly review (scheduled run)
+
+- **Task:** Sunday weekly report, then EXECUTION. Docs branch at start: `f26c55b`. Main unchanged (`5eb5c1e`). New since the last check: draft **PR #120** (`seo/growth-engine-phase1` @ `66b7680`, 9 Dec, interactive session: decoration demand on the mehndi, walima and decor pages, plus a fuller llms.txt), awaiting the owner.
+- **Collectors: OK** (seo, keywords, site-audit with external links, analytics, competitors, aeo, weekly; 0 failures).
+  - **Search Console** `seo-report/2026-12-12` (window 12 Nov–9 Dec): 36 clicks, 3,935 impressions, **position 19.4**.
+    - **"event planner in lahore" 9.4: page 1** (880/mo).
+    - "event planner lahore" 11.1.
+    - "event management company in lahore" 37.1.
+  - **Keyword tracker:** 6/38 in the top 10.
+  - **Site audit:** 54 pages, 0 issues; external links 0 broken. Bare domain 503.
+  - **Catering page:** "URL is unknown to Google".
+  - **GA4:** 171 human sessions, 30 WhatsApp clicks, 8 form starts, `generate_lead` 24 (0 new on 12 Dec).
+  - **Competitors:** all reachable again. a2z's "1,071 new" is an artefact of the degraded 9 Dec fetch (its URL count matches 1 Dec), so no real change.
+  - **AEO:** 5 new questions, none actionable without new facts:
+    - "best corporate event planner" and "event organizer price in lahore" are covered by the corporate page and the cost guide;
+    - "best marquee in lahore" is a venue query;
+    - "best shadi event organizer" maps to the wedding page;
+    - "event planning company near me" is generic.
+- **Weekly report:** `ops/weekly-reports/2026-12-13.md`, sent with SendUserFile. Email: not sent (no Gmail tool). Scores re-checked, unchanged (SEO 32, GEO 23).
+- **Execution:** nothing `ready`. The 14-day release reading (B1, B2, B3, B5, B7, B15) is due Thu 17 Dec; B14 is due about 16 Dec. No website change.
+- **Blockers:** O28, O25, O4, O23, O2, O7, O11, O26, O13; PRs #108 and #120 awaiting approval.
+- **Next:** Mon 14 Dec SEO intelligence.
