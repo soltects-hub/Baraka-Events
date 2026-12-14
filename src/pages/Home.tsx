@@ -6,6 +6,9 @@ import { useSEO, routes, generateWebsiteSchema, generateFAQSchema, applyStructur
 import Hero from '../components/Hero';
 import { faqs } from '../lib/faqs';
 import LazyMount from '../components/LazyMount';
+// bundled with the homepage (about 2 KB compressed) rather than split into its
+// own file: a separate chunk costs an extra request during start-up
+import MomentsInMotion from '../components/MomentsInMotion';
 import { revealAllLazyMounts } from '../lib/lazyMountRegistry';
 
 // The homepage follows the reference's section order: hero, approach (statement
@@ -57,6 +60,11 @@ export default function Home() {
         <ProcessDial />
         <WorkOrbit />
       </Suspense>
+      {/* event reels: mounted as it nears the viewport; posters only until a
+          visitor presses play */}
+      <LazyMount anchorId="moments">
+        <MomentsInMotion />
+      </LazyMount>
       <LazyMount anchorId="testimonials">
         <Suspense fallback={null}>
           <Testimonials />

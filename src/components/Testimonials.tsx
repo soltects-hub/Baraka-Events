@@ -1,4 +1,5 @@
 import { Eyebrow, Lines } from './ui';
+import { Seam } from './Dots';
 
 // Real Google reviews, quoted as written.
 const testimonials = [
@@ -22,7 +23,9 @@ const testimonials = [
 
 export default function Testimonials() {
   return (
-    <section id="testimonials" className="section" data-surface="light" aria-labelledby="reviews-heading">
+    <section id="testimonials" className="section" data-surface="light" data-seam="" aria-labelledby="reviews-heading">
+      {/* the dark event-reels section sits directly above */}
+      <Seam from="#141414" />
       <div className="shell">
         <div className="section__head">
           <div className="section__intro">
