@@ -153,9 +153,9 @@ export const services: Service[] = [
     title: 'Event Decoration & Design in Lahore',
     heading: 'Wedding Decorators & Event Decoration in Lahore',
     ctaSubject: 'event',
-    seoTitle: 'Wedding Decor & Event Decoration in Lahore | Baraka Events',
+    seoTitle: 'Wedding Stage & Event Decoration in Lahore | Baraka Events',
     seoDescription:
-      'Wedding decorators and event decoration in Lahore — stage design, florals and lighting, planned as one visual system before a single flower is ordered.',
+      'Wedding decorators in Lahore for wedding stage decoration, backdrops, florals and lighting, planned as one visual system before a single flower is ordered.',
     image: '/media/gallery/wedding-13.webp',
     imageAlt: 'Lounge seating facing a stage of hanging chandeliers and greenery between red velvet drapes, décor by Baraka Events',
     intro:
@@ -301,17 +301,17 @@ export const services: Service[] = [
     slug: 'mehndi-events',
     tag: 'Weddings',
     title: 'Mehndi Night Planning in Lahore',
-    heading: 'Mehndi Event Planner in Lahore',
+    heading: 'Mehndi Event Planner & Decoration in Lahore',
     ctaSubject: 'mehndi',
-    seoTitle: 'Mehndi Planner & Decoration in Lahore | Baraka Events',
+    seoTitle: 'Mehndi Decoration & Event Planner in Lahore | Baraka Events',
     seoDescription:
-      'Mehndi planner in Lahore for floral and dholki staging, colour palette and evening lighting design that sets the tone for the rest of the wedding week.',
+      'Mehndi decoration and planning in Lahore: mehndi stage and floral design, dholki setup, colour palette and evening lighting for the first night of the week.',
     image: '/media/gallery/wedding-28.webp',
     imageAlt: 'Aisle of marigold and pink rose petals leading to a yellow-draped mehndi stage with a white sofa, Lahore',
     intro:
       'The mehndi is the first function of the week, and its colour palette usually sets the tone for everything that follows. We handle the floral staging, dholki setup and evening lighting, and brief florists early in the day so everything is fresh by the time guests arrive.',
     included: [
-      { h: 'Mehndi Event Floral Staging & Dholki Setup', p: 'Marigold, jasmine and seasonal florals staged for both the couple\'s seating and the dholki performance area.' },
+      { h: 'Mehndi Stage Decoration, Florals & Dholki Setup', p: 'Marigold, jasmine and seasonal florals staged for both the couple\'s seating and the dholki performance area.' },
       { h: 'Colour Palette & Thematic Styling', p: 'A palette chosen early, since it typically carries through into the rest of the week\'s design language.' },
       { h: 'Performance & Dholki Logistics', p: 'Seating and sound arranged around family performances rather than treated as an afterthought.' },
       { h: 'Evening Lighting Design', p: 'Lighting built for an evening function specifically, warmer and more layered than a daytime setup.' },
@@ -384,11 +384,11 @@ export const services: Service[] = [
     slug: 'walima-events',
     tag: 'Weddings',
     title: 'Walima Reception Planning in Lahore',
-    heading: 'Walima Planner in Lahore',
+    heading: 'Walima Planner & Decoration in Lahore',
     ctaSubject: 'walima',
-    seoTitle: 'Walima Planner & Reception Planning Lahore | Baraka Events',
+    seoTitle: 'Walima Planner & Walima Decoration in Lahore | Baraka Events',
     seoDescription:
-      'Walima planner in Lahore for formal stage and floral design, in-house catering and guest flow for the wedding week’s largest, most photographed function.',
+      'Walima planner and walima decoration in Lahore: formal stage and floral design, in-house catering and guest flow for the week’s most photographed function.',
     image: '/media/gallery/wedding-30.webp',
     imageAlt: 'Stage and checkerboard dance floor under hanging crystal chandeliers and pink flower garlands, with floor cushions',
     intro:
