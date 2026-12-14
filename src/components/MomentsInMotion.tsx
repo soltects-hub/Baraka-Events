@@ -58,6 +58,8 @@ const PlayIcon = () => (
 export default function MomentsInMotion() {
   const [open, setOpen] = useState<Reel | null>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
+  const section = useRef<HTMLElement>(null);
+  const posters = useNearViewport(section);
 
   const close = useCallback(() => {
     setOpen(null);
@@ -66,7 +68,7 @@ export default function MomentsInMotion() {
   }, []);
 
   return (
-    <section id="moments" className="section moments" data-surface="void" data-seam="" aria-labelledby="moments-heading">
+    <section ref={section} id="moments" className="section moments" data-surface="void" data-seam="" aria-labelledby="moments-heading">
       <Seam from="#e2e2e2" />
       <div className="grain" aria-hidden />
       <div className="shell moments__layout">
@@ -93,16 +95,18 @@ export default function MomentsInMotion() {
                 }}
               >
                 <span className="reel__media">
-                  <img
-                    src={`${r.poster}-360.webp`}
-                    srcSet={`${r.poster}-360.webp 360w, ${r.poster}-720.webp 720w`}
-                    sizes="(min-width: 1024px) 20rem, (min-width: 768px) 40vw, 68vw"
-                    width={360}
-                    height={640}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  {posters && (
+                    <img
+                      src={`${r.poster}-360.webp`}
+                      srcSet={`${r.poster}-360.webp 360w, ${r.poster}-720.webp 720w`}
+                      sizes="(min-width: 1024px) 20rem, (min-width: 768px) 40vw, 68vw"
+                      width={360}
+                      height={640}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )}
                 </span>
                 <span className="reel__shade" aria-hidden />
                 <span className="reel__play" aria-hidden><PlayIcon /></span>
@@ -122,6 +126,51 @@ export default function MomentsInMotion() {
       {open && <ReelPlayer reel={open} onClose={close} />}
     </section>
   );
+}
+
+/**
+ * True once `ref` is within a screen of the viewport, measured only after the
+ * homepage sections above it (the Selected Work orbit, #portfolio) are on the
+ * page. During start-up those sections are still arriving, so the page is
+ * briefly short and this one looks "near"; without the wait, both poster
+ * images joined the start-up downloads.
+ */
+function useNearViewport(ref: React.RefObject<HTMLElement | null>) {
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    let io: IntersectionObserver | undefined;
+    let mo: MutationObserver | undefined;
+    const watch = () => {
+      const el = ref.current;
+      if (!el || io) return;
+      io = new IntersectionObserver(
+        ([e]) => {
+          if (e.isIntersecting) {
+            setNear(true);
+            io?.disconnect();
+          }
+        },
+        { rootMargin: '100% 0px' }
+      );
+      io.observe(el);
+    };
+    const aboveIsIn = () => !!document.getElementById('portfolio');
+    if (aboveIsIn()) watch();
+    else {
+      mo = new MutationObserver(() => {
+        if (!aboveIsIn()) return;
+        mo?.disconnect();
+        // one frame later, so the arriving sections have been laid out
+        requestAnimationFrame(watch);
+      });
+      mo.observe(document.body, { childList: true, subtree: true });
+    }
+    return () => {
+      mo?.disconnect();
+      io?.disconnect();
+    };
+  }, [ref]);
+  return near;
 }
 
 function ReelPlayer({ reel, onClose }: { reel: Reel; onClose: () => void }) {
