@@ -727,3 +727,45 @@ Fired by the one-shot scheduled task "Baraka Events — scheduled E2E test" at 1
 - **Execution:** nothing `ready`. The 14-day release reading (B1, B2, B3, B5, B7, B15) is due Thu 17 Dec; B14 is due about 16 Dec. No website change.
 - **Blockers:** O28, O25, O4, O23, O2, O7, O11, O26, O13; PRs #108 and #120 awaiting approval.
 - **Next:** Mon 14 Dec SEO intelligence.
+
+## 2026-12-14 (Mon) — SEO intelligence (scheduled run)
+
+- **Task:** Monday SEO intelligence, then EXECUTION. Docs branch at start: `5c20441` (no new commits). Main unchanged (`5eb5c1e`). PRs #108 and #120 are still drafts.
+- **Collectors: OK** (seo, keywords, site-audit, analytics).
+- **GA4** (`raw-2026-12-14.json`):
+  - **New: 1 `generate_lead` from AI Assistant on 13 Dec.** This is the first lead event from an AI-assistant referral, on a day with no release or test, so it is a probable real enquiry (unconfirmed).
+  - Probable real lead events since 2 Dec: **5** (Organic Search 3, Direct 1, AI Assistant 1).
+  - Direct sessions fell 6,175 → 4,775 and Referral 20 → 11 only because the 13 Nov bot/referral spike left the 28-day window. This is not a real decline.
+  - Human sessions 159, WhatsApp clicks 29, form starts 8.
+- **SEO intelligence (measured):** `seo-report/2026-12-13` (window 13 Nov–10 Dec, with 8 post-release days) vs `seo-report/2026-12-06`.
+  - **Totals:**
+    - Clicks 30 → **36**.
+    - Impressions 4,032 → 3,909.
+    - CTR 0.7% → 0.9%.
+    - **Average position 21.9 → 19.5.**
+  - **Target movement (week over week):**
+    - **"event planner in lahore" 12.7 → 9.3 (page 1)**.
+    - "event planner lahore" 13.7 → 10.7 (106 impressions).
+    - "event planners in lahore" 14.2 → 12.8.
+    - "event management companies in lahore" 27.1 → 20.0.
+    - "event management company in lahore" 45.1 → 37.1.
+    - "wedding event planner in lahore" 31.7 → 19.6.
+    - "best event planner in lahore" 11.7 → 12.6 (the only target that slipped, by 0.8).
+    - "wedding planner in lahore" 21.6 → 23.0 on 7 impressions (too small to read).
+    - No impressions yet for: wedding decorators, corporate event planner lahore, catering services lahore.
+  - **All 15 movers (±2 positions, ≥10 impressions) improved.** No query fell by 2 or more.
+  - **Pages with falling clicks:** none. `/` 24 → 29 clicks, `/about` 2 → 2.
+  - **CTR gaps:** "event management" (position 4.1, 45 impressions, 0 clicks) and "event planner" (3.3, 23, 0) are generic and probably not local intent. "al baraka events" (6.4, 26, 0) is a different brand. Nothing worth changing.
+  - **Indexing:** `/services/catering-services` is "Discovered – currently not indexed" (O28). No other inspected URL has a problem.
+  - **Cannibalisation:** 12 queries, down from 15 on 9 Dec.
+    - `/` still owns the event-management queries ("event management companies in lahore": `/` at 9.8 vs `/services/event-management` at 37.5).
+    - New: "event management company near me with prices" (`/experiences` vs the event-management page).
+    - `/index.html` still has 7 impressions for "al baraka events", fading after the 301.
+- **This week's priorities:**
+  1. **17 Dec, 14-day release reading:** B1, B2, B3, B5, B7, B15. Specifically: does `/services/event-management` start owning event-management queries, or does `/` keep them? That decides whether a stronger internal-link or title step is needed.
+  2. **O28 (owner):** indexing for the catering page, still the biggest single demand gap (1,000/mo).
+  3. **O25 (owner):** contact form delivery.
+  4. Keep "event planner in lahore" on page 1. No edits to `/` until the reading.
+- **Execution:** nothing `ready` (B14 due about 16 Dec; six items in `measure`; the rest are owner-blocked). No website change.
+- **Blockers:** O28, O25, O4, O23, O2, O7, O11, O26, O13; PRs #108 and #120.
+- **Next:** Tue 15 Dec competitors.
