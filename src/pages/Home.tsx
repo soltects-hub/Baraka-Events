@@ -14,6 +14,7 @@ import { revealAllLazyMounts } from '../lib/lazyMountRegistry';
 const Approach = lazy(() => import('../components/Approach'));
 const ProcessDial = lazy(() => import('../components/ProcessDial'));
 const WorkOrbit = lazy(() => import('../components/WorkOrbit'));
+const MomentsInMotion = lazy(() => import('../components/MomentsInMotion'));
 const Testimonials = lazy(() => import('../components/Testimonials'));
 const FoodMenus = lazy(() => import('../components/FoodMenus'));
 const FAQ = lazy(() => import('../components/FAQ'));
@@ -56,6 +57,8 @@ export default function Home() {
         <Approach />
         <ProcessDial />
         <WorkOrbit />
+        {/* event reels: posters only until a visitor presses play */}
+        <MomentsInMotion />
       </Suspense>
       <LazyMount anchorId="testimonials">
         <Suspense fallback={null}>
