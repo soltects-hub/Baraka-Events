@@ -769,3 +769,24 @@ Fired by the one-shot scheduled task "Baraka Events — scheduled E2E test" at 1
 - **Execution:** nothing `ready` (B14 due about 16 Dec; six items in `measure`; the rest are owner-blocked). No website change.
 - **Blockers:** O28, O25, O4, O23, O2, O7, O11, O26, O13; PRs #108 and #120.
 - **Next:** Tue 15 Dec competitors.
+
+## 2026-12-15 (Tue) — competitors (scheduled run)
+
+- **Task:** Tuesday competitor mission, then EXECUTION. Docs branch at start: `0382c3d` (no new commits). **Main gained `3575fc5`** ("Moments in motion" event reels and reel stills in the Gallery, #125, owner-released 14 Dec). The crawl shows SEO metadata intact (54 pages, 0 SEO issues). PRs #108 and #120 are still drafts.
+- **Collectors: OK** (seo, keywords, site-audit, analytics, competitors).
+  - **Search Console** `seo-report/2026-12-14` (window 14 Nov–11 Dec):
+    - 35 clicks (week ago 31), 3,852 impressions.
+    - **Average position 18.9** (week ago 22.3). This is the first time it is better than the 24 Nov baseline of 19.2.
+    - "event planner in lahore" **9.0**.
+    - Catering page still "Discovered – currently not indexed".
+  - **Keyword tracker:** 6/38 in the top 10; 12 ranked by the wrong page.
+  - **GA4:** 161 human sessions, 29 WhatsApp clicks, 8 form starts. `generate_lead` 25 (0 new on 14 Dec).
+- **Competitors (measured):** `data/competitors/2026-12-15.md`, diff against 13 Dec.
+  - Tulips 441 URLs, Peony 52, HJ Planners 1: **0 new, 0 removed**. Black Tie still publishes no sitemap.
+  - **a2z: 505 URLs, "566 removed". This is unreliable**: its sitemap index was only partly fetched again (1,071 on 13 Dec, about 1,070 on 1 Dec). No real removal is claimed, and a2z is not diffed until a full fetch.
+  - **Web search (2 queries):** no new media coverage for the tracked competitors. Directory names seen again: Behen Bhai, Gathering By FS, Lumineux, Parfaire. One new name: "Prime Event Management" (Lahore, directory listing only).
+  - **Public review counts:** no new visible counts this week (lead aggregators only; not re-quoted).
+  - **Gap Baraka can realistically win: still catering.** "catering services lahore" gets 1,000 searches a month with 0 impressions, and Peony's catering page still appears in AI answers. Baraka's page is live but not indexed (O28), and the Shadiyana listing is waiting (O7).
+- **Execution:** nothing `ready`. B14 scan 4 is due tomorrow (16 Dec); the 14-day release reading is Thu 17 Dec. No website change.
+- **Blockers:** O28, O25, O4, O23, O2, O7, O11, O26, O13; PRs #108 and #120.
+- **Next:** Wed 16 Dec AEO + B14 scan 4.
