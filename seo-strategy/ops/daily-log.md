@@ -790,3 +790,26 @@ Fired by the one-shot scheduled task "Baraka Events — scheduled E2E test" at 1
 - **Execution:** nothing `ready`. B14 scan 4 is due tomorrow (16 Dec); the 14-day release reading is Thu 17 Dec. No website change.
 - **Blockers:** O28, O25, O4, O23, O2, O7, O11, O26, O13; PRs #108 and #120.
 - **Next:** Wed 16 Dec AEO + B14 scan 4.
+
+## 2026-12-16 (Wed) — AEO + B14 scan 4 (scheduled run)
+
+- **Task:** Wednesday AEO mission, then EXECUTION (B14). Docs branch at start: `8b312a9` (no new commits). Main unchanged (`3575fc5`). PRs #108 and #120 are still drafts.
+- **Collectors: OK** (seo, keywords, site-audit, analytics, aeo).
+  - **Search Console** `seo-report/2026-12-15`: 36 clicks, 3,862 impressions, position 18.9. Catering page still not indexed.
+  - **Keyword tracker:** 6/38 in the top 10.
+  - **Site audit:** 54 pages, 0 issues; bare domain 503.
+  - **GA4** (`raw-2026-12-16.json`):
+    - 153 human sessions. Paid Search 41 → 32 as mid-November paid days leave the window.
+    - 29 WhatsApp clicks, 8 form starts.
+    - `generate_lead` still 25: 0 new on 15 Dec.
+- **AEO (measured):** 147 questions, 44 unanswered, **0 new since 13 Dec**.
+  - Remaining questions with impressions are the event types that wait on owner confirmation (O23): cultural 22 impressions, pop-up 16 (position 16.1), hybrid 12, exhibition 10 (position 19.1), networking, bridal, sports, virtual, school, Eid, charity.
+  - "best launch event planner" (14) is already covered by the corporate page (a known matcher miss).
+  - The autocomplete-only nikah, mehndi and walima definition questions have no impressions and low value for a planner.
+  - **No `seo/aeo-2026-12-16` branch:** nothing answerable without inventing services.
+- **Execution, B14 scan 4:**
+  - 0 unlinked Baraka mentions (d7leadfinder only).
+  - 1 low-priority, unverified prospect: **AroosaHub**, a free vendor-listing form (tally.so; contact hello@aroosahub.com). Its market is unclear and it is not cited by AI. Added to `sprint-2/3-authority-outreach.md` for the owner to check; nothing submitted.
+  - Backlog B14 updated; next scan about 23 Dec.
+- **Blockers:** O23 (now the only route to the remaining AEO gaps), O28, O25, O4, O2, O7, O11, O26, O13; PRs #108 and #120.
+- **Next:** Thu 17 Dec GEO **plus the 14-day release reading** (B1, B2, B3, B5, B7, B15 in the backlog).

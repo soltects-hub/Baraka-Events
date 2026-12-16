@@ -1,6 +1,6 @@
 # Task board
 
-Updated: 15 Dec 2026. Status: ✅ done · 🔄 in progress · ⏳ waiting on owner · 🟠 blocked · 📋 ready for approval
+Updated: 16 Dec 2026. Status: ✅ done · 🔄 in progress · ⏳ waiting on owner · 🟠 blocked · 📋 ready for approval
 
 ## Waiting on the owner
 
@@ -69,4 +69,5 @@ Updated: 15 Dec 2026. Status: ✅ done · 🔄 in progress · ⏳ waiting on own
 - ✅ Sun 13 Dec: weekly report `ops/weekly-reports/2026-12-13.md` ("event planner in lahore" 9.4, page 1). PR #120 (interactive session) awaiting owner.
 - ✅ Mon 14 Dec (SEO): all movers improving, 0 pages with falling clicks; first AI-assistant lead event (13 Dec). Catering page "Discovered – not indexed".
 - ✅ Tue 15 Dec (competitors): 0 new competitor pages (a2z sitemap partly fetched again); no new media. Gap still catering. Avg position 18.9 (better than the 19.2 baseline for the first time).
+- ✅ Wed 16 Dec (AEO): 0 new questions (no branch); B14 scan 4 done.
 - Thu 17 Dec: 14-day release reading (B1/B2/B3/B5/B7/B15).
