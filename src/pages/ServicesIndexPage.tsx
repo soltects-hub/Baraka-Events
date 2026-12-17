@@ -100,9 +100,9 @@ export default function ServicesIndexPage() {
   const go = useSectionNav();
 
   useSEO({
-    title: 'Event Planner & Management Company in Lahore | Baraka Events',
+    title: 'Event Planning Services in Lahore | Baraka Events',
     description:
-      'Event planner in Lahore and full-service event management company — wedding planning, decoration, corporate events, and every individual wedding function.',
+      'All Baraka Events services in Lahore in one place, from wedding planning and each wedding function to corporate events, decoration, catering and birthdays.',
     canonical: routes.services,
   });
 
