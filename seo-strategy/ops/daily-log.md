@@ -813,3 +813,33 @@ Fired by the one-shot scheduled task "Baraka Events — scheduled E2E test" at 1
   - Backlog B14 updated; next scan about 23 Dec.
 - **Blockers:** O23 (now the only route to the remaining AEO gaps), O28, O25, O4, O2, O7, O11, O26, O13; PRs #108 and #120.
 - **Next:** Thu 17 Dec GEO **plus the 14-day release reading** (B1, B2, B3, B5, B7, B15 in the backlog).
+
+## 2026-12-17 (Thu) — GEO + 14-day release reading (scheduled run)
+
+- **Task:** Thursday GEO mission, the 14-day reading of release #106 (3 Dec), then EXECUTION. Docs branch at start: `0e8efb9`. Main unchanged (`3575fc5`). PRs #108 and #120 are still drafts.
+- **Collectors: OK** (seo, keywords, site-audit, analytics).
+  - **Search Console** `seo-report/2026-12-16` (window 16 Nov–13 Dec, holding 11 post-release days):
+    - **38 clicks** (week ago 32; baseline 31), 3,850 impressions.
+    - **CTR 1.0%** (week ago 0.7%).
+    - Average position 19.0 (week ago 22.6).
+  - **Site audit:** 54 pages, 0 issues; bare domain 503.
+  - **GA4** (`raw-2026-12-17.json`):
+    - **3 new `generate_lead` events on 16 Dec**, a day with no release: Direct +2 (with WhatsApp 11 → 13 and form_start 6 → 7) and AI Assistant +1.
+    - **Probable real lead events since 2 Dec: 8** (Organic Search 3, Direct 3, AI Assistant 2). All unconfirmed.
+    - Paid Search fell to 20 sessions and 1 WhatsApp click (was 9) as mid-November paid days left the window. Recent paid volume looks low; owner to check whether the Google Ads campaign is still running.
+- **14-day release reading** (rolling 28-day Search Console, so mixed with pre-release days; recorded per item in `ops/execution-backlog.md`):
+  - **B2:** "event planner in lahore" **9.9** (12.4 at release). Top 10 reached. "event planner lahore" 10.6 (baseline 22.0).
+  - **B5:** "event management company in lahore" 33.6 (baseline 49.2). "event management companies in lahore" 17.3 (week ago 25.5).
+  - **B1:** "ranked by the wrong page" is still 12/38. The service pages now appear for their queries but rank below `/`, so this is **not resolved**. Decide the next step (stronger internal links or titles) after the 28-day reading on 31 Dec.
+  - **B3:** catering page **not indexed**, 0 impressions. Blocked on O28.
+  - **B7:** FAQ rich results are not measurable from the snapshot.
+  - **B15:** the brand query in AI still returns no barakaevents.com.
+  - Mixed target movement: "best event planner in lahore" 13.2 → 15.4 and "event planners in lahore" 13.8 → 14.6 slipped. The rest improved.
+- **GEO (measured):** `sprint-2/evidence/geo-2026-12-17-claude-citations.md`. Q09, Q10, Q11, Q18 and Q19 plus the brand query.
+  - **Baraka in 0 of 5**, and the brand query found no Baraka page.
+  - **The rotation is complete: all 20 tracker queries have had a GEO check, and Baraka is named in 0 of 20.**
+  - A2Z owns the wedding-ceremony queries through its own blog-style pages.
+  - No new verified source with a contact route, so the outreach list is unchanged.
+- **Execution:** the 14-day readings above were the scheduled item. B14 is next about 23 Dec. No website change.
+- **Blockers:** O28 (now the clearest measured blocker: B3 can't move until the page is indexed), O25, O4, O23, O2, O7, O11, O26, O13; PRs #108 and #120.
+- **Next:** Fri 18 Dec LLMO (Claude 20; ChatGPT one attempt).

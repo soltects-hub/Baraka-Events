@@ -2,6 +2,7 @@
 
 Newest first. One line per shipped or prepared change: date · what · where (branch/PR) · status.
 
+- 2026-12-17 · 14-day reading of release #106 recorded (B1/B2/B3/B5/B7/B15) · `ops/execution-backlog.md` · measure (28-day 31 Dec)
 - 2026-12-13 · Weekly report `ops/weekly-reports/2026-12-13.md` · docs branch · delivered
 - 2026-12-09 · Weekly report `ops/weekly-reports/2026-12-09.md` (late: 6–8 Dec runs missed) · docs branch · delivered
 - 2026-12-04 · **RELEASED** Typography Raleway + EB Garamond (owner-approved 4 Dec): PR #109 squash-merged `adf04c7`, Vercel production success 09:41 UTC. Live: fonts 60/60 (5 pages × desktop/mobile: H1 EB Garamond, body Raleway, only those 2 faces load, no h-scroll, no JS errors), SEO 27/27, leads 23/23, identical to the pre-merge baseline. Contact form still has no Formspree endpoint (O25, owner Vercel variable). Campaign #108 paused by owner; #103/#104 untouched · main · live
