@@ -71,4 +71,3 @@ Updated: 17 Dec 2026. Status: ✅ done · 🔄 in progress · ⏳ waiting on own
 - ✅ Tue 15 Dec (competitors): 0 new competitor pages (a2z sitemap partly fetched again); no new media. Gap still catering. Avg position 18.9 (better than the 19.2 baseline for the first time).
 - ✅ Wed 16 Dec (AEO): 0 new questions (no branch); B14 scan 4 done.
 - ✅ Thu 17 Dec: GEO (0/5; rotation complete, 0/20) + 14-day release reading recorded in the backlog: "event planner in lahore" 9.9 (top 10), avg position 19.0, clicks 38; the catering page is still not indexed (O28); the homepage still outranks the service pages. 28-day reading 31 Dec.
-- (was) Thu 17 Dec: 14-day release reading (B1/B2/B3/B5/B7/B15).
