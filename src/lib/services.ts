@@ -469,9 +469,9 @@ export const services: Service[] = [
     title: 'Birthday Party Planning in Lahore',
     heading: 'Birthday Event Planner in Lahore',
     ctaSubject: 'birthday',
-    seoTitle: 'Birthday Event Planner in Lahore | Baraka Events',
+    seoTitle: 'Birthday Event & Party Planner in Lahore | Baraka Events',
     seoDescription:
-      'Birthday event planner in Lahore, from themed children’s parties to milestone adult birthdays, with decor, entertainment and catering handled as one plan.',
+      'Birthday and party planner in Lahore, from themed children’s parties to milestone adult birthdays, with decor, entertainment and catering handled as one plan.',
     image: '/media/portfolio-3.webp',
     imageAlt: 'Family seated on cushioned sofas around a low table of tea and lanterns on a rooftop at dusk, with a mosque beyond',
     intro:

@@ -265,7 +265,7 @@ export default function FoodMenus() {
               `Assalam-o-Alaikum, I found Baraka Events through your website and would like to know more about Menu ${pkg.number} (${price}/person, minimum ${pkg.minimumGuests} guests).`
             );
             return (
-              <article
+              <div
                 key={pkg.number}
                 id={`menu-panel-${pkg.number}`}
                 role="tabpanel"
@@ -286,7 +286,7 @@ export default function FoodMenus() {
                   <span data-menu-min className="soft">Minimum guests: <span style={{ color: 'var(--ink)' }}>{pkg.minimumGuests}</span></span>
                   <Btn href={enquiry} compact extra={{ 'data-lead-placement': 'menu' }}>Ask about Menu {pkg.number}</Btn>
                 </footer>
-              </article>
+              </div>
             );
           })}
         </div>

@@ -28,9 +28,9 @@ const bookingFaqs = [
 
 export default function ContactPage() {
   useSEO({
-    title: 'Contact Baraka Events — Hire an Event Planner in Lahore',
+    title: 'Contact Number: Baraka Events, Event Planner in Lahore',
     description:
-      'Book a free consultation with Baraka Events, an event planner in Gulberg III, Lahore. Call +92 313 9999039, Mon–Sat 2:00 PM–11:00 PM.',
+      'Call or WhatsApp Baraka Events, event planner in Gulberg III, Lahore, on +92 313 9999039 to book a free consultation. Mon–Sat 2:00 PM–11:00 PM.',
     canonical: routes.contact,
   });
 
