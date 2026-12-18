@@ -843,3 +843,21 @@ Fired by the one-shot scheduled task "Baraka Events — scheduled E2E test" at 1
 - **Execution:** the 14-day readings above were the scheduled item. B14 is next about 23 Dec. No website change.
 - **Blockers:** O28 (now the clearest measured blocker: B3 can't move until the page is indexed), O25, O4, O23, O2, O7, O11, O26, O13; PRs #108 and #120.
 - **Next:** Fri 18 Dec LLMO (Claude 20; ChatGPT one attempt).
+
+## 2026-12-18 (Fri) — LLMO tests (scheduled run)
+
+- **Task:** Friday LLMO mission, then EXECUTION. Docs branch at start: `2e11bb7`. Main unchanged (`3575fc5`). PRs #108 and #120 are still drafts.
+- **Collectors: OK** (seo, keywords, site-audit, analytics).
+  - **Search Console** `seo-report/2026-12-17`: 39 clicks (highest so far; baseline 31), 3,823 impressions, position 19.1.
+  - **"event planner in lahore" slipped 9.9 → 11.4** (43 impressions). The rolling 28-day average still holds pre-release days, so this is a day-to-day wobble, not yet a trend; it is watched until the 31 Dec reading.
+  - **Keyword tracker:** 4/38 in the top 10 (was 6), because "event planner in lahore" and one small-sample query left it. 11 ranked by the wrong page (was 12).
+  - "best event planner in lahore" 16.3 (was 15.4).
+  - Site audit: 54 pages, 0 issues; bare domain 503.
+  - **GA4:** 127 human sessions, 23 WhatsApp clicks, 8 form starts. Paid Search down to 16 sessions. `generate_lead` still 28 (0 new on 17 Dec).
+- **LLMO (measured):** `sprint-2/evidence/ai-2026-12-18-claude-web-search.md`; tracker +21 rows.
+  - **Claude: Baraka in 0 of 20**, unchanged in all five runs since 24 Nov.
+  - **ChatGPT: UNTESTED** (Cloudflare, one attempt, not bypassed).
+  - Same source set as 11 Dec. New names: Majesty Event Complex (Q13) and OJ Events (Q01).
+- **Execution:** nothing `ready` (B14 about 23 Dec; six items in `measure`, 28-day reading 31 Dec; the rest owner-blocked). No website change.
+- **Blockers:** O28 (catering indexing), O25, O4, O23, O2, O7, O11, O26, O13; Google Ads volume check; PRs #108 and #120.
+- **Next:** Sat 19 Dec content.
