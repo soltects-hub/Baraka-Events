@@ -18,7 +18,7 @@ export default function LeadershipProfile() {
 
       <div className="md:col-span-7 md:pb-4 md:pl-6">
         <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-gold">Founder &amp; Chief Executive</p>
-        <h3 className="mt-4 text-[52px] leading-[0.95] md:text-[96px]">{leader.name}</h3>
+        <h2 className="mt-4 text-[52px] leading-[0.95] md:text-[96px]">{leader.name}</h2>
         <p className="mt-4 text-[13px] font-semibold uppercase tracking-[0.14em] text-mist-dim">
           {leader.role} &middot; Baraka Events
         </p>

@@ -226,6 +226,7 @@ export const posts: Post[] = [
       { h: 'What catering costs on our published menus' },
       {
         p: 'Catering is usually the largest single line, so it is the one figure worth seeing early. Our eight set food menus are priced per person, from Rs. 2,200 to Rs. 6,700, and each menu lists exactly what is included (seating, buffet stations, crockery and cutlery, waiters, lighting and a generator among them) and what is not (decor, DJ, diesel, heating or cooling, and the venue). You can [compare all eight menus](/#menu) and their full dish lists before you speak to us.',
+        related: [{ text: 'Catering services in Lahore: how our menus are booked', to: '/services/catering-services' }],
       },
       { h: 'Guest count moves the total more than most decisions' },
       {

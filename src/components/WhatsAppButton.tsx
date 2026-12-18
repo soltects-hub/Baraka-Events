@@ -65,7 +65,9 @@ export default function WhatsAppButton() {
   }, [open]);
 
   return (
-    <>
+    // A labelled landmark, so the floating contact buttons are not stray content outside
+    // every region (axe "region"). Its children are all position: fixed, so it takes no space.
+    <aside aria-label="Quick contact">
       <AnimatePresence>
         {open && (
           <m.div
@@ -208,6 +210,6 @@ export default function WhatsAppButton() {
           <WhatsAppIcon className="relative h-7 w-7 fill-white" />
         </a>
       </div>
-    </>
+    </aside>
   );
 }
