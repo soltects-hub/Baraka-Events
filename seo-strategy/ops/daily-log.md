@@ -861,3 +861,27 @@ Fired by the one-shot scheduled task "Baraka Events — scheduled E2E test" at 1
 - **Execution:** nothing `ready` (B14 about 23 Dec; six items in `measure`, 28-day reading 31 Dec; the rest owner-blocked). No website change.
 - **Blockers:** O28 (catering indexing), O25, O4, O23, O2, O7, O11, O26, O13; Google Ads volume check; PRs #108 and #120.
 - **Next:** Sat 19 Dec content.
+
+## 2026-12-19 (Sat) — content (scheduled run)
+
+- **Task:** Saturday content mission, then EXECUTION. Docs branch at start: `bdbd331`. Main unchanged (`3575fc5`).
+- **Collectors: OK** (seo, keywords, site-audit, analytics).
+  - **Search Console** `seo-report/2026-12-18` (18 Nov–15 Dec): 37 clicks, 3,765 impressions, position 19.0, 11 cannibalised queries.
+  - "event planner in lahore" 11.4, "event planner lahore" 10.7. "event management companies in lahore" 14.2 (was 22.3); "best event planner in lahore" 16.2 (was 12.6).
+  - **Keyword tracker:** 4/38 in the top 10; 12 ranked by the wrong page.
+  - Catering page still "Discovered – currently not indexed" (O28).
+  - **Site audit:** 54 pages, 0 issues; bare domain 503.
+  - **GA4** (`raw-2026-12-19.json`): 114 human sessions, 23 WhatsApp clicks, 8 form starts. `generate_lead` still 28 (0 new on 18 Dec). Paid Search 8 sessions (16 yesterday) as mid-November paid days leave the window.
+- **Research:** pages changed since 2 Dec on main were excluded so the 31 Dec reading stays clean. `src/lib/posts.ts` last changed 1 Dec, and not in the birthday guide.
+  - The birthday guide (`/blog/birthday-party-planning-lahore-guide`, 38 non-brand impressions) ranks for price searches it never answers: "book party planner" 14.5, "party planner price" 14.5, "packages" 15.3, "rates" 15.3 (`pageQueries`, seo-report/2026-12-18).
+- **Action:** one FAQ, "How much does a party planner charge in Lahore?", on `seo/content-2026-12-19` → **draft PR #132** (`0a80883`). Facts used:
+  - Menus Rs. 2,200–6,700 per person: owner-confirmed (O10) and already published.
+  - 200-guest minimum: already published in the catering article.
+  - "Quoted line by line": already published in this post.
+  - It also adds an internal link to the unindexed catering page.
+  - No other page changed.
+- **Verification:** lint, build (56 routes prerendered), `seo:verify-sitemap` (54 URLs) all OK. Rendered page: title and H1 unchanged; the catering link is present; the new question is in the FAQPage JSON-LD. No tracking, WhatsApp or form lines in the diff.
+- **Noted:** draft PR #130 (`seo/answer-and-discovery-2026-12-17`, another session) edits a different post (cost guide) and the birthday service page title. No conflict with #132. It also touches `WhatsAppButton.tsx` and the contact page; that is for the owner to review.
+- **Execution:** nothing `ready` (B14 about 23 Dec; six items in `measure` until 31 Dec; the rest owner-blocked).
+- **Blockers:** O28 (catering indexing), O25, O4, O23, O2, O7, O11, O26, O13; draft PRs #108, #120, #130 and #132 await the owner.
+- **Next:** Sun 20 Dec weekly report.
