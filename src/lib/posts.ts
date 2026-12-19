@@ -174,6 +174,7 @@ export const posts: Post[] = [
       { p: 'What is the best setting for a child’s birthday? Somewhere safe for them to run. For most families that is a lawn or garden in the cooler part of the day, or an indoor space with a clearly defined play area during the hotter months.' },
       { p: 'Can I book decoration only, without full planning? Yes. Birthday decor is often booked on its own, especially for home and rooftop parties where the catering is already handled.' },
       { p: 'Does Baraka Events plan birthdays? Yes, from children’s themed parties to milestone adult birthdays, with decor, entertainment and catering handled as one plan and quoted line by line.' },
+      { p: 'How much does a party planner charge in Lahore? There is no single rate worth quoting, because the setting, the headcount and the decor decide the total, and a good quote shows each of them as its own line. The one published figure we can point to is catering: our [eight set menus](/services/catering-services) run from Rs. 2,200 to Rs. 6,700 per person for a minimum of 200 guests, so they fit a large milestone birthday at a venue rather than a home party. Smaller birthdays are quoted line by line against the plan.' },
       { p: 'Pick the setting and the headcount first and most of the other decisions follow from them. If you would rather hand over part of it, decor only or the whole day, that is what our private celebrations team does.' },
     ],
   },
