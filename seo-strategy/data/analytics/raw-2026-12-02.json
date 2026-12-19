@@ -1,0 +1,129 @@
+{
+  "source": "GA4 property 544826662 via AdvisorPPC advisor_read ga4_run_report_tool, fetched 2026-12-02T04:00Z (daily routine collectors)",
+  "dateRange": "28daysAgo..yesterday",
+  "channels": [
+    {
+      "channel": "Direct",
+      "sessions": 6032,
+      "engagedSessions": 6032,
+      "users": 5984
+    },
+    {
+      "channel": "Paid Search",
+      "sessions": 43,
+      "engagedSessions": 43,
+      "users": 41
+    },
+    {
+      "channel": "Organic Search",
+      "sessions": 38,
+      "engagedSessions": 38,
+      "users": 33
+    },
+    {
+      "channel": "AI Assistant",
+      "sessions": 31,
+      "engagedSessions": 31,
+      "users": 22
+    },
+    {
+      "channel": "Referral",
+      "sessions": 20,
+      "engagedSessions": 20,
+      "users": 20
+    },
+    {
+      "channel": "Unassigned",
+      "sessions": 20,
+      "engagedSessions": 1,
+      "users": 20
+    },
+    {
+      "channel": "Organic Social",
+      "sessions": 13,
+      "engagedSessions": 13,
+      "users": 13
+    }
+  ],
+  "outboundClicks": [
+    {
+      "domain": "wa.me",
+      "clicks": 25
+    },
+    {
+      "domain": "instagram.com",
+      "clicks": 2
+    },
+    {
+      "domain": "linkedin.com",
+      "clicks": 2
+    },
+    {
+      "domain": "facebook.com",
+      "clicks": 1
+    }
+  ],
+  "whatsappClicksByChannel": [
+    {
+      "channel": "Paid Search",
+      "clicks": 9
+    },
+    {
+      "channel": "Direct",
+      "clicks": 5
+    },
+    {
+      "channel": "Organic Search",
+      "clicks": 5
+    },
+    {
+      "channel": "AI Assistant",
+      "clicks": 4
+    },
+    {
+      "channel": "Organic Social",
+      "clicks": 2
+    }
+  ],
+  "events": [
+    {
+      "event": "page_view",
+      "count": 15603
+    },
+    {
+      "event": "session_start",
+      "count": 6209
+    },
+    {
+      "event": "first_visit",
+      "count": 6112
+    },
+    {
+      "event": "user_engagement",
+      "count": 93
+    },
+    {
+      "event": "scroll",
+      "count": 70
+    },
+    {
+      "event": "click",
+      "count": 30
+    },
+    {
+      "event": "generate_lead",
+      "count": 9
+    },
+    {
+      "event": "form_start",
+      "count": 4
+    }
+  ],
+  "generateLeadByChannel": [
+    {
+      "channel": "Direct",
+      "count": 9
+    }
+  ],
+  "notes": "First day with generate_lead (PR #97/#101 released 1 Dec ~10:11 UTC). All 9 generate_lead events, the Direct wa.me rise 1 -> 5 and Direct form_start 0 -> 3 fall on release day; ops/lead-tracking.md says the release was verified with live hits, so these are likely (at least partly) verification test events, not customer leads. Do not count them as leads; use the 2-week baseline from 2 Dec. 'click' = 25+2+2+1."
+}

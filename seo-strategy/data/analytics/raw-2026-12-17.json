@@ -1,0 +1,137 @@
+{
+  "source": "GA4 property 544826662 via AdvisorPPC advisor_read ga4_run_report_tool, fetched 2026-12-17T03:59Z (daily routine collectors)",
+  "dateRange": "28daysAgo..yesterday",
+  "channels": [
+    {
+      "channel": "Direct",
+      "sessions": 4487,
+      "engagedSessions": 4487,
+      "users": 4397
+    },
+    {
+      "channel": "Organic Search",
+      "sessions": 65,
+      "engagedSessions": 65,
+      "users": 43
+    },
+    {
+      "channel": "AI Assistant",
+      "sessions": 24,
+      "engagedSessions": 24,
+      "users": 18
+    },
+    {
+      "channel": "Paid Search",
+      "sessions": 20,
+      "engagedSessions": 20,
+      "users": 19
+    },
+    {
+      "channel": "Unassigned",
+      "sessions": 19,
+      "engagedSessions": 0,
+      "users": 19
+    },
+    {
+      "channel": "Organic Social",
+      "sessions": 18,
+      "engagedSessions": 18,
+      "users": 18
+    },
+    {
+      "channel": "Referral",
+      "sessions": 11,
+      "engagedSessions": 11,
+      "users": 9
+    }
+  ],
+  "outboundClicks": [
+    {
+      "domain": "wa.me",
+      "clicks": 23
+    },
+    {
+      "domain": "instagram.com",
+      "clicks": 4
+    },
+    {
+      "domain": "facebook.com",
+      "clicks": 2
+    },
+    {
+      "domain": "linkedin.com",
+      "clicks": 1
+    }
+  ],
+  "whatsappClicksByChannel": [
+    {
+      "channel": "Direct",
+      "clicks": 13
+    },
+    {
+      "channel": "Organic Search",
+      "clicks": 5
+    },
+    {
+      "channel": "AI Assistant",
+      "clicks": 3
+    },
+    {
+      "channel": "Organic Social",
+      "clicks": 1
+    },
+    {
+      "channel": "Paid Search",
+      "clicks": 1
+    }
+  ],
+  "events": [
+    {
+      "event": "page_view",
+      "count": 11442
+    },
+    {
+      "event": "session_start",
+      "count": 4610
+    },
+    {
+      "event": "first_visit",
+      "count": 4471
+    },
+    {
+      "event": "user_engagement",
+      "count": 110
+    },
+    {
+      "event": "scroll",
+      "count": 99
+    },
+    {
+      "event": "generate_lead",
+      "count": 28
+    },
+    {
+      "event": "click",
+      "count": 30
+    },
+    {
+      "event": "form_start",
+      "count": 8
+    }
+  ],
+  "generateLeadByChannel": [
+    {
+      "channel": "Direct",
+      "count": 23
+    },
+    {
+      "channel": "Organic Search",
+      "count": 3
+    },
+    {
+      "channel": "AI Assistant",
+      "count": 2
+    }
+  ],
+  "notes": "generate_lead 25 -> 28 on 16 Dec (no release since 14 Dec): Direct +2 (with Direct wa.me 11 -> 13, form_start 6 -> 7) and AI Assistant +1 (1 -> 2). Probable real enquiries, unconfirmed. Paid Search 32 -> 20 sessions and its wa.me 9 -> 1: the mid-Nov paid days left the window; recent paid volume is low (owner: check whether the Google Ads campaign is still running). 'click' = 23+4+2+1."
+}

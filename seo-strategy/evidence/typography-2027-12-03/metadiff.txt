@@ -1,0 +1,5 @@
+pages only in main build: []
+pages only in main+chain build: []
+
+fields changed (page counts): {'title': 0, 'description': 0, 'canonical': 0, 'robots': 0, 'og:url': 0, 'h1': 0, 'schema': 0}
+pages with invalid JSON-LD in main+chain: []

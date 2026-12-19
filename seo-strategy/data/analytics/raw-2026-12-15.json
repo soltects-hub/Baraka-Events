@@ -1,0 +1,137 @@
+{
+  "source": "GA4 property 544826662 via AdvisorPPC advisor_read ga4_run_report_tool, fetched 2026-12-15T03:59Z (daily routine collectors)",
+  "dateRange": "28daysAgo..yesterday",
+  "channels": [
+    {
+      "channel": "Direct",
+      "sessions": 4788,
+      "engagedSessions": 4788,
+      "users": 4729
+    },
+    {
+      "channel": "Organic Search",
+      "sessions": 63,
+      "engagedSessions": 63,
+      "users": 41
+    },
+    {
+      "channel": "Paid Search",
+      "sessions": 41,
+      "engagedSessions": 41,
+      "users": 39
+    },
+    {
+      "channel": "AI Assistant",
+      "sessions": 28,
+      "engagedSessions": 28,
+      "users": 20
+    },
+    {
+      "channel": "Unassigned",
+      "sessions": 21,
+      "engagedSessions": 0,
+      "users": 20
+    },
+    {
+      "channel": "Organic Social",
+      "sessions": 18,
+      "engagedSessions": 18,
+      "users": 18
+    },
+    {
+      "channel": "Referral",
+      "sessions": 11,
+      "engagedSessions": 11,
+      "users": 11
+    }
+  ],
+  "outboundClicks": [
+    {
+      "domain": "wa.me",
+      "clicks": 29
+    },
+    {
+      "domain": "instagram.com",
+      "clicks": 4
+    },
+    {
+      "domain": "facebook.com",
+      "clicks": 2
+    },
+    {
+      "domain": "linkedin.com",
+      "clicks": 2
+    }
+  ],
+  "whatsappClicksByChannel": [
+    {
+      "channel": "Direct",
+      "clicks": 11
+    },
+    {
+      "channel": "Paid Search",
+      "clicks": 9
+    },
+    {
+      "channel": "Organic Search",
+      "clicks": 5
+    },
+    {
+      "channel": "AI Assistant",
+      "clicks": 3
+    },
+    {
+      "channel": "Organic Social",
+      "clicks": 1
+    }
+  ],
+  "events": [
+    {
+      "event": "page_view",
+      "count": 12330
+    },
+    {
+      "event": "session_start",
+      "count": 4968
+    },
+    {
+      "event": "first_visit",
+      "count": 4827
+    },
+    {
+      "event": "user_engagement",
+      "count": 125
+    },
+    {
+      "event": "scroll",
+      "count": 103
+    },
+    {
+      "event": "click",
+      "count": 37
+    },
+    {
+      "event": "generate_lead",
+      "count": 25
+    },
+    {
+      "event": "form_start",
+      "count": 8
+    }
+  ],
+  "generateLeadByChannel": [
+    {
+      "channel": "Direct",
+      "count": 21
+    },
+    {
+      "channel": "Organic Search",
+      "count": 3
+    },
+    {
+      "channel": "AI Assistant",
+      "count": 1
+    }
+  ],
+  "notes": "generate_lead unchanged at 25: 0 new lead events on 14 Dec (gallery release #125 day). Organic Search 60 -> 63. 'click' = 29+4+2+2."
+}

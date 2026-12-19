@@ -1,0 +1,133 @@
+{
+  "source": "GA4 property 544826662 via AdvisorPPC advisor_read ga4_run_report_tool, fetched 2026-12-05T03:59Z (daily routine collectors)",
+  "dateRange": "28daysAgo..yesterday",
+  "channels": [
+    {
+      "channel": "Direct",
+      "sessions": 6069,
+      "engagedSessions": 6069,
+      "users": 6016
+    },
+    {
+      "channel": "Organic Search",
+      "sessions": 47,
+      "engagedSessions": 47,
+      "users": 36
+    },
+    {
+      "channel": "Paid Search",
+      "sessions": 43,
+      "engagedSessions": 43,
+      "users": 41
+    },
+    {
+      "channel": "AI Assistant",
+      "sessions": 33,
+      "engagedSessions": 33,
+      "users": 23
+    },
+    {
+      "channel": "Unassigned",
+      "sessions": 22,
+      "engagedSessions": 1,
+      "users": 21
+    },
+    {
+      "channel": "Referral",
+      "sessions": 21,
+      "engagedSessions": 21,
+      "users": 21
+    },
+    {
+      "channel": "Organic Social",
+      "sessions": 13,
+      "engagedSessions": 13,
+      "users": 13
+    }
+  ],
+  "outboundClicks": [
+    {
+      "domain": "wa.me",
+      "clicks": 32
+    },
+    {
+      "domain": "facebook.com",
+      "clicks": 2
+    },
+    {
+      "domain": "instagram.com",
+      "clicks": 2
+    },
+    {
+      "domain": "linkedin.com",
+      "clicks": 2
+    }
+  ],
+  "whatsappClicksByChannel": [
+    {
+      "channel": "Direct",
+      "clicks": 11
+    },
+    {
+      "channel": "Paid Search",
+      "clicks": 9
+    },
+    {
+      "channel": "Organic Search",
+      "clicks": 6
+    },
+    {
+      "channel": "AI Assistant",
+      "clicks": 4
+    },
+    {
+      "channel": "Organic Social",
+      "clicks": 2
+    }
+  ],
+  "events": [
+    {
+      "event": "page_view",
+      "count": 15705
+    },
+    {
+      "event": "session_start",
+      "count": 6262
+    },
+    {
+      "event": "first_visit",
+      "count": 6148
+    },
+    {
+      "event": "user_engagement",
+      "count": 110
+    },
+    {
+      "event": "scroll",
+      "count": 88
+    },
+    {
+      "event": "click",
+      "count": 38
+    },
+    {
+      "event": "generate_lead",
+      "count": 21
+    },
+    {
+      "event": "form_start",
+      "count": 8
+    }
+  ],
+  "generateLeadByChannel": [
+    {
+      "channel": "Direct",
+      "count": 20
+    },
+    {
+      "channel": "Organic Search",
+      "count": 1
+    }
+  ],
+  "notes": "generate_lead 13 -> 21 on 4 Dec: Direct +7 (with Direct wa.me 5 -> 11 and Direct form_start 4 -> 6) on the typography release day #109, when live lead tests were run (evidence/typography-release-2026-12-04/post-leads.txt): likely tests, not counted. Organic Search +1 generate_lead (with Organic wa.me 5 -> 6 and the first Organic form_start): first non-Direct generate_lead, a probable real lead (unconfirmed; GA4 cannot show which). Unassigned wa.me 2 left the table. 'click' = 32+2+2+2."
+}
