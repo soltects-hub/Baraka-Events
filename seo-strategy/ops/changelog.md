@@ -2,6 +2,7 @@
 
 Newest first. One line per shipped or prepared change: date · what · where (branch/PR) · status.
 
+- 2026-12-20 · Weekly report `ops/weekly-reports/2026-12-20.md` (incl. read-only Google Ads status check) · docs branch · delivered
 - 2026-12-19 · Birthday guide price FAQ (published catering range, link to catering page) · `seo/content-2026-12-19` · draft PR #132 · awaiting approval
 - 2026-12-17 · 14-day reading of release #106 recorded (B1/B2/B3/B5/B7/B15) · `ops/execution-backlog.md` · measure (28-day 31 Dec)
 - 2026-12-13 · Weekly report `ops/weekly-reports/2026-12-13.md` · docs branch · delivered

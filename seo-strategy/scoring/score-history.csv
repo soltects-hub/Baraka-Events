@@ -27,3 +27,5 @@ date,version,category,score,coverage_pct,status,evidence,note
 2026-12-09,v2-recheck,GEO,23,100,live,sprint-2/6-ai-visibility-tracker.csv (Claude Q01-Q20 4 Dec; ChatGPT UNTESTED: Cloudflare),"Claude 0/20 unchanged; ChatGPT not testable from the cloud -> G1 carried. No change."
 2026-12-13,v2-recheck,SEO,32,100,live,data/seo/2026-12-13.md (event planner lahore 11.1; event planner in lahore 9.4),"S2 11.1 still band <=20 (4). S1/S3/S4/S5 carried to the 17 Dec release reading. No change."
 2026-12-13,v2-recheck,GEO,23,100,live,sprint-2/6-ai-visibility-tracker.csv (Claude 0/20 11 Dec; ChatGPT UNTESTED),"No change."
+2026-12-20,v2-recheck,SEO,32,100,live,data/seo/2026-12-20.md (event planner lahore 10.8; event planner in lahore 11.3); data/weekly/2026-12-20.md,"S2 10.8 still band <=20 (4). Other components carried to the 31 Dec 28-day reading. No change."
+2026-12-20,v2-recheck,GEO,23,100,live,sprint-2/6-ai-visibility-tracker.csv (Claude 0/20 18 Dec; ChatGPT UNTESTED),"No change."

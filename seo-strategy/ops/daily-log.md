@@ -885,3 +885,24 @@ Fired by the one-shot scheduled task "Baraka Events — scheduled E2E test" at 1
 - **Execution:** nothing `ready` (B14 about 23 Dec; six items in `measure` until 31 Dec; the rest owner-blocked).
 - **Blockers:** O28 (catering indexing), O25, O4, O23, O2, O7, O11, O26, O13; draft PRs #108, #120, #130 and #132 await the owner.
 - **Next:** Sun 20 Dec weekly report.
+
+## 2026-12-20 (Sun) — weekly review (scheduled run)
+
+- **Task:** Sunday weekly review. Docs branch at start: `cf70182`. Main unchanged (`3575fc5`). Draft PRs #108, #120, #130 and #132 are open; #132 is all green.
+- **Collectors: OK** (seo, keywords, site-audit with the external-link check, analytics, competitors, aeo, weekly; 0 failures).
+  - **Search Console** `seo-report/2026-12-19`: 36 clicks, 3,713 impressions, position 19.1.
+  - "event planner lahore" 10.8, "event planner in lahore" 11.3; "event management companies in lahore" 12.8.
+  - **GA4** (`raw-2026-12-20.json`): 103 human sessions, 22 WhatsApp clicks, 8 form starts. `generate_lead` still 28 (0 new on 19 Dec). **Paid Search 0 sessions** in the window (8 yesterday).
+  - **Competitors:** the pack's "a2z 569 new pages" is a sitemap artefact (the 15 Dec fetch got 505 of about 1,070 URLs). Against 13 Dec (1,071 URLs) there are **3 real new portfolio posts** and no new service pages. Other competitors: 0 new.
+  - **AEO:** 1 new question, "best venue for birthday party" (Search Console), already covered by the birthday guide's setting section.
+- **Google Ads check** (read-only `ga_run_gaql_tool`, customer 9407463054, prompted by Paid Search falling to 0):
+  - 3 campaigns. 2 are REMOVED.
+  - The only ENABLED campaign, "Baraka Events — Lead Generation — Search", has primary status **NOT_ELIGIBLE**, reason **AD_GROUPS_PAUSED**.
+  - It had **0 impressions in the last 30 days**.
+  - This is an owner decision; nothing was changed (advisor_write is never used).
+- **Weekly report:** `ops/weekly-reports/2026-12-20.md`, delivered with SendUserFile. Email: not sent (no Gmail tool).
+  - Scores unchanged (SEO 32, GEO 23; no band moved). Rows appended to `scoring/score-history.csv`.
+  - Top 3 priorities: O28 catering indexing; hold the event-planner pages until the 31 Dec reading; decide on Google Ads.
+- **Execution:** nothing `ready` (B14 about 23 Dec; six items in `measure` until 31 Dec). No website change.
+- **Blockers:** O28, O25, O4, O23, O2, O7, O11, O26, O13; Google Ads (paused ad groups); draft PRs #108, #120, #130 and #132.
+- **Next:** Mon 21 Dec SEO intelligence.
