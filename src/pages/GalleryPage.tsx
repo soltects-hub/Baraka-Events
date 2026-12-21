@@ -132,6 +132,9 @@ interface DrumPhoto {
   category: string;
   /** Optional responsive candidates (a 640w variant + the original). */
   srcSet?: string;
+  /** Intrinsic size, so each frame reserves its height before it loads. */
+  w: number;
+  h: number;
 }
 
 /** The grid's column widths, so the browser picks the right srcSet candidate. */
@@ -154,7 +157,16 @@ function GalleryGrid({ photos, onOpen }: { photos: DrumPhoto[]; onOpen: (i: numb
               srcSet={p.srcSet}
               sizes={p.srcSet ? PANEL_SIZES : undefined}
               alt={p.alt}
-              loading={i < 6 ? 'eager' : 'lazy'}
+              // Without intrinsic dimensions every not-yet-loaded frame is 0px
+              // tall, so all 74 sit "in view" and lazy loading fetched the
+              // whole archive up front on phones.
+              width={p.w}
+              height={p.h}
+              // CSS columns fill top-to-bottom, so items 1-5 sit below the
+              // fold in the first column; only the first frame is the likely
+              // LCP. The rest load lazily as they near the viewport.
+              loading={i === 0 ? 'eager' : 'lazy'}
+              fetchPriority={i === 0 ? 'high' : undefined}
               decoding="async"
               className="w-full transition-opacity duration-200 group-hover:opacity-90"
             />
@@ -175,7 +187,7 @@ function GalleryGrid({ photos, onOpen }: { photos: DrumPhoto[]; onOpen: (i: numb
 const HAS_VARIANT_MIN_WIDTH = 720;
 function toDrumPhoto(p: Photo): DrumPhoto & { tags: FilterTag[] } {
   const srcSet = p.w > HAS_VARIANT_MIN_WIDTH ? `${p.src.replace(/\.webp$/, '-640.webp')} 640w, ${p.src} ${p.w}w` : undefined;
-  return { src: p.src, alt: p.alt, category: p.category, tags: p.tags, srcSet };
+  return { src: p.src, alt: p.alt, category: p.category, tags: p.tags, srcSet, w: p.w, h: p.h };
 }
 const drumPhotos = photos.map(toDrumPhoto);
 
