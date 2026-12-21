@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence, animate, useMotionValue, useReducedMotion } from 'framer-motion';
 import RevealText from '../components/RevealText';
 import MagneticButton from '../components/MagneticButton';
@@ -131,6 +132,9 @@ interface DrumPhoto {
   category: string;
   /** Optional responsive candidates (a 640w variant + the original). */
   srcSet?: string;
+  /** Intrinsic size, so each frame reserves its height before it loads. */
+  w: number;
+  h: number;
 }
 
 /** The grid's column widths, so the browser picks the right srcSet candidate. */
@@ -153,7 +157,16 @@ function GalleryGrid({ photos, onOpen }: { photos: DrumPhoto[]; onOpen: (i: numb
               srcSet={p.srcSet}
               sizes={p.srcSet ? PANEL_SIZES : undefined}
               alt={p.alt}
-              loading={i < 6 ? 'eager' : 'lazy'}
+              // Without intrinsic dimensions every not-yet-loaded frame is 0px
+              // tall, so all 74 sit "in view" and lazy loading fetched the
+              // whole archive up front on phones.
+              width={p.w}
+              height={p.h}
+              // CSS columns fill top-to-bottom, so items 1-5 sit below the
+              // fold in the first column; only the first frame is the likely
+              // LCP. The rest load lazily as they near the viewport.
+              loading={i === 0 ? 'eager' : 'lazy'}
+              fetchPriority={i === 0 ? 'high' : undefined}
               decoding="async"
               className="w-full transition-opacity duration-200 group-hover:opacity-90"
             />
@@ -174,7 +187,7 @@ function GalleryGrid({ photos, onOpen }: { photos: DrumPhoto[]; onOpen: (i: numb
 const HAS_VARIANT_MIN_WIDTH = 720;
 function toDrumPhoto(p: Photo): DrumPhoto & { tags: FilterTag[] } {
   const srcSet = p.w > HAS_VARIANT_MIN_WIDTH ? `${p.src.replace(/\.webp$/, '-640.webp')} 640w, ${p.src} ${p.w}w` : undefined;
-  return { src: p.src, alt: p.alt, category: p.category, tags: p.tags, srcSet };
+  return { src: p.src, alt: p.alt, category: p.category, tags: p.tags, srcSet, w: p.w, h: p.h };
 }
 const drumPhotos = photos.map(toDrumPhoto);
 
@@ -192,6 +205,27 @@ interface LightboxPhoto {
 
 function Lightbox({ items, index, onClose, onNav }: { items: LightboxPhoto[]; index: number; onClose: () => void; onNav: (i: number) => void }) {
   const photo = items[index];
+  const dialog = useRef<HTMLDivElement>(null);
+  const closeBtn = useRef<HTMLButtonElement>(null);
+
+  // Move focus into the viewer on open and hand it back to the photo that
+  // opened it on close, so keyboard and screen-reader users stay oriented.
+  useEffect(() => {
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    closeBtn.current?.focus({ preventScroll: true });
+    return () => {
+      window.requestAnimationFrame(() => opener?.focus({ preventScroll: true }));
+    };
+  }, []);
+
+  // Everything behind the viewer is inert while it is open, so Tab only
+  // moves between its own controls (same containment as the reel player).
+  useEffect(() => {
+    const self = dialog.current;
+    const others = Array.from(document.body.children).filter((el) => el !== self && !el.hasAttribute('inert'));
+    others.forEach((el) => el.setAttribute('inert', ''));
+    return () => others.forEach((el) => el.removeAttribute('inert'));
+  }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -203,8 +237,12 @@ function Lightbox({ items, index, onClose, onNav }: { items: LightboxPhoto[]; in
     return () => window.removeEventListener('keydown', onKey);
   }, [index, items.length, onClose, onNav]);
 
-  return (
+  return createPortal(
     <motion.div
+      ref={dialog}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Photo viewer"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -240,6 +278,7 @@ function Lightbox({ items, index, onClose, onNav }: { items: LightboxPhoto[]; in
         &#10095;
       </button>
       <button
+        ref={closeBtn}
         onClick={onClose}
         aria-label="Close"
         className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center border border-champagne/20 bg-ink/75 text-cream md:right-6 md:top-6"
@@ -249,7 +288,8 @@ function Lightbox({ items, index, onClose, onNav }: { items: LightboxPhoto[]; in
       <div className="absolute bottom-6 left-1/2 -translate-x-1/2 text-[11px] uppercase tracking-[0.25em] text-mist-dim">
         {String(index + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}
       </div>
-    </motion.div>
+    </motion.div>,
+    document.body
   );
 }
 
@@ -454,7 +494,18 @@ export default function GalleryPage() {
         style={{ opacity: stageOpacity }}
         className="relative mx-auto mt-10 max-w-[1400px] px-6 md:mt-14 md:px-10"
       >
-        <GalleryGrid photos={displayedPhotos} onOpen={setLightboxIndex} />
+        {displayedPhotos.length > 0 ? (
+          <GalleryGrid photos={displayedPhotos} onOpen={setLightboxIndex} />
+        ) : (
+          // Nikkah and Engagement have no photographs tagged yet (see the
+          // note above `photos`). Say so plainly instead of showing a blank stage.
+          <div role="status" className="mx-auto max-w-xl py-16 text-center">
+            <p className="text-lg text-coal">No {displayed} photographs are in the published archive yet.</p>
+            <button type="button" onClick={() => selectFilter('Weddings')} className="text-link mt-4 text-sm font-semibold uppercase tracking-[0.14em] text-coal">
+              See all wedding photographs
+            </button>
+          </div>
+        )}
       </motion.section>
 
       <AnimatePresence>
