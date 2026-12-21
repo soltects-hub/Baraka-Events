@@ -906,3 +906,45 @@ Fired by the one-shot scheduled task "Baraka Events — scheduled E2E test" at 1
 - **Execution:** nothing `ready` (B14 about 23 Dec; six items in `measure` until 31 Dec). No website change.
 - **Blockers:** O28, O25, O4, O23, O2, O7, O11, O26, O13; Google Ads (paused ad groups); draft PRs #108, #120, #130 and #132.
 - **Next:** Mon 21 Dec SEO intelligence.
+
+## 2026-12-21 (Mon) — SEO intelligence (scheduled run)
+
+- **Task:** Monday SEO-intelligence mission, then EXECUTION. Docs branch at start: `083d1fa`. Main unchanged (`3575fc5`). Draft PRs #108, #120, #130 and #132 are still open.
+- **Collectors: OK** (seo, keywords, site-audit, analytics).
+  - Search Console uses `seo-report/2026-12-20` (window 20 Nov–17 Dec). The three numeric `seo-report/325…` branches are stale August runs; the collector correctly ignores them.
+  - **GA4** (`raw-2026-12-21.json`):
+    - 98 human sessions, 22 WhatsApp clicks, 8 form starts.
+    - `generate_lead` still 28 (0 new on 20 Dec).
+    - Direct fell from 2,496 to 439 as the mid-November bot spike left the window.
+    - Paid Search is still absent: the Google Ads ad groups are paused (20 Dec check).
+- **Week-over-week movement** (`data/seo/2026-12-21.md`, vs `seo-report/2026-12-13`):
+  - Totals: 36 clicks (36 a week ago), 3,690 impressions, position 19.1 (19.5).
+  - **Event-management group improving:**
+    - "event management companies in lahore" 20.0 → 12.5 (35 impressions).
+    - "event management company in lahore" 37.1 → 28.7.
+    - "best event management company in lahore" 24.9 → 16.8.
+    - "event management company lahore" 15.1 → 13.0.
+  - **Event-planner group slipping:**
+    - "event planner in lahore" 9.3 → 12.1 (39 impressions).
+    - "best event planner in lahore" 12.6 → 16.0.
+    - "event planners in lahore" 12.8 → 14.7.
+    - "event planner lahore" flat at 10.8 (114 impressions).
+  - **When the slip started:** across the daily snapshots, the decline began in the 15 Dec window ("best": 12.6 → 15.0) and the 16–17 Dec windows ("in lahore": 9.2 → 9.9 → 11.4).
+  - **Cause:** not the homepage title, which is unchanged since 30 Nov ("Event Planner in Lahore for Luxury Weddings"). These are rolling 28-day averages, so the daily cause can't be isolated. No edit before the 31 Dec 28-day reading.
+- **Opportunities** (positions 4–20, 10+ impressions; 20 found): the event-planner group above.
+  - "luxury event planners in lahore" 13.6 and "book event planning company in lahore" 17.7.
+  - "best seminar planner in lahore" 18.2: already covered by the #106 seminar FAQ.
+  - "book corporate event planner in lahore" 19.0.
+  - CTR gaps are brand or off-target only ("event management" 4.6 generic, "baraka events & decor", "al baraka events").
+- **Problems:**
+  - **Pages with falling clicks:** none. `/` went 29 → 28 clicks; every other page is flat or up.
+  - **Indexing:** only `/services/catering-services` ("Discovered – currently not indexed", day 18; O28).
+  - **Cannibalisation:** 10 queries. The commercial ones are unchanged: event-management company `/` 16.8 vs the service page 36.7; "wedding organizer" `/` 27.7 vs the service page 66.8.
+- **This week's priorities:**
+  1. O28 catering indexing (owner).
+  2. Hold the released pages until the 31 Dec reading, then decide the B1 step for the event-planner and wedding service pages.
+  3. B14 backlink scan around 23 Dec.
+  4. Owner decisions: Google Ads ad groups; draft PRs #130 and #132 (both add catering links that would help O28).
+- **Execution:** nothing `ready` (B14 due about 23 Dec; six items in `measure`). No website change.
+- **Blockers:** O28, O25, O4, O23, O2, O7, O11, O26, O13; Google Ads paused; draft PRs #108, #120, #130 and #132.
+- **Next:** Tue 22 Dec competitors.

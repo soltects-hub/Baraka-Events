@@ -1,6 +1,6 @@
 # Task board
 
-Updated: 20 Dec 2026. Status: ✅ done · 🔄 in progress · ⏳ waiting on owner · 🟠 blocked · 📋 ready for approval
+Updated: 21 Dec 2026. Status: ✅ done · 🔄 in progress · ⏳ waiting on owner · 🟠 blocked · 📋 ready for approval
 
 ## Waiting on the owner
 
@@ -74,4 +74,5 @@ Updated: 20 Dec 2026. Status: ✅ done · 🔄 in progress · ⏳ waiting on own
 - ✅ Fri 18 Dec (LLMO): Claude 0/20 (unchanged since 24 Nov); ChatGPT UNTESTED (Cloudflare). "event planner in lahore" 9.9 → 11.4 (watch until 31 Dec).
 - ✅ Sat 19 Dec (content): one FAQ added to the birthday guide on `seo/content-2026-12-19` (**draft PR #132**). It answers the "party planner price/packages/rates in lahore" searches (positions 14.5–15.3) using only published, owner-confirmed facts (O10 menu range, 200-guest minimum) and links the unindexed catering page. No overlap with draft PR #130 (another session, 17 Dec), which touches a different post.
 - ✅ Sun 20 Dec: weekly report `ops/weekly-reports/2026-12-20.md` (scores unchanged: SEO 32, GEO 23). **Google Ads: the only enabled campaign is Not eligible (ad groups paused), 0 impressions in 30 days. Owner decision.** a2z "569 new pages" is a sitemap artefact (3 real new portfolio posts).
-- Next: Mon 21 Dec SEO; B14 scan about 23 Dec; 28-day reading 31 Dec.
+- ✅ Mon 21 Dec (SEO): event-management queries improving (companies 20.0 → 12.5), event-planner group slipping ("event planner in lahore" 9.3 → 12.1, "best" 12.6 → 16.0) with the homepage title unchanged. No page with falling clicks; only the catering page is unindexed (O28). Hold edits until 31 Dec.
+- Next: Tue 22 Dec competitors; B14 scan about 23 Dec; 28-day reading 31 Dec.
