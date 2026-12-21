@@ -934,6 +934,11 @@ html:not(.js) .ticker__vis { display: none; }
 .page-hero__grid { display: grid; gap: var(--space-lg) var(--gutter); align-items: end; }
 @media (min-width: 64rem) { .page-hero__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); } .page-hero__copy { grid-column: 1 / span 7; } .page-hero__side { grid-column: 9 / -1; } .page-hero--split .page-hero__side { grid-column: 8 / -1; } }
 .page-hero__copy { display: grid; gap: var(--space-md); justify-items: start; }
+/* Grid items default to min-width:auto, so one wide unbreakable child (the
+   gallery's nowrap filter row on phones) widened the whole hero track past the
+   viewport and the hero's overflow:clip cut off the lede and later filters.
+   Let the tracks shrink to the viewport; the filter row then scrolls itself. */
+.page-hero__grid > *, .page-hero__copy > *, .page-hero__extra > * { min-width: 0; }
 .page-hero__title { margin: 0; font-size: clamp(2.5rem, 1.4rem + 3.6vw, 5.5rem); line-height: .95; max-width: 18ch; text-wrap: balance; }
 .page-hero__lede { font-size: 1.125rem; line-height: 1.4; color: var(--ink-soft); max-width: 38rem; margin: 0; text-wrap: pretty; }
 .icon-tile { display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 1.125rem; background: var(--brand-accent); color: var(--brand-on-accent); }
