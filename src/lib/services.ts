@@ -386,7 +386,7 @@ export const services: Service[] = [
     title: 'Walima Reception Planning in Lahore',
     heading: 'Walima Planner in Lahore',
     ctaSubject: 'walima',
-    seoTitle: 'Walima Planner & Reception Planning Lahore | Baraka Events',
+    seoTitle: 'Walima Planner & Stage Decoration in Lahore | Baraka Events',
     seoDescription:
       'Walima planner in Lahore for formal stage and floral design, in-house catering and guest flow for the wedding week’s largest, most photographed function.',
     image: '/media/gallery/wedding-30.webp',
@@ -469,9 +469,9 @@ export const services: Service[] = [
     title: 'Birthday Party Planning in Lahore',
     heading: 'Birthday Event Planner in Lahore',
     ctaSubject: 'birthday',
-    seoTitle: 'Birthday Event Planner in Lahore | Baraka Events',
+    seoTitle: 'Birthday Party Planner & Decoration in Lahore | Baraka Events',
     seoDescription:
-      'Birthday event planner in Lahore, from themed children’s parties to milestone adult birthdays, with decor, entertainment and catering handled as one plan.',
+      'Birthday party planner and decoration in Lahore: themed children’s parties and milestone adult birthdays, with decor, entertainment and catering as one plan.',
     image: '/media/portfolio-3.webp',
     imageAlt: 'Family seated on cushioned sofas around a low table of tea and lanterns on a rooftop at dusk, with a mosque beyond',
     intro:

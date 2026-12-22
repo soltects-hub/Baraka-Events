@@ -833,7 +833,6 @@ html:not(.js) .ticker__vis { display: none; }
 .cfield__select::after { content: ""; position: absolute; right: 1.125rem; top: 50%; width: .5rem; height: .5rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; translate: 0 -75%; rotate: 45deg; pointer-events: none; }
 .cservice { border: 0; display: grid; gap: .625rem; margin: 0; padding: 0; min-width: 0; }
 .cservice__legend { font-size: .875rem; color: var(--ink-soft); padding: 0; margin-bottom: .625rem; }
-.cservice__hint { opacity: .8; }
 .cservice__grid { display: grid; gap: .5rem; }
 @media (min-width: 40rem) { .cservice__grid { grid-template-columns: repeat(3, 1fr); } }
 .cservice__card {

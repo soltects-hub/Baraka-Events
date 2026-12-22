@@ -9,7 +9,7 @@ import {
   type FoodPackage,
 } from '../lib/foodMenu';
 import { whatsAppUrl } from '../lib/whatsapp';
-import { Btn, Eyebrow, Lines } from './ui';
+import { Btn, Eyebrow, Lines, SmartLink } from './ui';
 
 const MINIMUM_GUESTS = foodPackages[0].minimumGuests;
 const COUNT = foodPackages.length;
@@ -159,6 +159,7 @@ export default function FoodMenus() {
           <p className="section__aside">
             Eight set packages from our own kitchen, Menu 1 to Menu 8, each priced per person for a minimum of {MINIMUM_GUESTS} guests:
             {' '}{formatRs(lowestPrice)} to {formatRs(highestPrice)}. Planning is quoted on its own line.
+            {' '}See how our <SmartLink to="/services/catering-services" className="text-link">catering services in Lahore</SmartLink> work.
           </p>
         </div>
 
@@ -264,7 +265,7 @@ export default function FoodMenus() {
               `Assalam-o-Alaikum, I found Baraka Events through your website and would like to know more about Menu ${pkg.number} (${price}/person, minimum ${pkg.minimumGuests} guests).`
             );
             return (
-              <article
+              <div
                 key={pkg.number}
                 id={`menu-panel-${pkg.number}`}
                 role="tabpanel"
@@ -285,7 +286,7 @@ export default function FoodMenus() {
                   <span data-menu-min className="soft">Minimum guests: <span style={{ color: 'var(--ink)' }}>{pkg.minimumGuests}</span></span>
                   <Btn href={enquiry} compact extra={{ 'data-lead-placement': 'menu' }}>Ask about Menu {pkg.number}</Btn>
                 </footer>
-              </article>
+              </div>
             );
           })}
         </div>
