@@ -948,3 +948,31 @@ Fired by the one-shot scheduled task "Baraka Events — scheduled E2E test" at 1
 - **Execution:** nothing `ready` (B14 due about 23 Dec; six items in `measure`). No website change.
 - **Blockers:** O28, O25, O4, O23, O2, O7, O11, O26, O13; Google Ads paused; draft PRs #108, #120, #130 and #132.
 - **Next:** Tue 22 Dec competitors.
+
+## 2026-12-22 (Tue) — competitors (scheduled run)
+
+- **Task:** Tuesday competitor mission, then EXECUTION. Docs branch at start: `3cc60e6`. Main unchanged (`3575fc5`). New draft PR #136 (`fix/gallery-a11y-2026-12-21`, another session: GalleryPage + system.css; design and accessibility, outside this routine's scope). Draft PRs #108, #120, #130 and #132 are still open.
+- **Collectors: OK** (seo, keywords, site-audit, analytics, competitors).
+  - **Search Console** `seo-report/2026-12-21`: 34 clicks, 3,660 impressions, position 19.0.
+    - "event planner lahore" **9.9** (115 impressions): back in the top 10.
+    - "event planner in lahore" 11.1 (12.1 yesterday). "best event planner in lahore" 16.0.
+  - **Keyword tracker:** 5/38 in the top 10 (4 yesterday); 12 ranked by the wrong page. Catering page still not indexed (O28).
+  - **Site audit:** 54 pages, 0 issues; bare domain 503.
+  - **GA4** (`raw-2026-12-22.json`):
+    - 94 human sessions, 21 WhatsApp clicks.
+    - **form_start 8 → 9:** one new Direct form start on 21 Dec with no `generate_lead`. The form has no delivery endpoint (O25), so this visitor's enquiry may have been lost.
+    - `generate_lead` still 28. Paid Search still absent.
+- **Competitors (measured):** `data/competitors/2026-12-22.md`.
+  - Every sitemap fetched in full: Tulips 441, a2z 1,074, Peony 52, HJ 1, Black Tie none.
+  - **0 new and 0 removed pages since 20 Dec.** Homepage titles unchanged.
+  - Web search for new media and directory mentions (Lahore event-management lists 2026): no new competitor coverage.
+    - Only the directories already known: Clutch PK (list updated 14 Jul 2026; BEHEN BHAI, Gathering By FS, Torch Media, iDotCool), Sortlist, TechBehemoths, The Manifest, and the older Tribune and Brandsynario features.
+    - Nothing actionable that isn't already on the outreach list.
+  - Public review counts: not fetched (the directories block automated fetches; not retried).
+- **Gap Baraka can realistically win:** still catering. "catering services lahore" gets 1,000 searches a month, Baraka has published per-person menus, and none of the five competitors has a dedicated priced catering page. Blocked only on indexing (O28). PRs #130 and #132 both add internal links to the catering page.
+- **Execution:** nothing `ready` (B14 due about 23 Dec, tomorrow with AEO; six items in `measure` until 31 Dec). No website change.
+- **Blockers:**
+  - O28, O25 (a form start was likely lost on 21 Dec), O4, O23, O2, O7, O11, O26, O13.
+  - Google Ads ad groups paused.
+  - Draft PRs #108, #120, #130, #132 and #136.
+- **Next:** Wed 23 Dec AEO + B14 scan 5.
