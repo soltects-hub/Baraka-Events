@@ -976,3 +976,26 @@ Fired by the one-shot scheduled task "Baraka Events — scheduled E2E test" at 1
   - Google Ads ad groups paused.
   - Draft PRs #108, #120, #130, #132 and #136.
 - **Next:** Wed 23 Dec AEO + B14 scan 5.
+
+## 2026-12-23 (Wed) — AEO + B14 scan 5 (scheduled run)
+
+- **Task:** Wednesday AEO mission, then EXECUTION (B14 weekly scan). Docs branch at start: `03df842`. Main unchanged (`3575fc5`). Draft PRs #108, #120, #130, #132 and #136 are still open.
+- **Collectors: OK** (seo, keywords, site-audit, analytics, aeo).
+  - **Search Console** `seo-report/2026-12-22`: 31 clicks (34 yesterday), 3,660 impressions, position 19.0. Keyword tracker: 4/38 in the top 10; 12 ranked by the wrong page. Catering page still not indexed (O28).
+  - **Site audit:** 54 pages, 0 issues; bare domain 503.
+  - **GA4** (`raw-2026-12-23.json`): **`generate_lead` 28 → 29, a new Organic Search lead event on 22 Dec**, with Organic Search WhatsApp clicks 4 → 5. That makes it a probable real WhatsApp lead from Google, the first since 16 Dec.
+    - **Probable real lead events since 2 Dec: 9** (Organic Search 4, Direct 3, AI Assistant 2). All unconfirmed.
+    - 96 human sessions, 22 WhatsApp clicks, 9 form starts. Paid Search still absent.
+- **AEO (measured):** `data/aeo/2026-12-23.md`. 142 real questions (68 autocomplete, 78 Search Console); 42 unanswered; **8 new**:
+  - "what is nikkah ceremony in islam", "what religion is a nikkah ceremony", "what is a nikkah wedding ceremony" (autocomplete, 0 impressions). These ask for religious definitions. The nikkah page already covers planning (setting, timing, small nikkah, cost). A religious explanation is off Baraka's commercial intent and has no owner-confirmed facts, so it's skipped.
+  - "best gift for nikah ceremony": off-target. "best event management company in ahmedabad": off-market.
+  - "best caterers in lahore" (SC: `/` at 21.5, 2 impressions): the answer is the unindexed catering page (O28).
+  - "best party planner" (`/` at 1.0, 1 impression) and "best venues for a wedding" (venues article at 15, 1 impression): already covered.
+  - **Decision: 0 actionable questions, so no `seo/aeo-2026-12-23` branch.**
+- **Execution: B14 scan 5.**
+  - Web search for unlinked "Baraka Events" Lahore mentions, and for lists naming two or more competitors.
+  - **0 unlinked mentions** (OLX, allevents and Cvent noise only).
+  - **0 new prospects:** Wezoree is already in `sprint-2/1-directory-listings.md`; Krowdbase is an SEO-agency list, not relevant; d7leadfinder is already "do not list".
+  - Backlog B14 updated; next scan around 30 Dec.
+- **Blockers:** O28, O25, O4, O23, O2, O7, O11, O26, O13; Google Ads ad groups paused; draft PRs #108, #120, #130, #132 and #136.
+- **Next:** Thu 24 Dec GEO.

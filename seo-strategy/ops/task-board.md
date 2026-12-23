@@ -1,6 +1,6 @@
 # Task board
 
-Updated: 22 Dec 2026. Status: ✅ done · 🔄 in progress · ⏳ waiting on owner · 🟠 blocked · 📋 ready for approval
+Updated: 23 Dec 2026. Status: ✅ done · 🔄 in progress · ⏳ waiting on owner · 🟠 blocked · 📋 ready for approval
 
 ## Waiting on the owner
 
@@ -76,4 +76,5 @@ Updated: 22 Dec 2026. Status: ✅ done · 🔄 in progress · ⏳ waiting on own
 - ✅ Sun 20 Dec: weekly report `ops/weekly-reports/2026-12-20.md` (scores unchanged: SEO 32, GEO 23). **Google Ads: the only enabled campaign is Not eligible (ad groups paused), 0 impressions in 30 days. Owner decision.** a2z "569 new pages" is a sitemap artefact (3 real new portfolio posts).
 - ✅ Mon 21 Dec (SEO): event-management queries improving (companies 20.0 → 12.5), event-planner group slipping ("event planner in lahore" 9.3 → 12.1, "best" 12.6 → 16.0) with the homepage title unchanged. No page with falling clicks; only the catering page is unindexed (O28). Hold edits until 31 Dec.
 - ✅ Tue 22 Dec (competitors): 0 new pages across all 5 (full sitemaps); no new media. Gap still catering (O28). "event planner lahore" back in the top 10 (9.9). One form start on 21 Dec without a lead event (O25).
-- Next: Wed 23 Dec AEO + B14 scan 5; 28-day reading 31 Dec.
+- ✅ Wed 23 Dec (AEO): 8 new questions, 0 actionable (nikkah definitions with no impressions; the rest covered, off-market or waiting on O28); no branch. B14 scan 5: 0 mentions, 0 prospects. **New probable lead from Google search on 22 Dec** (9 since 2 Dec).
+- Next: Thu 24 Dec GEO; 28-day reading 31 Dec.

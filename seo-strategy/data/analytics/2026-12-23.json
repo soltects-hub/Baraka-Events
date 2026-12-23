@@ -1,0 +1,144 @@
+{
+  "generatedAt": "2026-12-23T03:59:02.097Z",
+  "ga4Source": "raw-2026-12-23.json",
+  "keywordSource": "2026-12-01.json",
+  "seoSource": "2026-12-23.json",
+  "dateRange": "28daysAgo..yesterday",
+  "humanSessions": 96,
+  "allSessions": 546,
+  "botShare": 0.824,
+  "leads": {
+    "whatsappClicks": 22,
+    "mapsClicks": 0,
+    "formStarts": 9,
+    "whatsappPerHumanSession": 0.229,
+    "whatsappByChannel": [
+      {
+        "channel": "Direct",
+        "clicks": 13
+      },
+      {
+        "channel": "Organic Search",
+        "clicks": 5
+      },
+      {
+        "channel": "AI Assistant",
+        "clicks": 3
+      },
+      {
+        "channel": "Organic Social",
+        "clicks": 1
+      }
+    ]
+  },
+  "channels": [
+    {
+      "channel": "Direct",
+      "sessions": 449,
+      "engagedSessions": 449,
+      "users": 414
+    },
+    {
+      "channel": "Organic Search",
+      "sessions": 53,
+      "engagedSessions": 53,
+      "users": 33
+    },
+    {
+      "channel": "AI Assistant",
+      "sessions": 20,
+      "engagedSessions": 20,
+      "users": 17
+    },
+    {
+      "channel": "Organic Social",
+      "sessions": 18,
+      "engagedSessions": 18,
+      "users": 18
+    },
+    {
+      "channel": "Referral",
+      "sessions": 5,
+      "engagedSessions": 5,
+      "users": 3
+    },
+    {
+      "channel": "Unassigned",
+      "sessions": 1,
+      "engagedSessions": 0,
+      "users": 1
+    }
+  ],
+  "demand": [
+    {
+      "keyword": "catering services lahore",
+      "searches": 1000,
+      "impressions": 0,
+      "position": null,
+      "gap": "NOT VISIBLE"
+    },
+    {
+      "keyword": "event planner in lahore",
+      "searches": 880,
+      "impressions": 38,
+      "position": 10.421052631578947,
+      "gap": "page 2+"
+    },
+    {
+      "keyword": "wedding planner in lahore",
+      "searches": 140,
+      "impressions": 6,
+      "position": 30.833333333333332,
+      "gap": "page 2+"
+    },
+    {
+      "keyword": "event management company in lahore",
+      "searches": 140,
+      "impressions": 23,
+      "position": 28.73913043478261,
+      "gap": "page 2+"
+    },
+    {
+      "keyword": "best event planner in lahore",
+      "searches": 110,
+      "impressions": 45,
+      "position": 16.28888888888889,
+      "gap": "page 2+"
+    },
+    {
+      "keyword": "birthday event planner lahore",
+      "searches": 50,
+      "impressions": 0,
+      "position": null,
+      "gap": ""
+    },
+    {
+      "keyword": "wedding decorators in lahore",
+      "searches": 40,
+      "impressions": 0,
+      "position": null,
+      "gap": ""
+    },
+    {
+      "keyword": "event planners lahore",
+      "searches": 30,
+      "impressions": null,
+      "position": null,
+      "gap": ""
+    },
+    {
+      "keyword": "corporate event planner lahore",
+      "searches": 0,
+      "impressions": 0,
+      "position": null,
+      "gap": ""
+    },
+    {
+      "keyword": "mehndi decoration lahore",
+      "searches": 0,
+      "impressions": null,
+      "position": null,
+      "gap": ""
+    }
+  ]
+}
