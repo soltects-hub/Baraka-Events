@@ -999,3 +999,18 @@ Fired by the one-shot scheduled task "Baraka Events — scheduled E2E test" at 1
   - Backlog B14 updated; next scan around 30 Dec.
 - **Blockers:** O28, O25, O4, O23, O2, O7, O11, O26, O13; Google Ads ad groups paused; draft PRs #108, #120, #130, #132 and #136.
 - **Next:** Thu 24 Dec GEO.
+
+## 2026-12-24 (Thu) — GEO, rotation 2 begins (scheduled run)
+
+- **Task:** Thursday GEO mission, then EXECUTION. Docs branch at start: `dc440cb`. Main unchanged (`3575fc5`). Draft PRs #108, #120, #130, #132 and #136 are still open.
+- **Collectors: OK** (seo, keywords, site-audit, analytics).
+  - **Search Console** `seo-report/2026-12-23`: 32 clicks, 3,574 impressions, **average position 18.1, the best reading so far** (19.0 yesterday; baseline 19.2). 8 cannibalised queries (was 10). Keyword tracker: 4/38 in the top 10. Catering page still not indexed (O28).
+  - **GA4** (`raw-2026-12-24.json`): 93 human sessions, 22 WhatsApp clicks, 9 form starts. `generate_lead` 29 (0 new on 23 Dec). Paid Search still absent.
+- **GEO (measured):** `sprint-2/evidence/geo-2026-12-24-claude-citations.md`. Rotation 2 starts with the 26 Nov set (Q01, Q03, Q06, Q12, Q20) plus the brand query.
+  - **Baraka in 0 of 5** (unchanged). The brand query still returns no Baraka page.
+  - **New:** Anayat Events & Catering leads Q20 ("in-house catering") and appears in Q03 and Q06, all through one Carats & Cake vendor profile (in-house kitchen, 5.0 Google rating).
+  - Q12 pricing still finds no planner price source; Baraka's cost guide was not returned.
+- **Authority:** the Carats & Cake profile was checked (HTTP 200, a Lahore vendor). Added to `sprint-2/3-authority-outreach.md` as a verified page with an unconfirmed listing route ("Submit a Wedding" only). Owner check; nothing sent.
+- **Execution:** nothing `ready` (B14 next about 30 Dec; six items in `measure` until 31 Dec). No website change.
+- **Blockers:** O28 (the catering page is again the gap: a competitor now owns the AI "in-house catering" answer), O25, O4, O23, O2, O7, O11, O26, O13; Google Ads ad groups paused; draft PRs #108, #120, #130, #132 and #136.
+- **Next:** Fri 25 Dec LLMO.
