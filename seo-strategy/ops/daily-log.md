@@ -1014,3 +1014,28 @@ Fired by the one-shot scheduled task "Baraka Events — scheduled E2E test" at 1
 - **Execution:** nothing `ready` (B14 next about 30 Dec; six items in `measure` until 31 Dec). No website change.
 - **Blockers:** O28 (the catering page is again the gap: a competitor now owns the AI "in-house catering" answer), O25, O4, O23, O2, O7, O11, O26, O13; Google Ads ad groups paused; draft PRs #108, #120, #130, #132 and #136.
 - **Next:** Fri 25 Dec LLMO.
+
+## 2026-12-25 (Fri) — LLMO tests (scheduled run)
+
+- **Task:** Friday LLMO mission, then EXECUTION. Docs branch at start: `c6f6be5`. Main unchanged (`3575fc5`). Draft PRs #108, #120, #130, #132 and #136 are still open.
+- **Collectors: OK** (seo, keywords, site-audit, analytics).
+  - **Search Console** `seo-report/2026-12-24` (window 24 Nov–21 Dec, now almost all post-release):
+    - **Average position 16.4** (a week ago 19.1; baseline 19.2), the best reading so far.
+    - 32 clicks (39 a week ago), 3,445 impressions. 7 cannibalised queries.
+  - **Keyword tracker: 7/38 in the top 10** (4 yesterday):
+    - "event planner in lahore" **9.0** (880/mo; was 11.4 a week ago).
+    - "event management companies in lahore" **9.1** (baseline 22.9).
+    - "best event management company in lahore" **9.0** (baseline 29.8).
+    - "best event planners in lahore" 6.4, "wedding planner lahore" 7.7, "lahore event planner" 3.5.
+    - 11 ranked by the wrong page (12). The event-management wins are still ranked by `/`, not the service page.
+    - "event planner lahore" 10.6 (116 impressions); "best event planner in lahore" 15.8.
+  - **Site audit:** 54 pages, 0 issues; bare domain 503. Catering page still not indexed (O28).
+  - **GA4** (`raw-2026-12-25.json`): 93 human sessions; WhatsApp clicks 22 → 19 as late-November clicks left the window. `generate_lead` 29 (0 new on 24 Dec). Paid Search still absent.
+- **LLMO (measured):** `sprint-2/evidence/ai-2026-12-25-claude-web-search.md`; tracker +21 rows.
+  - **Claude: Baraka in 0 of 20**, unchanged in all six runs since 24 Nov.
+  - **ChatGPT: UNTESTED** (Cloudflare, one attempt, not bypassed).
+  - **Change since 18 Dec:** Anayat Events & Catering now appears in 4 answers (Q06, Q10, Q14, Q20) and leads Q20, all through its Carats & Cake profile (see the 24 Dec GEO entry).
+  - New names: Sana Bhatti Ayra (Q02); Creative Flow, The Garden Spice and Divine Concepts (Q04); Miracle Kreation (Q17); Grand Marquee Defence and Grace Fort (Q13).
+- **Execution:** nothing `ready` (B14 about 30 Dec; six items in `measure`; the 28-day reading is on 31 Dec). No website change.
+- **Blockers:** O28, O25, O4, O23, O2, O7, O11, O26, O13; Google Ads ad groups paused; draft PRs #108, #120, #130, #132 and #136.
+- **Next:** Sat 26 Dec content.
