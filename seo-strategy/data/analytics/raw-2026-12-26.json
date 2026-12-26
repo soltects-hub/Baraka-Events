@@ -1,0 +1,119 @@
+{
+  "source": "GA4 property 544826662 via AdvisorPPC advisor_read ga4_run_report_tool, fetched 2026-12-26T03:58Z (daily routine collectors)",
+  "dateRange": "28daysAgo..yesterday",
+  "channels": [
+    {
+      "channel": "Direct",
+      "sessions": 457,
+      "engagedSessions": 457,
+      "users": 422
+    },
+    {
+      "channel": "Organic Search",
+      "sessions": 54,
+      "engagedSessions": 54,
+      "users": 32
+    },
+    {
+      "channel": "AI Assistant",
+      "sessions": 21,
+      "engagedSessions": 21,
+      "users": 18
+    },
+    {
+      "channel": "Organic Social",
+      "sessions": 14,
+      "engagedSessions": 14,
+      "users": 14
+    },
+    {
+      "channel": "Referral",
+      "sessions": 4,
+      "engagedSessions": 4,
+      "users": 2
+    },
+    {
+      "channel": "Unassigned",
+      "sessions": 1,
+      "engagedSessions": 0,
+      "users": 1
+    }
+  ],
+  "outboundClicks": [
+    {
+      "domain": "wa.me",
+      "clicks": 19
+    },
+    {
+      "domain": "instagram.com",
+      "clicks": 3
+    },
+    {
+      "domain": "facebook.com",
+      "clicks": 2
+    }
+  ],
+  "whatsappClicksByChannel": [
+    {
+      "channel": "Direct",
+      "clicks": 12
+    },
+    {
+      "channel": "Organic Search",
+      "clicks": 4
+    },
+    {
+      "channel": "AI Assistant",
+      "clicks": 3
+    }
+  ],
+  "events": [
+    {
+      "event": "page_view",
+      "count": 1142
+    },
+    {
+      "event": "session_start",
+      "count": 552
+    },
+    {
+      "event": "first_visit",
+      "count": 475
+    },
+    {
+      "event": "user_engagement",
+      "count": 86
+    },
+    {
+      "event": "scroll",
+      "count": 70
+    },
+    {
+      "event": "generate_lead",
+      "count": 29
+    },
+    {
+      "event": "click",
+      "count": 24
+    },
+    {
+      "event": "form_start",
+      "count": 9
+    }
+  ],
+  "generateLeadByChannel": [
+    {
+      "channel": "Direct",
+      "count": 23
+    },
+    {
+      "channel": "Organic Search",
+      "count": 4
+    },
+    {
+      "channel": "AI Assistant",
+      "count": 2
+    }
+  ],
+  "notes": "generate_lead unchanged at 29 (0 new on 25 Dec). AI Assistant sessions 20 -> 21. Paid Search still absent. 'click' = 19+3+2."
+}

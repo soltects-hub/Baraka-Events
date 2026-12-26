@@ -1039,3 +1039,35 @@ Fired by the one-shot scheduled task "Baraka Events — scheduled E2E test" at 1
 - **Execution:** nothing `ready` (B14 about 30 Dec; six items in `measure`; the 28-day reading is on 31 Dec). No website change.
 - **Blockers:** O28, O25, O4, O23, O2, O7, O11, O26, O13; Google Ads ad groups paused; draft PRs #108, #120, #130, #132 and #136.
 - **Next:** Sat 26 Dec content.
+
+## 2026-12-26 (Sat) — content (measurement-only) (scheduled run)
+
+- **Task:** Saturday content mission, then EXECUTION. Docs branch at start: `48873ad`. Main unchanged (`3575fc5`). Draft PRs #108, #120, #130, #132 and #136 are still open.
+- **Collectors: OK** (seo, keywords, site-audit, analytics).
+  - **Search Console** `seo-report/2026-12-25` (window 25 Nov–22 Dec):
+    - **Average position 15.9** (a week ago 19.0; baseline 19.2).
+    - **Clicks 30** (a week ago 37) and impressions 3,382 (3,765). Positions are improving while volume falls. This is likely the late-December lull, but it isn't proven; watch it.
+  - **Keyword tracker: 9/38 in the top 10:**
+    - "event planner in lahore" 8.6.
+    - "event management companies in lahore" 5.2.
+    - "wedding event planner in lahore" 4.2.
+    - "event management lahore" 8.0.
+    - "best event management company in lahore" 9.0.
+    - "best event planners in lahore" 6.2.
+    - "wedding planner lahore" 7.7.
+    - "lahore event planner" 3.5.
+  - 12 ranked by the wrong page. "event planner lahore" 10.5 (114 impressions).
+  - **Site audit:** 54 pages, 0 issues; bare domain 503. Catering page still not indexed (O28).
+  - **GA4** (`raw-2026-12-26.json`): 93 human sessions, 19 WhatsApp clicks, 9 form starts. `generate_lead` 29 (0 new on 25 Dec). AI Assistant sessions 20 → 21. Paid Search still absent.
+- **Content decision: measurement-only, no `seo/content-2026-12-26` branch.**
+  - Page-1 opportunities checked against `pageQueries` (seo-report/2026-12-25).
+  - The strongest is the corporate cluster: about 45 impressions across "corporate event planner in lahore" and its best/book/hire/rates/organizer variants.
+    - Google sends these to `/` (15.7–20.5) or `/services/event-management` (11–17).
+    - `/services/corporate-events` ranks only 64–93.
+    - Its seoTitle reads "Corporate Event Management Company in Lahore" while the queries say "planner"; its H1 already says "Corporate Event Planner".
+  - That page is part of B1 (wrong-page keywords), which is in `measure` until the 31 Dec 28-day reading, and the backlog defers the title/link step to that reading. Editing it now would muddy the reading.
+  - Recorded instead as the first candidate for the B1 decision in `ops/execution-backlog.md`.
+  - Other opportunities: "barat event" 7.5 on the barat page (already top 10); "best exhibition planner in lahore" 19.1 (waits on O23, exhibitions unconfirmed).
+- **Execution:** nothing `ready` (B14 about 30 Dec). No website change.
+- **Blockers:** O28, O25, O4, O23, O2, O7, O11, O26, O13; Google Ads ad groups paused; draft PRs #108, #120, #130, #132 and #136.
+- **Next:** Sun 27 Dec weekly report.
