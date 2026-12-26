@@ -1,0 +1,4 @@
+before (main) desktop: 5 font files, 175 kB (stylesheets 1)
+before (main) mobile: 5 font files, 171 kB (stylesheets 1)
+after (fonts) desktop: 3 font files, 137 kB (stylesheets 1)
+after (fonts) mobile: 3 font files, 132 kB (stylesheets 1)

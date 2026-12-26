@@ -1,0 +1,137 @@
+{
+  "source": "GA4 property 544826662 via AdvisorPPC advisor_read ga4_run_report_tool, fetched 2026-12-14T03:59Z (daily routine collectors)",
+  "dateRange": "28daysAgo..yesterday",
+  "channels": [
+    {
+      "channel": "Direct",
+      "sessions": 4775,
+      "engagedSessions": 4775,
+      "users": 4722
+    },
+    {
+      "channel": "Organic Search",
+      "sessions": 60,
+      "engagedSessions": 60,
+      "users": 42
+    },
+    {
+      "channel": "Paid Search",
+      "sessions": 42,
+      "engagedSessions": 42,
+      "users": 40
+    },
+    {
+      "channel": "AI Assistant",
+      "sessions": 28,
+      "engagedSessions": 28,
+      "users": 20
+    },
+    {
+      "channel": "Unassigned",
+      "sessions": 19,
+      "engagedSessions": 0,
+      "users": 19
+    },
+    {
+      "channel": "Organic Social",
+      "sessions": 18,
+      "engagedSessions": 18,
+      "users": 18
+    },
+    {
+      "channel": "Referral",
+      "sessions": 11,
+      "engagedSessions": 11,
+      "users": 11
+    }
+  ],
+  "outboundClicks": [
+    {
+      "domain": "wa.me",
+      "clicks": 29
+    },
+    {
+      "domain": "instagram.com",
+      "clicks": 4
+    },
+    {
+      "domain": "facebook.com",
+      "clicks": 2
+    },
+    {
+      "domain": "linkedin.com",
+      "clicks": 2
+    }
+  ],
+  "whatsappClicksByChannel": [
+    {
+      "channel": "Direct",
+      "clicks": 11
+    },
+    {
+      "channel": "Paid Search",
+      "clicks": 9
+    },
+    {
+      "channel": "Organic Search",
+      "clicks": 5
+    },
+    {
+      "channel": "AI Assistant",
+      "clicks": 3
+    },
+    {
+      "channel": "Organic Social",
+      "clicks": 1
+    }
+  ],
+  "events": [
+    {
+      "event": "page_view",
+      "count": 12305
+    },
+    {
+      "event": "session_start",
+      "count": 4954
+    },
+    {
+      "event": "first_visit",
+      "count": 4822
+    },
+    {
+      "event": "user_engagement",
+      "count": 120
+    },
+    {
+      "event": "scroll",
+      "count": 98
+    },
+    {
+      "event": "click",
+      "count": 37
+    },
+    {
+      "event": "generate_lead",
+      "count": 25
+    },
+    {
+      "event": "form_start",
+      "count": 8
+    }
+  ],
+  "generateLeadByChannel": [
+    {
+      "channel": "Direct",
+      "count": 21
+    },
+    {
+      "channel": "Organic Search",
+      "count": 3
+    },
+    {
+      "channel": "AI Assistant",
+      "count": 1
+    }
+  ],
+  "notes": "generate_lead 24 -> 25 on 13 Dec: AI Assistant +1 (first lead event from an AI-assistant referral; no release that day) - probable real lead, unconfirmed. Direct sessions 6175 -> 4775 and Referral 20 -> 11: the 13 Nov bot/referral spike left the 28-day window (not a real drop). 'click' = 29+4+2+2."
+}

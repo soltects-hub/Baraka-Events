@@ -1,0 +1,210 @@
+{
+  "source": "Google Ads Keyword Planner historical metrics via AdvisorPPC ga_keyword_research_tool, customer 9407463054, location Pakistan (2586), English, fetched 2026-12-01T03:59Z",
+  "note": "Monthly refresh (first run of December). Same 10 keywords as 2026-11-26.json; searches unchanged. monthlySearches = last 12 months as returned (oldest first). Bid range in PKR; 0.0 means Google returned no bid.",
+  "keywords": [
+    {
+      "keyword": "catering services lahore",
+      "searches": 1000,
+      "competition": "LOW",
+      "cpcPKR": [
+        5.99,
+        28.95
+      ],
+      "monthlySearches": [
+        1300,
+        1300,
+        1300,
+        1000,
+        880,
+        1000,
+        720,
+        720,
+        720,
+        880,
+        1000,
+        1300
+      ]
+    },
+    {
+      "keyword": "event planner in lahore",
+      "searches": 880,
+      "competition": "LOW",
+      "cpcPKR": [
+        113.72,
+        202.72
+      ],
+      "monthlySearches": [
+        1000,
+        1000,
+        880,
+        880,
+        1000,
+        1000,
+        480,
+        720,
+        720,
+        1000,
+        1300,
+        1300
+      ]
+    },
+    {
+      "keyword": "wedding planner in lahore",
+      "searches": 140,
+      "competition": "LOW",
+      "cpcPKR": [
+        0.0,
+        0.0
+      ],
+      "monthlySearches": [
+        70,
+        90,
+        140,
+        90,
+        90,
+        90,
+        70,
+        110,
+        140,
+        210,
+        210,
+        210
+      ]
+    },
+    {
+      "keyword": "event management company in lahore",
+      "searches": 140,
+      "competition": "LOW",
+      "cpcPKR": [
+        0.0,
+        0.0
+      ],
+      "monthlySearches": [
+        170,
+        140,
+        140,
+        110,
+        110,
+        140,
+        110,
+        140,
+        170,
+        210,
+        170,
+        210
+      ]
+    },
+    {
+      "keyword": "best event planner in lahore",
+      "searches": 110,
+      "competition": "LOW",
+      "cpcPKR": [
+        153.91,
+        156.8
+      ],
+      "monthlySearches": [
+        70,
+        50,
+        90,
+        30,
+        50,
+        40,
+        30,
+        50,
+        70,
+        260,
+        320,
+        170
+      ]
+    },
+    {
+      "keyword": "birthday event planner lahore",
+      "searches": 50,
+      "competition": "LOW",
+      "cpcPKR": [
+        0.0,
+        0.0
+      ],
+      "monthlySearches": [
+        50,
+        70,
+        70,
+        30,
+        30,
+        70,
+        50,
+        40,
+        40,
+        70,
+        90,
+        50
+      ]
+    },
+    {
+      "keyword": "wedding decorators in lahore",
+      "searches": 40,
+      "competition": "LOW",
+      "cpcPKR": [
+        0.0,
+        0.0
+      ],
+      "monthlySearches": [
+        70,
+        70,
+        50,
+        30,
+        30,
+        40,
+        20,
+        20,
+        30,
+        50,
+        50,
+        70
+      ]
+    },
+    {
+      "keyword": "event planners lahore",
+      "searches": 30,
+      "competition": "LOW",
+      "cpcPKR": [
+        0.0,
+        0.0
+      ],
+      "monthlySearches": [
+        30,
+        30,
+        40,
+        20,
+        20,
+        20,
+        50,
+        10,
+        30,
+        20,
+        20,
+        30
+      ]
+    },
+    {
+      "keyword": "corporate event planner lahore",
+      "searches": 0,
+      "competition": "UNSPECIFIED",
+      "cpcPKR": [
+        0.0,
+        0.0
+      ],
+      "monthlySearches": []
+    },
+    {
+      "keyword": "mehndi decoration lahore",
+      "searches": 0,
+      "competition": "UNSPECIFIED",
+      "cpcPKR": [
+        0.0,
+        0.0
+      ],
+      "monthlySearches": []
+    }
+  ]
+}

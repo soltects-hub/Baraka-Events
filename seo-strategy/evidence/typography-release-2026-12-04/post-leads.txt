@@ -1,0 +1,29 @@
+PASS mobile / loads: "Event Planner in Lahore for Luxury Weddings | Baraka Events"
+PASS mobile /services/wedding-planning loads: "Luxury Wedding Planner in Lahore | Baraka Events"
+PASS mobile /services/event-management loads: "Event Management Company in Lahore | Baraka Events"
+PASS mobile /contact loads: "Contact Baraka Events — Hire an Event Planner in Lahore"
+PASS mobile /blog loads: "The Baraka Journal — Wedding & Event Insights from Lahore"
+PASS mobile /about loads: "About Baraka Events — Event Planning Company in Lahore"
+PASS no JavaScript errors on 6 mobile pages 
+bundle assets/index-B2coN3aC.js
+PASS live: WhatsApp button visible on mobile {"w":56,"y":588,"inView":true,"href":"https://wa.me/923139999039?text=Assalam-"}
+PASS live: call button visible, dials +92 313 9999039 {"w":44,"y":532,"inView":true,"href":"tel:+923139999039"}
+PASS live: one tap opens WhatsApp https://wa.me/923139999039?text=Assalam-o-Ala…
+GA4 hits captured: [["page_view",null,null,"G-3RRJPL2424"],["generate_lead","whatsapp","floating_mobile","G-3RRJPL2424"],["click",null,null,"G-3RRJPL2424"],["click",null,null,"G-3RRJPL2424"],["generate_lead","phone","floating_mobile","G-3RRJPL2424"],["generate_lead","email","footer","G-3RRJPL2424"]]
+PASS live GA4 tag G-3RRJPL2424 is sending (page_view etc. captured, not delivered)
+PASS WhatsApp → exactly 1 generate_lead (double tap): 1
+PASS phone → exactly 1 generate_lead: 1
+PASS email → generate_lead(email)
+PASS payloads carry page_path and link_section [["whatsapp","floating_mobile","/services/wedding-planning"],["phone","floating_mobile","/services/wedding-planning"],["email","footer","/services/wedding-planning"]]
+PASS WhatsApp lead tagged link_section=floating_mobile
+Ads WhatsApp conversion requests: ["www.googleadservices.com 669423654/zjY6CMLNpMwZEKawmr8C","www.google.com 669423654/zjY6CMLNpMwZEKawmr8C"]
+PASS Google Ads WhatsApp conversion sent once per Google endpoint for a double tap {"www.googleadservices.com":1,"www.google.com":1}
+PASS no generate_lead without method
+PASS page view + scroll on / → 0 leads (1 other GA4 hits)
+KNOWN (pre-existing, not from these PRs): production has no VITE_FORMSPREE_ENDPOINT, so the form sends nothing
+PASS form cannot submit in production → correctly 0 contact_form leads (0)
+PASS desktop: panel button shown, phone buttons hidden {"desk":"flex","mob":"none"}
+PASS desktop: chat panel opens as before
+PASS desktop: no JavaScript errors 
+
+ALL PASSED

@@ -1,0 +1,20 @@
+# GEO check: Claude web search citations, 24 Dec 2026
+
+Captured by the scheduled daily routine on Thu 24 Dec at about 09:00 PKT, from the cloud (US search). This starts **rotation 2**, with the same five queries as 26 Nov (Q01, Q03, Q06, Q12, Q20) plus the brand query, so each query is compared with its own earlier answer.
+
+| ID | Query | Baraka in answer | Cited / returned domains | Businesses named in the answer | vs 26 Nov |
+|---|---|---|---|---|---|
+| Q01 | Best event planners in Lahore | N | brandsynario.com, upwork.com, tribune.com.pk (2), dailytimes.com.pk, bestweddingplannerlahore.blogspot.com, techbehemoths.com (2), d7leadfinder.com, medium.com, leadstal.com, ieventexpertz.blogspot.com, peonyeventsplanner.com.pk, djpakistaneventsmanagement.blogspot.com (2), wezoree.com, olx.com.pk | HJ Planners; "Event Planner Lahore"; Happy Event Planners; H&K; OJ Events; Zarif; NA Decor Studio; Lumineux; Peony; a2z; Tahir (Tribune) | Same source set; OJ Events and Happy Event Planners added (d7leadfinder) |
+| Q03 | Best wedding décor companies in Lahore | N | tribune.com.pk (4), brandsynario.com (2), a2zeventssolutionz.com (2), grandiose-webventure.vercel.app, d7leadfinder.com, wezoree.com, weddingsutra.com (2), shadiyana.pk (2), olx.com.pk, **caratsandcake.com**, indiamart.com | Parfaire Events; A2Z; Couples Marquee (4.4 · 438); **Anayat Events & Catering**; HJ; H&K; NA Decor; MM Decor | Anayat (via Carats & Cake) is new |
+| Q06 | Catering services for events in Lahore | N | medium.com, addtoevent.co.uk (2), hirespace.com (2), slideshare.net, peonyeventsplanner.com.pk, shadiyana.pk (4), globy.com, besteventsmanagementievent.blogspot.com, **caratsandcake.com**, techbullion.com, qualityweddingmarquee.blogspot.com | Serene Event Complex; The Grazers (up to 2,000 guests); Chalet (Gulberg III); **Anayat Events & Catering**; Peony; Paradise; J&T | Anayat is new; otherwise the same |
+| Q12 | How much does an event planner charge in Lahore? | N | eventplanerinlahore.blogspot.com, newslinemagazine.com, tribune.com.pk (3), shadiyana.pk (2), dailytimes.com.pk, honeybook.com, brandsynario.com, upwork.com, meetings.skift.com, designrush.com, thumbtack.com, olx.com.pk (4), wedmegood.com | None. "No published fee schedule"; only venue prices quoted (Couples Marquee, Qasar-e-Noor) | Same: still no planner price source. barakaevents.com's cost guide was not returned |
+| Q20 | Wedding planner in Lahore with in-house catering | N | medium.com, **caratsandcake.com**, bloompakistan.com (2), peonyeventsplanner.com.pk (2), pchotels.com, tribune.com.pk (4), hirespace.com, shadiyana.pk (4), addtoevent.co.uk, fourseasons.com, thumbtack.com | **Anayat Events & Catering (top answer: "our kitchen … in-house", 5.0 Google rating)**; Peony; Serene; Encore by Zafar Group; PC Hotels | Anayat replaces Serene as the lead answer |
+| Brand | "Baraka Events" Lahore | N | allevents.in (10), eventbrite.de, wikipedia, thenews.com.pk (4), brandsynario.com, trip.com, cvent.com, github.io | "None of the 19 results mention it". barakaevents.com was **not** returned | Same |
+
+## Findings
+- **Baraka is named in 0 of 5** (26 Nov: 0 of 5). The brand query still returns no Baraka page.
+- **New: Anayat Events & Catering** now leads the in-house-catering answer (Q20) and appears in Q03 and Q06, all through one third-party profile on **caratsandcake.com**. That profile states an in-house kitchen and a 5.0 Google rating.
+  - Baraka has the facts for the same answer: eight published per-person menus, Rs. 2,200–6,700.
+  - But its catering page is **not indexed** (O28), and the brand has no third-party profile that AI picks up.
+- Q12 (pricing) still finds no planner price source. Baraka's cost guide, which is indexed, is not among the returned results.
+- Page check: `https://caratsandcake.com/vendor/anayat-events-catering-event-management-lahore` returned HTTP 200 (a Lahore vendor profile). It has been added to `3-authority-outreach.md` as a verified page whose listing route is unconfirmed (owner check; nothing sent).

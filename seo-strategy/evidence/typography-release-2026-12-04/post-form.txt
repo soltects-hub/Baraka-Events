@@ -1,0 +1,4 @@
+main bundle: index-B2coN3aC.js
+formspree endpoints in live JS: NONE
+form request (intercepted, not sent): none
+console: [Contact] VITE_FORMSPREE_ENDPOINT is not set — form has nowhere to send submissions.

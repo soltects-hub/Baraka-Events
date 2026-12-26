@@ -1,0 +1,37 @@
+PASS 360x640 /: WhatsApp 56px, call 44px, in viewport 300 ms after load; desktop button hidden; no horizontal scroll
+PASS 360x640 /services/wedding-planning: WhatsApp 56px, call 44px, in viewport 300 ms after load; desktop button hidden; no horizontal scroll
+PASS 360x640 /blog/event-planning-cost-lahore: WhatsApp 56px, call 44px, in viewport 300 ms after load; desktop button hidden; no horizontal scroll
+PASS 360x640 /contact: WhatsApp 56px, call 44px, in viewport 300 ms after load; desktop button hidden; no horizontal scroll
+PASS 375x667 /: WhatsApp 56px, call 44px, in viewport 300 ms after load; desktop button hidden; no horizontal scroll
+PASS 375x667 /services/wedding-planning: WhatsApp 56px, call 44px, in viewport 300 ms after load; desktop button hidden; no horizontal scroll
+PASS 375x667 /blog/event-planning-cost-lahore: WhatsApp 56px, call 44px, in viewport 300 ms after load; desktop button hidden; no horizontal scroll
+PASS 375x667 /contact: WhatsApp 56px, call 44px, in viewport 300 ms after load; desktop button hidden; no horizontal scroll
+PASS 390x844 /: WhatsApp 56px, call 44px, in viewport 300 ms after load; desktop button hidden; no horizontal scroll
+PASS 390x844 /services/wedding-planning: WhatsApp 56px, call 44px, in viewport 300 ms after load; desktop button hidden; no horizontal scroll
+PASS 390x844 /blog/event-planning-cost-lahore: WhatsApp 56px, call 44px, in viewport 300 ms after load; desktop button hidden; no horizontal scroll
+PASS 390x844 /contact: WhatsApp 56px, call 44px, in viewport 300 ms after load; desktop button hidden; no horizontal scroll
+PASS 414x896 /: WhatsApp 56px, call 44px, in viewport 300 ms after load; desktop button hidden; no horizontal scroll
+PASS 414x896 /services/wedding-planning: WhatsApp 56px, call 44px, in viewport 300 ms after load; desktop button hidden; no horizontal scroll
+PASS 414x896 /blog/event-planning-cost-lahore: WhatsApp 56px, call 44px, in viewport 300 ms after load; desktop button hidden; no horizontal scroll
+PASS 414x896 /contact: WhatsApp 56px, call 44px, in viewport 300 ms after load; desktop button hidden; no horizontal scroll
+PASS 430x932 /: WhatsApp 56px, call 44px, in viewport 300 ms after load; desktop button hidden; no horizontal scroll
+PASS 430x932 /services/wedding-planning: WhatsApp 56px, call 44px, in viewport 300 ms after load; desktop button hidden; no horizontal scroll
+PASS 430x932 /blog/event-planning-cost-lahore: WhatsApp 56px, call 44px, in viewport 300 ms after load; desktop button hidden; no horizontal scroll
+PASS 430x932 /contact: WhatsApp 56px, call 44px, in viewport 300 ms after load; desktop button hidden; no horizontal scroll
+PASS JavaScript disabled: both links visible from prerendered HTML [["tel:+923139999039",44,712,"1"],["https://wa.me/9231399990",56,768,"1"]]
+PASS desktop 1280: mobile buttons hidden, original panel button shown {"mob":"none","desk":"flex"}
+PASS desktop: panel opens with its "WhatsApp Us" link as before
+PASS WhatsApp link: https://wa.me/923139999039?text=Assalam-o-Alaiku…
+PASS call link: tel:+923139999039 (published number)
+PASS gtag not available at the moment of the first tap (simulated slow load): undefined
+PASS double tap on WhatsApp = one generate_lead(whatsapp), even as the first interaction: [["generate_lead","whatsapp","floating_mobile","/services/wedding-planning"]]
+PASS payload: method=whatsapp, link_section=floating_mobile, page_path=/services/wedding-planning
+PASS existing Google Ads WhatsApp conversion sent once for the double tap (same label): x1
+PASS one tap opened WhatsApp: https://wa.me/923139999039?text=Assalam-…
+PASS call tap = one generate_lead(phone): [["generate_lead","phone","floating_mobile","/services/wedding-planning"]]
+PASS scrolling and non-contact links send no lead (2 = 2)
+PASS no generate_lead without a method
+PASS form, Formspree HTTP 200, submitted twice: generate_lead(contact_form) x1 (expected 1) [{"method":"contact_form","page_path":"/contact"}]
+PASS form, Formspree HTTP 500, submitted twice: generate_lead(contact_form) x0 (expected 0) []
+
+ALL PASSED
