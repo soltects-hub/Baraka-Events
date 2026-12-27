@@ -1071,3 +1071,28 @@ Fired by the one-shot scheduled task "Baraka Events — scheduled E2E test" at 1
 - **Execution:** nothing `ready` (B14 about 30 Dec). No website change.
 - **Blockers:** O28, O25, O4, O23, O2, O7, O11, O26, O13; Google Ads ad groups paused; draft PRs #108, #120, #130, #132 and #136.
 - **Next:** Sun 27 Dec weekly report.
+
+## 2026-12-27 (Sun) — weekly review (scheduled run)
+
+- **Task:** Sunday weekly review. Docs branch at start: `1a0b2cf`. Main unchanged (`3575fc5`). Draft PRs #108, #120, #130, #132 and #136 are still open.
+- **Collectors:** seo, keywords, site-audit (with the external-link check), analytics, aeo and weekly all OK.
+  - **Competitors: unreliable.** a2z and Peony served bot-check pages ("One moment, please…") and Tulips' sitemap wasn't found. So "a2z 5 new / 1,567 removed" is a fetch artefact, recorded as untested. Not retried.
+  - **Search Console** `seo-report/2026-12-26`:
+    - Average position **15.8** (19.1 a week ago; baseline 19.2).
+    - 28 clicks (36), 3,332 impressions (3,713).
+    - **Keyword tracker 12/38 in the top 10** (4 on 21 Dec); 11 ranked by the wrong page.
+    - "event planner in lahore" 8.6, "event planner lahore" 9.9, "event management companies in lahore" 4.9, "wedding event planner in lahore" 4.2.
+  - **GA4** (`raw-2026-12-27.json`):
+    - **`generate_lead` 29 → 31: 2 new Organic Search lead events on 26 Dec**, each with a WhatsApp click (Organic Search wa.me 4 → 6). Organic Search sessions 54 → 60.
+    - **Probable real lead events since 2 Dec: 11** (Organic Search 6, Direct 3, AI Assistant 2).
+    - Paid Search still absent.
+  - **AEO:** 4 new questions (a nikah definition repeat, "best event management company in pakistan", two spam "where to buy … event"). 0 actionable.
+- **Weekly report:** `ops/weekly-reports/2026-12-27.md`, delivered with SendUserFile. Email: not sent (no Gmail tool).
+  - **SEO score 32 → 35:**
+    - S2: "event planner lahore" 9.9, band ≤20 → ≤10 (4 → 6).
+    - S5 re-measured: 42/43 indexed, 9.8.
+    - S1, S3 and S4 carried to 31 Dec.
+  - GEO 23 unchanged. Rows appended to `scoring/score-history.csv`.
+- **Execution:** nothing `ready` (B14 about 30 Dec; the 28-day reading is Thu 31 Dec). No website change.
+- **Blockers:** O28, O25, O4, O23, O2, O7, O11, O26, O13; Google Ads ad groups paused; draft PRs #108, #120, #130, #132 and #136.
+- **Next:** Mon 28 Dec SEO intelligence.
