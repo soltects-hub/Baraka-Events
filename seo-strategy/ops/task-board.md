@@ -1,6 +1,6 @@
 # Task board
 
-Updated: 27 Dec 2026. Status: ✅ done · 🔄 in progress · ⏳ waiting on owner · 🟠 blocked · 📋 ready for approval
+Updated: 28 Dec 2026. Status: ✅ done · 🔄 in progress · ⏳ waiting on owner · 🟠 blocked · 📋 ready for approval
 
 ## Waiting on the owner
 
@@ -81,4 +81,5 @@ Updated: 27 Dec 2026. Status: ✅ done · 🔄 in progress · ⏳ waiting on own
 - ✅ Fri 25 Dec (LLMO): Claude 0/20 (unchanged); ChatGPT UNTESTED (Cloudflare). Anayat now in 4 Claude answers via Carats & Cake. **Search Console: avg position 16.4, 7/38 in the top 10, "event planner in lahore" 9.0.**
 - ✅ Sat 26 Dec (content): measurement-only (all money pages are in the 31 Dec reading). Evidence for the B1 decision recorded: the corporate page ranks 64–93 for corporate-planner queries that `/` answers at 15.7–20; its title lacks "planner". Search Console: position 15.9, 9/38 in the top 10.
 - ✅ Sun 27 Dec: weekly report `ops/weekly-reports/2026-12-27.md`. **SEO score 32 → 35** (S2 band ≤10; S5 42/43); GEO 23. 12/38 keywords in the top 10; 3 organic lead events this week (11 since 2 Dec). Competitor fetch blocked by bot checks (untested).
-- Next: Mon 28 Dec SEO; B14 about 30 Dec; **28-day reading Thu 31 Dec**; Keyword Planner refresh Fri 1 Jan.
+- ✅ Mon 28 Dec (SEO): position 15.9; "event management companies" 5.7, "wedding event planner" 6.0, "event planner in lahore" 8.8. **Rankings up, clicks down (`/` 28 → 23); page-1 CTR gaps ("event management companies" 5.7 with 0 clicks)**: evidence for the 31 Dec B1 decision.
+- Next: Tue 29 Dec competitors; B14 about 30 Dec; **28-day reading Thu 31 Dec**; Keyword Planner refresh Fri 1 Jan.

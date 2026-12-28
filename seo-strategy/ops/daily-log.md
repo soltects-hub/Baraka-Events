@@ -1096,3 +1096,40 @@ Fired by the one-shot scheduled task "Baraka Events — scheduled E2E test" at 1
 - **Execution:** nothing `ready` (B14 about 30 Dec; the 28-day reading is Thu 31 Dec). No website change.
 - **Blockers:** O28, O25, O4, O23, O2, O7, O11, O26, O13; Google Ads ad groups paused; draft PRs #108, #120, #130, #132 and #136.
 - **Next:** Mon 28 Dec SEO intelligence.
+
+## 2026-12-28 (Mon) — SEO intelligence (scheduled run)
+
+- **Task:** Monday SEO-intelligence mission, then EXECUTION. Docs branch at start: `7f9beb1`. Main unchanged (`3575fc5`). Draft PRs #108, #120, #130, #132 and #136 are still open.
+- **Collectors: OK** (seo, keywords, site-audit, analytics).
+  - **GA4** (`raw-2026-12-28.json`, window 30 Nov–27 Dec): 93 human sessions, 21 WhatsApp clicks, 9 form starts. `generate_lead` 31 (0 new on 27 Dec). Direct 455 → 254 as the 29 Nov–1 Dec bot traffic left the window. Paid Search still absent.
+- **Week-over-week movement** (`data/seo/2026-12-28.md`, `seo-report/2026-12-27` vs `2026-12-20`; window 27 Nov–24 Dec):
+  - Totals: 28 clicks (36), 3,294 impressions (3,690), **position 15.9 (19.1)**. Keyword tracker 12/38 in the top 10; 11 ranked by the wrong page.
+  - Up:
+    - "event management companies in lahore" 12.5 → **5.7**.
+    - "wedding event planner in lahore" 16.2 → **6.0**.
+    - "event management lahore" 13.6 → 8.3.
+    - "event planner in lahore" 12.1 → **8.8**.
+    - "event planner lahore" 10.8 → **9.7** (119 impressions).
+    - "event planners in lahore" 14.7 → 13.9.
+    - "corporate event planner in lahore" 18.2 → 15.4.
+    - "event organizer in lahore" 24.5 → 20.5.
+  - Down: "best event planner in lahore" 16.0 → 16.5; "luxury event organizers" 25.5 → 29.2; "best cultural event planner" 41.5 → 64.5 (waits on O23).
+- **New problem: rankings rose while clicks fell.**
+  - `/` clicks went 28 → 23. The visible query split shows brand clicks 4 → 3 and non-brand 10 → 7; the rest is anonymised low-volume queries.
+  - **CTR gaps on page 1:**
+    - "event management companies in lahore": position 5.7, 43 impressions, **0 clicks**.
+    - "event planner lahore": 9.7, 119 impressions, 0.8%.
+    - "event management lahore": 8.3, 21 impressions, 0 clicks.
+  - Every one is answered by `/` (the homepage title says "Event Planner in Lahore for Luxury Weddings"), not by `/services/event-management`.
+  - Likely causes: the late-December lull, plus a title and snippet that doesn't match "event management companies". This is evidence for the B1 title/link decision after the 31 Dec reading, not an edit now.
+- **Pages with falling clicks:** `/` 28 → 23, `/about` 2 → 1, `/blog/cheap-event-planners-in-lahore` 1 → 0, `/services/event-decoration` 1 → 0. Only `/` is meaningful.
+- **Indexing:** only `/services/catering-services` ("Discovered – currently not indexed", day 25; O28).
+- **Cannibalisation:** 8 queries (7 last week). The commercial pattern is unchanged: `/` outranks the service pages.
+- **This week's priorities:**
+  1. Thu 31 Dec 28-day reading → B1 decision. Candidates: the corporate-page title, and the event-management page's ownership of the "companies" queries, where `/` gets impressions but no clicks.
+  2. O28 catering indexing (owner).
+  3. B14 scan about 30 Dec.
+  4. Fri 1 Jan Keyword Planner refresh.
+- **Execution:** nothing `ready`. No website change.
+- **Blockers:** O28, O25, O4, O23, O2, O7, O11, O26, O13; Google Ads ad groups paused; draft PRs #108, #120, #130, #132 and #136.
+- **Next:** Tue 29 Dec competitors (re-check after the 27 Dec bot-check artefact).
