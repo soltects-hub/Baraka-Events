@@ -1,6 +1,6 @@
 # Task board
 
-Updated: 28 Dec 2026. Status: ✅ done · 🔄 in progress · ⏳ waiting on owner · 🟠 blocked · 📋 ready for approval
+Updated: 29 Dec 2026. Status: ✅ done · 🔄 in progress · ⏳ waiting on owner · 🟠 blocked · 📋 ready for approval
 
 ## Waiting on the owner
 
@@ -82,4 +82,5 @@ Updated: 28 Dec 2026. Status: ✅ done · 🔄 in progress · ⏳ waiting on own
 - ✅ Sat 26 Dec (content): measurement-only (all money pages are in the 31 Dec reading). Evidence for the B1 decision recorded: the corporate page ranks 64–93 for corporate-planner queries that `/` answers at 15.7–20; its title lacks "planner". Search Console: position 15.9, 9/38 in the top 10.
 - ✅ Sun 27 Dec: weekly report `ops/weekly-reports/2026-12-27.md`. **SEO score 32 → 35** (S2 band ≤10; S5 42/43); GEO 23. 12/38 keywords in the top 10; 3 organic lead events this week (11 since 2 Dec). Competitor fetch blocked by bot checks (untested).
 - ✅ Mon 28 Dec (SEO): position 15.9; "event management companies" 5.7, "wedding event planner" 6.0, "event planner in lahore" 8.8. **Rankings up, clicks down (`/` 28 → 23); page-1 CTR gaps ("event management companies" 5.7 with 0 clicks)**: evidence for the 31 Dec B1 decision.
-- Next: Tue 29 Dec competitors; B14 about 30 Dec; **28-day reading Thu 31 Dec**; Keyword Planner refresh Fri 1 Jan.
+- ⚠️ Tue 29 Dec (competitors, PARTIAL): a2z diffed manually (1 new portfolio post, no service pages); Tulips HTTP 429 and Peony bot check → untested. The collector needs a `sitemap_index.xml` fallback (note for the owner/next session).
+- Next: Wed 30 Dec AEO + B14; **28-day reading Thu 31 Dec**; Keyword Planner refresh Fri 1 Jan.

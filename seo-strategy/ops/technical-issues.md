@@ -40,3 +40,9 @@ The apex still points at an old Framer site, so Framer answers and returns 503.
    - Add one A record: name `barakaevents.com` (`@`), value = the IP from step 1, TTL 14400.
    - Do **not** change the `www` CNAME, MX, TXT or any other record.
 3. Wait for DNS (up to the 4-hour TTL), then check: `curl -I https://barakaevents.com/` should return 308 to `https://www.barakaevents.com/`. The daily site audit reports the result automatically.
+
+## T20 — Competitor collector loses sitemaps behind bot checks (29 Dec 2026)
+- Since 27 Dec, `tools/competitors.mjs` returns no sitemap for Tulips (HTTP 429), a2z and Peony (homepage bot check "One moment, please…"). That produced a false "a2z 5 new / 1,567 removed" on 27 Dec.
+- a2z's `sitemap_index.xml` still returns 200 when fetched directly.
+- Proposed fix (not done; the routine doesn't rebuild collectors): try `sitemap_index.xml` before parsing the homepage, and mark a competitor UNTESTED instead of "removed" when the fetch is blocked.
+- Status: open.

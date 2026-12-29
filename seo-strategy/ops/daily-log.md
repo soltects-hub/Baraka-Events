@@ -1133,3 +1133,22 @@ Fired by the one-shot scheduled task "Baraka Events — scheduled E2E test" at 1
 - **Execution:** nothing `ready`. No website change.
 - **Blockers:** O28, O25, O4, O23, O2, O7, O11, O26, O13; Google Ads ad groups paused; draft PRs #108, #120, #130, #132 and #136.
 - **Next:** Tue 29 Dec competitors (re-check after the 27 Dec bot-check artefact).
+
+## 2026-12-29 (Tue) — competitors (scheduled run)
+
+- **Task:** Tuesday competitor mission, then EXECUTION. Docs branch at start: `d833d63`. Main unchanged (`3575fc5`). Draft PRs #108, #120, #130, #132 and #136 are still open.
+- **Collectors:** seo, keywords, site-audit and analytics OK. **Competitors PARTIAL:** the collector found no sitemaps for Tulips, a2z or Peony, the second run in a row.
+  - Diagnosed with one direct fetch each (no bypass attempted):
+    - **Tulips: HTTP 429** (rate-limited).
+    - **Peony:** the homepage serves a bot-check page ("One moment, please…") and `/sitemap_index.xml` returns 404.
+    - **a2z:** the homepage serves a bot check, but `sitemap_index.xml` returns 200 directly.
+  - a2z was diffed manually: 9 child sitemaps, **1,075 URLs vs 1,074 on 20 Dec**. One new portfolio post (a corporate "Glow & Grins" opening ceremony), no service pages, 0 removed.
+  - HJ Planners: 1 URL, homepage title shortened to "HJ Planners". Black Tie: no sitemap (as before).
+  - **Tulips and Peony: UNTESTED this week.** The 27 Dec "a2z 5 new / 1,567 removed" result is confirmed as an artefact.
+  - Tool note: the competitor collector should fall back to `sitemap_index.xml` when the homepage is a bot-check page. Recorded for the owner and next session; not changed here, because the routine doesn't rebuild collectors.
+- **Search Console** `seo-report/2026-12-28`: 26 clicks, 3,239 impressions, position 15.9. Keyword tracker 11/38 in the top 10; 11 ranked by the wrong page. Catering page still not indexed (O28).
+- **GA4** (`raw-2026-12-29.json`): 91 human sessions, 19 WhatsApp clicks, 9 form starts. `generate_lead` 31 (0 new on 28 Dec). Paid Search still absent.
+- **Gap Baraka can realistically win:** still catering, now with the AI-answer angle (Anayat leads "in-house catering" via Carats & Cake). No competitor has a priced catering page. Blocked on O28.
+- **Execution:** nothing `ready` (B14 due 30 Dec with tomorrow's AEO run; the 28-day reading is 31 Dec). No website change.
+- **Blockers:** competitor fetch (Tulips 429, Peony bot check); O28, O25, O4, O23, O2, O7, O11, O26, O13; Google Ads ad groups paused; draft PRs #108, #120, #130, #132 and #136.
+- **Next:** Wed 30 Dec AEO + B14 scan 6.
