@@ -1,6 +1,6 @@
 # Task board
 
-Updated: 29 Dec 2026. Status: ✅ done · 🔄 in progress · ⏳ waiting on owner · 🟠 blocked · 📋 ready for approval
+Updated: 30 Dec 2026. Status: ✅ done · 🔄 in progress · ⏳ waiting on owner · 🟠 blocked · 📋 ready for approval
 
 ## Waiting on the owner
 
@@ -83,4 +83,5 @@ Updated: 29 Dec 2026. Status: ✅ done · 🔄 in progress · ⏳ waiting on own
 - ✅ Sun 27 Dec: weekly report `ops/weekly-reports/2026-12-27.md`. **SEO score 32 → 35** (S2 band ≤10; S5 42/43); GEO 23. 12/38 keywords in the top 10; 3 organic lead events this week (11 since 2 Dec). Competitor fetch blocked by bot checks (untested).
 - ✅ Mon 28 Dec (SEO): position 15.9; "event management companies" 5.7, "wedding event planner" 6.0, "event planner in lahore" 8.8. **Rankings up, clicks down (`/` 28 → 23); page-1 CTR gaps ("event management companies" 5.7 with 0 clicks)**: evidence for the 31 Dec B1 decision.
 - ⚠️ Tue 29 Dec (competitors, PARTIAL): a2z diffed manually (1 new portfolio post, no service pages); Tulips HTTP 429 and Peony bot check → untested. The collector needs a `sitemap_index.xml` fallback (note for the owner/next session).
-- Next: Wed 30 Dec AEO + B14; **28-day reading Thu 31 Dec**; Keyword Planner refresh Fri 1 Jan.
+- ✅ Wed 30 Dec (AEO): 2 new questions, 0 actionable; no branch. B14 scan 6: 0 mentions, 0 prospects. Position 15.7 (best yet).
+- Next: **Thu 31 Dec GEO + 28-day reading of release #106 (→ B1 decision)**; Fri 1 Jan LLMO + Keyword Planner refresh.

@@ -1152,3 +1152,20 @@ Fired by the one-shot scheduled task "Baraka Events — scheduled E2E test" at 1
 - **Execution:** nothing `ready` (B14 due 30 Dec with tomorrow's AEO run; the 28-day reading is 31 Dec). No website change.
 - **Blockers:** competitor fetch (Tulips 429, Peony bot check); O28, O25, O4, O23, O2, O7, O11, O26, O13; Google Ads ad groups paused; draft PRs #108, #120, #130, #132 and #136.
 - **Next:** Wed 30 Dec AEO + B14 scan 6.
+
+## 2026-12-30 (Wed) — AEO + B14 scan 6 (scheduled run)
+
+- **Task:** Wednesday AEO mission, then EXECUTION (B14 weekly scan). Docs branch at start: `b93afc8`. Main unchanged (`3575fc5`). Draft PRs #108, #120, #130, #132 and #136 are still open.
+- **Collectors: OK** (seo, keywords, site-audit, analytics, aeo).
+  - **Search Console** `seo-report/2026-12-29`: 26 clicks, 3,184 impressions, **position 15.7 (best so far)**. Keyword tracker 10/38 in the top 10; 11 ranked by the wrong page. Catering page still not indexed (O28).
+  - **GA4** (`raw-2026-12-30.json`): 92 human sessions, 19 WhatsApp clicks, 9 form starts. `generate_lead` 31 (0 new on 29 Dec). Paid Search still absent.
+- **AEO (measured):** `data/aeo/2026-12-30.md`. 126 real questions; 40 unanswered; **2 new**:
+  - "what is nikkah ceremony in islam": a repeat of the 23 Dec religious-definition question; skipped for the same reason.
+  - "best wedding venues" (Search Console): covered by `/blog/top-wedding-venues-lahore-2025`.
+  - **0 actionable, so no `seo/aeo-2026-12-30` branch.**
+- **Execution: B14 scan 6.**
+  - Web search for unlinked `"Baraka Events" Lahore` mentions and for `"barakaevents.com"`.
+  - **0 unlinked mentions** (allevents, OLX and Cvent noise; the domain search returns only unrelated "Baraka" businesses abroad).
+  - **0 new prospects.** Backlog B14 updated; next scan around 6 Jan.
+- **Blockers:** O28, O25, O4, O23, O2, O7, O11, O26, O13; Google Ads ad groups paused; competitor collector (T20); draft PRs #108, #120, #130, #132 and #136.
+- **Next:** Thu 31 Dec GEO + the **28-day reading of release #106** (B1, B2, B3, B5, B7, B15) and the B1 decision.
