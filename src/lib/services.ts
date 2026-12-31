@@ -194,7 +194,7 @@ export const services: Service[] = [
     title: 'Corporate Event Management in Lahore',
     heading: 'Corporate Event Planner & Management in Lahore',
     ctaSubject: 'corporate event',
-    seoTitle: 'Corporate Event Management Company in Lahore | Baraka Events',
+    seoTitle: 'Corporate Event Planner in Lahore | Baraka Events',
     seoDescription:
       'Corporate event planner and management company in Lahore for product launches, conferences, annual dinners and AGMs, with itemised proposals.',
     image: '/media/gallery/corporate-3.webp',
