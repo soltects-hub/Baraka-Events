@@ -36,7 +36,7 @@ export const faqs: Faq[] = [
   {
     q: 'Do you plan corporate events as well as weddings?',
     a: 'Yes. We produce product launches, conferences, AGMs, award dinners and smaller business events. The same team and production process apply — venue selection, stage and AV, run-of-show timing and on-site coordination.',
-    related: [{ text: 'Corporate event management in Lahore', to: '/services/corporate-events' }],
+    related: [{ text: 'Corporate event planner in Lahore', to: '/services/corporate-events' }],
   },
   {
     q: 'Do you handle event decoration and production, or only planning and coordination?',
