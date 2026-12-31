@@ -1,6 +1,6 @@
 # Task board
 
-Updated: 30 Dec 2026. Status: ✅ done · 🔄 in progress · ⏳ waiting on owner · 🟠 blocked · 📋 ready for approval
+Updated: 31 Dec 2026. Status: ✅ done · 🔄 in progress · ⏳ waiting on owner · 🟠 blocked · 📋 ready for approval
 
 ## Waiting on the owner
 
@@ -84,4 +84,5 @@ Updated: 30 Dec 2026. Status: ✅ done · 🔄 in progress · ⏳ waiting on own
 - ✅ Mon 28 Dec (SEO): position 15.9; "event management companies" 5.7, "wedding event planner" 6.0, "event planner in lahore" 8.8. **Rankings up, clicks down (`/` 28 → 23); page-1 CTR gaps ("event management companies" 5.7 with 0 clicks)**: evidence for the 31 Dec B1 decision.
 - ⚠️ Tue 29 Dec (competitors, PARTIAL): a2z diffed manually (1 new portfolio post, no service pages); Tulips HTTP 429 and Peony bot check → untested. The collector needs a `sitemap_index.xml` fallback (note for the owner/next session).
 - ✅ Wed 30 Dec (AEO): 2 new questions, 0 actionable; no branch. B14 scan 6: 0 mentions, 0 prospects. Position 15.7 (best yet).
-- Next: **Thu 31 Dec GEO + 28-day reading of release #106 (→ B1 decision)**; Fri 1 Jan LLMO + Keyword Planner refresh.
+- ✅ Thu 31 Dec: GEO 0/5 (Q02, Q04, Q05, Q13, Q16; brand query still finds no Baraka page). **28-day reading of #106 recorded** (B2 "event planner in lahore" 8.9 ✅; B5 28.8; B1 wrong-page 11; B3 not indexed). **B1 step 1 → draft PR #146** (corporate page title + homepage anchor, planner wording). New: walima guide "Crawled – not indexed" (T21). 1 new AI-assistant lead (12 since 2 Dec).
+- Next: Fri 1 Jan LLMO + **Keyword Planner refresh (first run of the month)**; Sat 2 Jan content; Sun 3 Jan weekly report.

@@ -2,6 +2,8 @@
 
 Newest first. One line per shipped or prepared change: date · what · where (branch/PR) · status.
 
+- 2026-12-31 · 28-day reading of release #106 recorded on B1, B2, B3, B5, B7, B15 · docs branch · done
+- 2026-12-31 · B1 step 1: corporate page title "Corporate Event Planner in Lahore" + homepage FAQ anchor · `seo/keywords-2026-12-31` · draft PR #146 · awaiting approval
 - 2026-12-27 · Weekly report `ops/weekly-reports/2026-12-27.md` (SEO score 32 → 35) · docs branch · delivered
 - 2026-12-20 · Weekly report `ops/weekly-reports/2026-12-20.md` (incl. read-only Google Ads status check) · docs branch · delivered
 - 2026-12-19 · Birthday guide price FAQ (published catering range, link to catering page) · `seo/content-2026-12-19` · draft PR #132 · awaiting approval

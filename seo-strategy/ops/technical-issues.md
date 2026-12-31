@@ -46,3 +46,10 @@ The apex still points at an old Framer site, so Framer answers and returns 503.
 - a2z's `sitemap_index.xml` still returns 200 when fetched directly.
 - Proposed fix (not done; the routine doesn't rebuild collectors): try `sitemap_index.xml` before parsing the homepage, and mark a competitor UNTESTED instead of "removed" when the fetch is blocked.
 - Status: open.
+
+## T21: Walima guide dropped from the index (31 Dec 2026)
+- URL Inspection in `seo-report/2026-12-30` shows `/blog/walima-reception-planning-guide` as **"Crawled – currently not indexed"** (last crawl 7 Nov). It was "Submitted and indexed" on 20, 27 and 29 Dec, and it has 0 impressions in the 30 Nov–27 Dec window.
+- The same snapshot's "null" verdict for `/blog/top-wedding-venues-lahore-2025` is an API error (HTTP 500), not an indexing problem: that page has 39 impressions.
+- Inspection results have fluctuated before (the catering page, 10–12 Dec), so re-check on the next snapshots.
+- Owner action if it persists: Search Console → URL Inspection → Request indexing (same step as O28).
+- Status: open.

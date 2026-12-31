@@ -1169,3 +1169,33 @@ Fired by the one-shot scheduled task "Baraka Events — scheduled E2E test" at 1
   - **0 new prospects.** Backlog B14 updated; next scan around 6 Jan.
 - **Blockers:** O28, O25, O4, O23, O2, O7, O11, O26, O13; Google Ads ad groups paused; competitor collector (T20); draft PRs #108, #120, #130, #132 and #136.
 - **Next:** Thu 31 Dec GEO + the **28-day reading of release #106** (B1, B2, B3, B5, B7, B15) and the B1 decision.
+
+## 2026-12-31 (Thu) — GEO + 28-day release reading + B1 step 1 (scheduled run)
+
+- **Task:** Thursday GEO mission, the 28-day reading of release #106 (3 Dec), then EXECUTION (the B1 decision). Docs branch at start: `76f89c8`. Main unchanged (`3575fc5`).
+- **Collectors: OK** (seo, keywords, site-audit, analytics).
+  - **Search Console** `seo-report/2026-12-30` (window 30 Nov–27 Dec, all post-release): 27 clicks (32 a week ago), 3,127 impressions, **position 15.3 (best so far; baseline 19.2)**. Keyword tracker 10/38 in the top 10; 11 ranked by the wrong page.
+  - **Indexing: 3 flagged.**
+    - Catering page: "Discovered – not indexed" (O28).
+    - **Walima guide: newly "Crawled – currently not indexed"** (indexed on 20–29 Dec; 0 impressions) → T21.
+    - Venues article: an API 500 error, not a real problem.
+  - **GA4** (`raw-2026-12-31.json`): **`generate_lead` 31 → 32, a new AI Assistant lead event on 30 Dec. Probable real lead events since 2 Dec: 12** (Organic Search 6, Direct 3, AI Assistant 3). 90 human sessions, 18 WhatsApp clicks, 9 form starts. Paid Search still absent.
+  - AdvisorPPC reports the Google Ads API allowance exhausted for December (renews 1 Jan, in time for tomorrow's Keyword Planner refresh).
+- **28-day reading of #106** (recorded per item in `ops/execution-backlog.md`):
+  - **B2 ✅:** "event planner in lahore" **8.9** (12.4 at release); "event planner lahore" 9.5 (baseline 22.0).
+  - **B5:** "event management company in lahore" 28.8 (baseline 49.2), ranked by `/`; the plural "companies" is at 5.3.
+  - **B1:** wrong-page count 11/38 (12). The winners are still ranked by `/`.
+  - **B3:** catering page not indexed (O28).
+  - **B7:** not measurable.
+  - **B15:** the brand query in AI still returns no Baraka page.
+- **B1 decision → step 1, draft PR #146** (`seo/keywords-2026-12-31`, `df586d2`):
+  - `/services/corporate-events` seoTitle changes from "Corporate Event Management Company in Lahore" to **"Corporate Event Planner in Lahore | Baraka Events"** (49 chars; a 62-char variant was rejected by the 60-char audit rule).
+  - The existing homepage FAQ anchor changes to "Corporate event planner in Lahore".
+  - Evidence: the corporate page ranks 64–93 while `/` answers the corporate-planner cluster at 15–20.
+  - Checks: lint, build (56 routes), sitemap (54) and render (title, og:title, anchor) all OK. No tracking, WhatsApp, form or layout lines. Watching the PR.
+- **GEO (measured):** `sprint-2/evidence/geo-2026-12-31-claude-citations.md`.
+  - **Baraka in 0 of 5** (Q02, Q04, Q05, Q13, Q16); the brand query still finds no Baraka page.
+  - Q13 (catering price per head) is built entirely from Shadiyana listings. Baraka's published menu range would fit, but the catering page isn't indexed.
+  - New corporate names: Topline PR, Events360, ZHK Consulting. Outreach list unchanged.
+- **Blockers:** O28 (+ the walima guide, T21), O25, O4, O23, O2, O7, O11, O26, O13; Google Ads ad groups paused; competitor collector (T20); draft PRs #108, #120, #130, #132, #136 and #146.
+- **Next:** Fri 1 Jan LLMO + Keyword Planner refresh.
