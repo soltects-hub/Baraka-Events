@@ -1,0 +1,119 @@
+{
+  "source": "GA4 property 544826662 via AdvisorPPC advisor_read ga4_run_report_tool, fetched 2027-01-01T03:59Z (daily routine collectors)",
+  "dateRange": "28daysAgo..yesterday",
+  "channels": [
+    {
+      "channel": "Direct",
+      "sessions": 232,
+      "engagedSessions": 232,
+      "users": 202
+    },
+    {
+      "channel": "Organic Search",
+      "sessions": 65,
+      "engagedSessions": 65,
+      "users": 37
+    },
+    {
+      "channel": "AI Assistant",
+      "sessions": 15,
+      "engagedSessions": 15,
+      "users": 13
+    },
+    {
+      "channel": "Organic Social",
+      "sessions": 10,
+      "engagedSessions": 10,
+      "users": 10
+    },
+    {
+      "channel": "Referral",
+      "sessions": 4,
+      "engagedSessions": 4,
+      "users": 2
+    },
+    {
+      "channel": "Unassigned",
+      "sessions": 2,
+      "engagedSessions": 0,
+      "users": 2
+    }
+  ],
+  "outboundClicks": [
+    {
+      "domain": "wa.me",
+      "clicks": 14
+    },
+    {
+      "domain": "facebook.com",
+      "clicks": 3
+    },
+    {
+      "domain": "instagram.com",
+      "clicks": 3
+    }
+  ],
+  "whatsappClicksByChannel": [
+    {
+      "channel": "Direct",
+      "clicks": 8
+    },
+    {
+      "channel": "Organic Search",
+      "clicks": 5
+    },
+    {
+      "channel": "AI Assistant",
+      "clicks": 1
+    }
+  ],
+  "events": [
+    {
+      "event": "page_view",
+      "count": 561
+    },
+    {
+      "event": "session_start",
+      "count": 328
+    },
+    {
+      "event": "first_visit",
+      "count": 256
+    },
+    {
+      "event": "user_engagement",
+      "count": 82
+    },
+    {
+      "event": "scroll",
+      "count": 66
+    },
+    {
+      "event": "generate_lead",
+      "count": 23
+    },
+    {
+      "event": "click",
+      "count": 20
+    },
+    {
+      "event": "form_start",
+      "count": 6
+    }
+  ],
+  "generateLeadByChannel": [
+    {
+      "channel": "Direct",
+      "count": 14
+    },
+    {
+      "channel": "Organic Search",
+      "count": 6
+    },
+    {
+      "channel": "AI Assistant",
+      "count": 3
+    }
+  ],
+  "notes": "Window now 4-31 Dec. generate_lead 32 -> 23 and Direct WhatsApp 12 -> 8, form_start 9 -> 6 because the 1-3 Dec release/test days left the window (those Direct events were never counted as real leads). 0 new lead events on 31 Dec. Organic Search sessions 61 -> 65. Paid Search still absent. 'click' = 14+3+3."
+}

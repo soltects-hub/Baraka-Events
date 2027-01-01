@@ -1199,3 +1199,31 @@ Fired by the one-shot scheduled task "Baraka Events — scheduled E2E test" at 1
   - New corporate names: Topline PR, Events360, ZHK Consulting. Outreach list unchanged.
 - **Blockers:** O28 (+ the walima guide, T21), O25, O4, O23, O2, O7, O11, O26, O13; Google Ads ad groups paused; competitor collector (T20); draft PRs #108, #120, #130, #132, #136 and #146.
 - **Next:** Fri 1 Jan LLMO + Keyword Planner refresh.
+
+## 2027-01-01 (Fri) — LLMO tests + monthly Keyword Planner refresh (scheduled run)
+
+- **Task:** Friday LLMO mission, the first-run-of-the-month Keyword Planner refresh, then EXECUTION. Docs branch at start: `15e9458`. Main unchanged (`3575fc5`). Draft PRs #108, #120, #130, #132, #136 and #146 are still open; #146 is all green.
+- **Collectors: OK** (Keyword Planner, seo, keywords, site-audit, analytics).
+  - **Keyword Planner** (`data/keywords/2027-01-01.json`; customer 9407463054, Pakistan, English):
+    - **"event planner in lahore" 880 → 1,000/mo** (low bid PKR 25.80 – high 326.11).
+    - "event management company in lahore" 140 → 170.
+    - "best event planner in lahore" 110 → 140.
+    - "wedding decorators in lahore" 40 → 50.
+    - "catering services lahore" 1,000 (unchanged).
+    - "corporate event planner lahore" and "mehndi decoration lahore" 0.
+  - **Search Console** `seo-report/2026-12-31`:
+    - **Position 15.0 (best so far; baseline 19.2).** 27 clicks, 3,061 impressions.
+    - Keyword tracker 10/38 in the top 10; 11 ranked by the wrong page.
+    - "event planner in lahore" **8.2**, "event planner lahore" 9.3, "event management companies in lahore" **3.2**.
+    - Indexing: catering page (O28) and **walima guide still "Crawled – currently not indexed"** (second snapshot; T21).
+  - **GA4** (`raw-2027-01-01.json`, window 4–31 Dec):
+    - `generate_lead` 32 → 23 and Direct WhatsApp 12 → 8 because the 1–3 Dec release/test days left the window. Those Direct events were never counted as real leads.
+    - 0 new lead events on 31 Dec. Organic Search sessions 61 → 65. Paid Search still absent.
+    - Probable real lead events since 2 Dec stay at 12.
+- **LLMO (measured):** `sprint-2/evidence/ai-2027-01-01-claude-web-search.md`; tracker +21 rows.
+  - **Claude: Baraka in 0 of 20** (seven runs since 24 Nov, all 0).
+  - **ChatGPT: UNTESTED** ("Just a moment…" Cloudflare page, one attempt, not bypassed). The test script was rebuilt because the old scratchpad was cleared; it behaves the same way.
+  - Anayat still leads Q20 and appears in 5 answers via Carats & Cake.
+- **Execution:** nothing `ready` (B14 around 6 Jan; B1 step 1 is in draft PR #146). No website change.
+- **Blockers:** O28 (+ walima guide T21), O25, O4, O23, O2, O7, O11, O26, O13; Google Ads ad groups paused; competitor collector (T20); draft PRs #108, #120, #130, #132, #136 and #146.
+- **Next:** Sat 2 Jan content.
