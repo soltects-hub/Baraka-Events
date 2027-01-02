@@ -1,0 +1,104 @@
+{
+  "generatedAt": "2026-12-29T03:59:19.100Z",
+  "comparedWith": "2026-12-27",
+  "competitors": [
+    {
+      "name": "Tulips Events",
+      "site": "https://tulipsevents.com",
+      "homeStatus": 200,
+      "title": "Best Events Management Company in Pakistan | Tulips Events",
+      "h1": "",
+      "sitemap": null,
+      "sitemapTried": [
+        "https://tulipsevents.com/sitemap_index.xml → 429",
+        "https://tulipsevents.com/sitemap.xml → 429",
+        "https://tulipsevents.com/wp-sitemap.xml → 429"
+      ],
+      "urlCount": 0,
+      "sections": {},
+      "added": [],
+      "removed": [],
+      "urls": []
+    },
+    {
+      "name": "a2z Events Solutions",
+      "site": "https://a2zeventssolutionz.com",
+      "homeStatus": 200,
+      "title": "One moment, please...",
+      "h1": "",
+      "sitemap": null,
+      "sitemapTried": [
+        "https://a2zeventssolutionz.com/sitemap.xml → 200",
+        "https://a2zeventssolutionz.com/sitemap_index.xml → 200",
+        "https://a2zeventssolutionz.com/wp-sitemap.xml → 200"
+      ],
+      "urlCount": 0,
+      "sections": {},
+      "added": [],
+      "removed": [
+        "https://www.a2zeventssolutionz.com/contact",
+        "https://www.a2zeventssolutionz.com/menu",
+        "https://www.a2zeventssolutionz.com/packages",
+        "https://www.a2zeventssolutionz.com/travels-tourism",
+        "https://www.a2zeventssolutionz.com/wedding-decorators"
+      ],
+      "urls": []
+    },
+    {
+      "name": "Peony Events",
+      "site": "https://peonyeventsplanner.com.pk",
+      "homeStatus": 200,
+      "title": "One moment, please...",
+      "h1": "",
+      "sitemap": null,
+      "sitemapTried": [
+        "https://peonyeventsplanner.com.pk/sitemap.xml → 200",
+        "https://peonyeventsplanner.com.pk/sitemap_index.xml → 200",
+        "https://peonyeventsplanner.com.pk/wp-sitemap.xml → 200"
+      ],
+      "urlCount": 0,
+      "sections": {},
+      "added": [],
+      "removed": [],
+      "urls": []
+    },
+    {
+      "name": "HJ Planners",
+      "site": "https://hjplanners.pk",
+      "homeStatus": 200,
+      "title": "HJ Planners",
+      "h1": "",
+      "sitemap": "https://hjplanners.pk/sitemap-news.xml",
+      "sitemapTried": [
+        "https://hjplanners.pk/sitemap-news.xml → 200"
+      ],
+      "urlCount": 1,
+      "sections": {
+        "/": 1
+      },
+      "added": [],
+      "removed": [],
+      "urls": [
+        "https://hjplanners.pk"
+      ]
+    },
+    {
+      "name": "Black Tie Events & Caters",
+      "site": "https://blacktieeventsandcaters.com",
+      "homeStatus": 200,
+      "title": "Event Management, Planning & Catering Services | Black Tie Events and Caters",
+      "h1": "Black Tie Events & Caters",
+      "sitemap": null,
+      "sitemapTried": [
+        "https://blacktieeventsandcaters.com/sitemap.xml → 404",
+        "https://blacktieeventsandcaters.com/sitemap_index.xml → 404",
+        "https://blacktieeventsandcaters.com/wp-sitemap.xml → 404"
+      ],
+      "urlCount": 0,
+      "sections": {},
+      "added": [],
+      "removed": [],
+      "urls": []
+    }
+  ]
+}

@@ -1,0 +1,565 @@
+{
+  "generatedAt": "2026-12-01T03:59:55.616Z",
+  "source": "origin/seo-report/2026-11-30",
+  "comparedWith": "origin/seo-report/2026-11-23",
+  "window": {
+    "startDate": "2026-10-31",
+    "endDate": "2026-11-27"
+  },
+  "totals": {
+    "clicks": 33,
+    "impressions": 3630,
+    "ctr": 0.00909090909090909,
+    "position": 21.564462809917355
+  },
+  "totalsWeekAgo": {
+    "clicks": 29,
+    "impressions": 3169,
+    "ctr": 0.009151151782896813,
+    "position": 19.212369832754813
+  },
+  "totalsBaseline": {
+    "clicks": 31,
+    "impressions": 3180,
+    "ctr": 0.009748427672955974,
+    "position": 19.174842767295598
+  },
+  "targets": [
+    {
+      "query": "event planner in lahore",
+      "position": 12.271428571428572,
+      "impressions": 70,
+      "clicks": 2,
+      "positionWeekAgo": 10.211267605633802,
+      "positionBaseline": 10.642857142857142,
+      "change": -2.1,
+      "page": "/"
+    },
+    {
+      "query": "event planners in lahore",
+      "position": 13.84,
+      "impressions": 75,
+      "clicks": 2,
+      "positionWeekAgo": 16.289156626506024,
+      "positionBaseline": 15.951807228915662,
+      "change": 2.4,
+      "page": "/"
+    },
+    {
+      "query": "best event planner in lahore",
+      "position": 12.355263157894736,
+      "impressions": 76,
+      "clicks": 1,
+      "positionWeekAgo": 12.729411764705882,
+      "positionBaseline": 12.593023255813954,
+      "change": 0.4,
+      "page": "/"
+    },
+    {
+      "query": "event planner lahore",
+      "position": 16.628865979381445,
+      "impressions": 97,
+      "clicks": 1,
+      "positionWeekAgo": 21.357798165137616,
+      "positionBaseline": 22.009615384615383,
+      "change": 4.7,
+      "page": "/"
+    },
+    {
+      "query": "event management company in lahore",
+      "position": 49.1875,
+      "impressions": 16,
+      "clicks": 0,
+      "positionWeekAgo": 44.05263157894737,
+      "positionBaseline": 44.05263157894737,
+      "change": -5.1,
+      "page": "/"
+    },
+    {
+      "query": "event management companies in lahore",
+      "position": 23.53061224489796,
+      "impressions": 49,
+      "clicks": 1,
+      "positionWeekAgo": 23.391304347826086,
+      "positionBaseline": 22.914893617021278,
+      "change": -0.1,
+      "page": "/"
+    },
+    {
+      "query": "wedding planner in lahore",
+      "position": 13.625,
+      "impressions": 8,
+      "clicks": 0,
+      "positionWeekAgo": 11.666666666666666,
+      "positionBaseline": 13,
+      "change": -2,
+      "page": "/"
+    },
+    {
+      "query": "wedding planner lahore",
+      "position": 15.285714285714286,
+      "impressions": 7,
+      "clicks": 0,
+      "positionWeekAgo": 18.4,
+      "positionBaseline": 18.4,
+      "change": 3.1,
+      "page": "/"
+    },
+    {
+      "query": "wedding event planner in lahore",
+      "position": 36,
+      "impressions": 16,
+      "clicks": 0,
+      "positionWeekAgo": 24.8125,
+      "positionBaseline": 24.8125,
+      "change": -11.2,
+      "page": "/"
+    },
+    {
+      "query": "wedding decorators lahore",
+      "position": null,
+      "impressions": 0,
+      "clicks": 0,
+      "positionWeekAgo": null,
+      "positionBaseline": null,
+      "change": null,
+      "page": "—"
+    },
+    {
+      "query": "wedding decorators in lahore",
+      "position": null,
+      "impressions": 0,
+      "clicks": 0,
+      "positionWeekAgo": null,
+      "positionBaseline": null,
+      "change": null,
+      "page": "—"
+    },
+    {
+      "query": "corporate event planner lahore",
+      "position": null,
+      "impressions": 0,
+      "clicks": 0,
+      "positionWeekAgo": null,
+      "positionBaseline": null,
+      "change": null,
+      "page": "—"
+    },
+    {
+      "query": "birthday event planner lahore",
+      "position": 43.5,
+      "impressions": 2,
+      "clicks": 0,
+      "positionWeekAgo": 43.5,
+      "positionBaseline": 43.5,
+      "change": 0,
+      "page": "/"
+    },
+    {
+      "query": "catering services lahore",
+      "position": null,
+      "impressions": 0,
+      "clicks": 0,
+      "positionWeekAgo": null,
+      "positionBaseline": null,
+      "change": null,
+      "page": "—"
+    }
+  ],
+  "opportunities": [
+    {
+      "query": "event planner lahore",
+      "clicks": 1,
+      "impressions": 97,
+      "ctr": 0.010309278350515464,
+      "position": 16.628865979381445
+    },
+    {
+      "query": "best event planner in lahore",
+      "clicks": 1,
+      "impressions": 76,
+      "ctr": 0.013157894736842105,
+      "position": 12.355263157894736
+    },
+    {
+      "query": "event planners in lahore",
+      "clicks": 2,
+      "impressions": 75,
+      "ctr": 0.02666666666666667,
+      "position": 13.84
+    },
+    {
+      "query": "event planner in lahore",
+      "clicks": 2,
+      "impressions": 70,
+      "ctr": 0.02857142857142857,
+      "position": 12.271428571428572
+    },
+    {
+      "query": "best event planners in lahore",
+      "clicks": 0,
+      "impressions": 28,
+      "ctr": 0,
+      "position": 7.928571428571429
+    },
+    {
+      "query": "event planning agency",
+      "clicks": 0,
+      "impressions": 28,
+      "ctr": 0,
+      "position": 9.678571428571429
+    },
+    {
+      "query": "wedding planning classes near me",
+      "clicks": 0,
+      "impressions": 25,
+      "ctr": 0,
+      "position": 5.92
+    },
+    {
+      "query": "event planner",
+      "clicks": 0,
+      "impressions": 24,
+      "ctr": 0,
+      "position": 5.25
+    },
+    {
+      "query": "event management lahore",
+      "clicks": 0,
+      "impressions": 23,
+      "ctr": 0,
+      "position": 14.173913043478262
+    },
+    {
+      "query": "al baraka events",
+      "clicks": 0,
+      "impressions": 22,
+      "ctr": 0,
+      "position": 6.863636363636363
+    },
+    {
+      "query": "book event planning company in lahore",
+      "clicks": 0,
+      "impressions": 22,
+      "ctr": 0,
+      "position": 9.318181818181818
+    },
+    {
+      "query": "event management company lahore",
+      "clicks": 1,
+      "impressions": 18,
+      "ctr": 0.05555555555555555,
+      "position": 19.166666666666668
+    },
+    {
+      "query": "best cultural event planner in lahore",
+      "clicks": 0,
+      "impressions": 15,
+      "ctr": 0,
+      "position": 6.066666666666666
+    },
+    {
+      "query": "best event organizer in lahore",
+      "clicks": 0,
+      "impressions": 15,
+      "ctr": 0,
+      "position": 18.8
+    },
+    {
+      "query": "luxury event planners in lahore",
+      "clicks": 0,
+      "impressions": 15,
+      "ctr": 0,
+      "position": 17.733333333333334
+    },
+    {
+      "query": "corporate event planner in lahore",
+      "clicks": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "position": 11.5
+    },
+    {
+      "query": "best corporate event planner in lahore",
+      "clicks": 0,
+      "impressions": 11,
+      "ctr": 0,
+      "position": 17.363636363636363
+    },
+    {
+      "query": "luxury event organizer in lahore",
+      "clicks": 0,
+      "impressions": 11,
+      "ctr": 0,
+      "position": 17.09090909090909
+    },
+    {
+      "query": "party planner packages in lahore",
+      "clicks": 0,
+      "impressions": 11,
+      "ctr": 0,
+      "position": 19.818181818181817
+    },
+    {
+      "query": "best event management in lahore",
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 16
+    }
+  ],
+  "ctrGaps": [
+    {
+      "query": "event management",
+      "clicks": 0,
+      "impressions": 48,
+      "ctr": 0,
+      "position": 3.7083333333333335
+    },
+    {
+      "query": "best event planners in lahore",
+      "clicks": 0,
+      "impressions": 28,
+      "ctr": 0,
+      "position": 7.928571428571429
+    },
+    {
+      "query": "event planning agency",
+      "clicks": 0,
+      "impressions": 28,
+      "ctr": 0,
+      "position": 9.678571428571429
+    },
+    {
+      "query": "event planning classes near me",
+      "clicks": 0,
+      "impressions": 27,
+      "ctr": 0,
+      "position": 3.074074074074074
+    },
+    {
+      "query": "wedding planning classes near me",
+      "clicks": 0,
+      "impressions": 25,
+      "ctr": 0,
+      "position": 5.92
+    },
+    {
+      "query": "event planner",
+      "clicks": 0,
+      "impressions": 24,
+      "ctr": 0,
+      "position": 5.25
+    },
+    {
+      "query": "al baraka events",
+      "clicks": 0,
+      "impressions": 22,
+      "ctr": 0,
+      "position": 6.863636363636363
+    },
+    {
+      "query": "book event planning company in lahore",
+      "clicks": 0,
+      "impressions": 22,
+      "ctr": 0,
+      "position": 9.318181818181818
+    }
+  ],
+  "movers": [
+    {
+      "query": "event planner lahore reviews",
+      "from": 30,
+      "to": 6.8,
+      "impressions": 10
+    },
+    {
+      "query": "venues in lahore",
+      "from": 62.5,
+      "to": 42.6,
+      "impressions": 11
+    },
+    {
+      "query": "event management in lahore",
+      "from": 50.4,
+      "to": 37.5,
+      "impressions": 22
+    },
+    {
+      "query": "event organizer charges in lahore",
+      "from": 71,
+      "to": 65.7,
+      "impressions": 10
+    },
+    {
+      "query": "event planner lahore",
+      "from": 21.4,
+      "to": 16.6,
+      "impressions": 97
+    },
+    {
+      "query": "ballroom lahore",
+      "from": 32.3,
+      "to": 27.7,
+      "impressions": 12
+    },
+    {
+      "query": "wedding venues in lahore",
+      "from": 25.4,
+      "to": 20.9,
+      "impressions": 11
+    },
+    {
+      "query": "luxury event planners in lahore",
+      "from": 21.4,
+      "to": 17.7,
+      "impressions": 15
+    },
+    {
+      "query": "event management lahore",
+      "from": 17.1,
+      "to": 14.2,
+      "impressions": 23
+    },
+    {
+      "query": "event planners in lahore",
+      "from": 16.3,
+      "to": 13.8,
+      "impressions": 75
+    },
+    {
+      "query": "wedding locations near me",
+      "from": 33.3,
+      "to": 31.2,
+      "impressions": 10
+    },
+    {
+      "query": "event planner in lahore",
+      "from": 10.2,
+      "to": 12.3,
+      "impressions": 70
+    },
+    {
+      "query": "event planner rates in lahore",
+      "from": 43.4,
+      "to": 45.7,
+      "impressions": 11
+    },
+    {
+      "query": "best cultural event planner in lahore",
+      "from": 1.6,
+      "to": 6.1,
+      "impressions": 15
+    },
+    {
+      "query": "event management company in lahore",
+      "from": 44.1,
+      "to": 49.2,
+      "impressions": 16
+    },
+    {
+      "query": "best party planner in lahore",
+      "from": 17.1,
+      "to": 22.8,
+      "impressions": 10
+    },
+    {
+      "query": "luxury event organizer in lahore",
+      "from": 11.2,
+      "to": 17.1,
+      "impressions": 11
+    },
+    {
+      "query": "professional event management company in lahore",
+      "from": 29.4,
+      "to": 35.5,
+      "impressions": 12
+    },
+    {
+      "query": "book event planning company in lahore",
+      "from": 2.9,
+      "to": 9.3,
+      "impressions": 22
+    },
+    {
+      "query": "party planner packages in lahore",
+      "from": 12.7,
+      "to": 19.8,
+      "impressions": 11
+    },
+    {
+      "query": "corporate event planner in lahore",
+      "from": 3.9,
+      "to": 11.5,
+      "impressions": 12
+    },
+    {
+      "query": "best venue booking in lahore",
+      "from": 17,
+      "to": 27.2,
+      "impressions": 10
+    },
+    {
+      "query": "wedding event planner in lahore",
+      "from": 24.8,
+      "to": 36,
+      "impressions": 16
+    },
+    {
+      "query": "best wedding planner in lahore",
+      "from": 19.7,
+      "to": 38.4,
+      "impressions": 13
+    }
+  ],
+  "cannibalisation": [
+    {
+      "query": "baraka events",
+      "pages": [
+        "/ (34 impr, pos 3.0)",
+        "/services/event-management (13 impr, pos 5.8)",
+        "/about (9 impr, pos 10.0)",
+        "/experiences (11 impr, pos 7.0)",
+        "/team (6 impr, pos 9.2)",
+        "/venues (16 impr, pos 6.0)"
+      ]
+    },
+    {
+      "query": "event management companies in lahore",
+      "pages": [
+        "/ (38 impr, pos 13.3)",
+        "/services/event-management (8 impr, pos 60.4)"
+      ]
+    },
+    {
+      "query": "barat events lahore",
+      "pages": [
+        "/ (5 impr, pos 31.8)",
+        "/experiences (9 impr, pos 62.9)"
+      ]
+    },
+    {
+      "query": "best event management company in lahore",
+      "pages": [
+        "/ (15 impr, pos 19.0)",
+        "/services/event-management (5 impr, pos 68.2)"
+      ]
+    },
+    {
+      "query": "event management company in lahore",
+      "pages": [
+        "/ (10 impr, pos 42.9)",
+        "/services/event-management (7 impr, pos 63.1)"
+      ]
+    },
+    {
+      "query": "professional event management company in lahore",
+      "pages": [
+        "/ (6 impr, pos 22.0)",
+        "/services/event-management (6 impr, pos 49.0)"
+      ]
+    }
+  ],
+  "indexingProblems": [],
+  "apiErrors": []
+}

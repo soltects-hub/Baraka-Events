@@ -1,0 +1,232 @@
+PASS desktop /: bar (44px) ends at 44 ≤ navbar top 68
+PASS desktop /: no horizontal scroll
+PASS desktop /: bar text not truncated 
+PASS desktop /: no JS errors 
+PASS desktop /: festive layer mounted
+PASS desktop /about: bar (44px) ends at 44 ≤ navbar top 44
+PASS desktop /about: no horizontal scroll
+PASS desktop /about: bar text not truncated 
+PASS desktop /about: no JS errors 
+PASS desktop /about: festive layer mounted
+PASS desktop /services: bar (44px) ends at 44 ≤ navbar top 44
+PASS desktop /services: no horizontal scroll
+PASS desktop /services: bar text not truncated 
+PASS desktop /services: no JS errors 
+PASS desktop /services: festive layer mounted
+PASS scrolled: navbar at top (0), bar scrolled away (-352)
+PASS desktop /services/wedding-planning: bar (44px) ends at 44 ≤ navbar top 44
+PASS desktop /services/wedding-planning: no horizontal scroll
+PASS desktop /services/wedding-planning: bar text not truncated 
+PASS desktop /services/wedding-planning: no JS errors 
+PASS desktop /services/wedding-planning: festive layer mounted
+PASS desktop /team: bar (44px) ends at 44 ≤ navbar top 44
+PASS desktop /team: no horizontal scroll
+PASS desktop /team: bar text not truncated 
+PASS desktop /team: no JS errors 
+PASS desktop /team: festive layer mounted
+PASS desktop /blog: bar (44px) ends at 44 ≤ navbar top 44
+PASS desktop /blog: no horizontal scroll
+PASS desktop /blog: bar text not truncated 
+PASS desktop /blog: no JS errors 
+PASS desktop /blog: festive layer mounted
+PASS desktop /contact: bar (44px) ends at 44 ≤ navbar top 44
+PASS desktop /contact: no horizontal scroll
+PASS desktop /contact: bar text not truncated 
+PASS desktop /contact: no JS errors 
+PASS desktop /contact: festive layer mounted
+PASS desktop /celebration-edit-2027: bar (44px) ends at 44 ≤ navbar top 44
+PASS desktop /celebration-edit-2027: no horizontal scroll
+PASS desktop /celebration-edit-2027: bar text not truncated 
+PASS desktop /celebration-edit-2027: no JS errors 
+PASS laptop /: bar (44px) ends at 44 ≤ navbar top 68
+PASS laptop /: no horizontal scroll
+PASS laptop /: bar text not truncated 
+PASS laptop /: no JS errors 
+PASS laptop /: festive layer mounted
+PASS laptop /about: bar (44px) ends at 44 ≤ navbar top 44
+PASS laptop /about: no horizontal scroll
+PASS laptop /about: bar text not truncated 
+PASS laptop /about: no JS errors 
+PASS laptop /about: festive layer mounted
+PASS laptop /services: bar (44px) ends at 44 ≤ navbar top 44
+PASS laptop /services: no horizontal scroll
+PASS laptop /services: bar text not truncated 
+PASS laptop /services: no JS errors 
+PASS laptop /services: festive layer mounted
+PASS laptop /services/wedding-planning: bar (44px) ends at 44 ≤ navbar top 44
+PASS laptop /services/wedding-planning: no horizontal scroll
+PASS laptop /services/wedding-planning: bar text not truncated 
+PASS laptop /services/wedding-planning: no JS errors 
+PASS laptop /services/wedding-planning: festive layer mounted
+PASS laptop /team: bar (44px) ends at 44 ≤ navbar top 44
+PASS laptop /team: no horizontal scroll
+PASS laptop /team: bar text not truncated 
+PASS laptop /team: no JS errors 
+PASS laptop /team: festive layer mounted
+PASS laptop /blog: bar (44px) ends at 44 ≤ navbar top 44
+PASS laptop /blog: no horizontal scroll
+PASS laptop /blog: bar text not truncated 
+PASS laptop /blog: no JS errors 
+PASS laptop /blog: festive layer mounted
+PASS laptop /contact: bar (44px) ends at 44 ≤ navbar top 44
+PASS laptop /contact: no horizontal scroll
+PASS laptop /contact: bar text not truncated 
+PASS laptop /contact: no JS errors 
+PASS laptop /contact: festive layer mounted
+PASS laptop /celebration-edit-2027: bar (44px) ends at 44 ≤ navbar top 44
+PASS laptop /celebration-edit-2027: no horizontal scroll
+PASS laptop /celebration-edit-2027: bar text not truncated 
+PASS laptop /celebration-edit-2027: no JS errors 
+PASS tablet /: bar (44px) ends at 44 ≤ navbar top 68
+PASS tablet /: no horizontal scroll
+PASS tablet /: bar text not truncated 
+PASS tablet /: no JS errors 
+PASS tablet /: festive layer mounted
+PASS tablet /about: bar (44px) ends at 44 ≤ navbar top 44
+PASS tablet /about: no horizontal scroll
+PASS tablet /about: bar text not truncated 
+PASS tablet /about: no JS errors 
+PASS tablet /about: festive layer mounted
+PASS tablet /services: bar (44px) ends at 44 ≤ navbar top 44
+PASS tablet /services: no horizontal scroll
+PASS tablet /services: bar text not truncated 
+PASS tablet /services: no JS errors 
+PASS tablet /services: festive layer mounted
+PASS tablet /services/wedding-planning: bar (44px) ends at 44 ≤ navbar top 44
+PASS tablet /services/wedding-planning: no horizontal scroll
+PASS tablet /services/wedding-planning: bar text not truncated 
+PASS tablet /services/wedding-planning: no JS errors 
+PASS tablet /services/wedding-planning: festive layer mounted
+PASS tablet /team: bar (44px) ends at 44 ≤ navbar top 44
+PASS tablet /team: no horizontal scroll
+PASS tablet /team: bar text not truncated 
+PASS tablet /team: no JS errors 
+PASS tablet /team: festive layer mounted
+PASS tablet /blog: bar (44px) ends at 44 ≤ navbar top 44
+PASS tablet /blog: no horizontal scroll
+PASS tablet /blog: bar text not truncated 
+PASS tablet /blog: no JS errors 
+PASS tablet /blog: festive layer mounted
+PASS tablet /contact: bar (44px) ends at 44 ≤ navbar top 44
+PASS tablet /contact: no horizontal scroll
+PASS tablet /contact: bar text not truncated 
+PASS tablet /contact: no JS errors 
+PASS tablet /contact: festive layer mounted
+PASS tablet /celebration-edit-2027: bar (44px) ends at 44 ≤ navbar top 44
+PASS tablet /celebration-edit-2027: no horizontal scroll
+PASS tablet /celebration-edit-2027: bar text not truncated 
+PASS tablet /celebration-edit-2027: no JS errors 
+PASS mobile /: bar (48px) ends at 48 ≤ navbar top 60
+PASS mobile /: no horizontal scroll
+PASS mobile /: bar text not truncated 
+PASS mobile /: no JS errors 
+PASS mobile /: festive layer mounted
+PASS mobile /: dismiss target 40,40
+PASS mobile /about: bar (48px) ends at 48 ≤ navbar top 48
+PASS mobile /about: no horizontal scroll
+PASS mobile /about: bar text not truncated 
+PASS mobile /about: no JS errors 
+PASS mobile /about: festive layer mounted
+PASS mobile /about: dismiss target 40,40
+PASS mobile /services: bar (48px) ends at 48 ≤ navbar top 48
+PASS mobile /services: no horizontal scroll
+PASS mobile /services: bar text not truncated 
+PASS mobile /services: no JS errors 
+PASS mobile /services: festive layer mounted
+PASS mobile /services: dismiss target 40,40
+PASS mobile /services/wedding-planning: bar (48px) ends at 48 ≤ navbar top 48
+PASS mobile /services/wedding-planning: no horizontal scroll
+PASS mobile /services/wedding-planning: bar text not truncated 
+PASS mobile /services/wedding-planning: no JS errors 
+PASS mobile /services/wedding-planning: festive layer mounted
+PASS mobile /services/wedding-planning: dismiss target 40,40
+PASS mobile /team: bar (48px) ends at 48 ≤ navbar top 48
+PASS mobile /team: no horizontal scroll
+PASS mobile /team: bar text not truncated 
+PASS mobile /team: no JS errors 
+PASS mobile /team: festive layer mounted
+PASS mobile /team: dismiss target 40,40
+PASS mobile /blog: bar (48px) ends at 48 ≤ navbar top 48
+PASS mobile /blog: no horizontal scroll
+PASS mobile /blog: bar text not truncated 
+PASS mobile /blog: no JS errors 
+PASS mobile /blog: festive layer mounted
+PASS mobile /blog: dismiss target 40,40
+PASS mobile /contact: bar (48px) ends at 48 ≤ navbar top 48
+PASS mobile /contact: no horizontal scroll
+PASS mobile /contact: bar text not truncated 
+PASS mobile /contact: no JS errors 
+PASS mobile /contact: festive layer mounted
+PASS mobile /contact: dismiss target 40,40
+PASS mobile /celebration-edit-2027: bar (48px) ends at 48 ≤ navbar top 48
+PASS mobile /celebration-edit-2027: no horizontal scroll
+PASS mobile /celebration-edit-2027: bar text not truncated 
+PASS mobile /celebration-edit-2027: no JS errors 
+PASS mobile /celebration-edit-2027: dismiss target 40,40
+PASS small /: bar (48px) ends at 48 ≤ navbar top 60
+PASS small /: no horizontal scroll
+PASS small /: bar text not truncated 
+PASS small /: no JS errors 
+PASS small /: festive layer mounted
+PASS small /: dismiss target 40,40
+PASS small /about: bar (48px) ends at 48 ≤ navbar top 48
+PASS small /about: no horizontal scroll
+PASS small /about: bar text not truncated 
+PASS small /about: no JS errors 
+PASS small /about: festive layer mounted
+PASS small /about: dismiss target 40,40
+PASS small /services: bar (48px) ends at 48 ≤ navbar top 48
+PASS small /services: no horizontal scroll
+PASS small /services: bar text not truncated 
+PASS small /services: no JS errors 
+PASS small /services: festive layer mounted
+PASS small /services: dismiss target 40,40
+PASS small /services/wedding-planning: bar (48px) ends at 48 ≤ navbar top 48
+PASS small /services/wedding-planning: no horizontal scroll
+PASS small /services/wedding-planning: bar text not truncated 
+PASS small /services/wedding-planning: no JS errors 
+PASS small /services/wedding-planning: festive layer mounted
+PASS small /services/wedding-planning: dismiss target 40,40
+PASS small /team: bar (48px) ends at 48 ≤ navbar top 48
+PASS small /team: no horizontal scroll
+PASS small /team: bar text not truncated 
+PASS small /team: no JS errors 
+PASS small /team: festive layer mounted
+PASS small /team: dismiss target 40,40
+PASS small /blog: bar (48px) ends at 48 ≤ navbar top 48
+PASS small /blog: no horizontal scroll
+PASS small /blog: bar text not truncated 
+PASS small /blog: no JS errors 
+PASS small /blog: festive layer mounted
+PASS small /blog: dismiss target 40,40
+PASS small /contact: bar (48px) ends at 48 ≤ navbar top 48
+PASS small /contact: no horizontal scroll
+PASS small /contact: bar text not truncated 
+PASS small /contact: no JS errors 
+PASS small /contact: festive layer mounted
+PASS small /contact: dismiss target 40,40
+PASS small /celebration-edit-2027: bar (48px) ends at 48 ≤ navbar top 48
+PASS small /celebration-edit-2027: no horizontal scroll
+PASS small /celebration-edit-2027: bar text not truncated 
+PASS small /celebration-edit-2027: no JS errors 
+PASS small /celebration-edit-2027: dismiss target 40,40
+PASS bar CTA opens /celebration-edit-2027
+PASS campaign H1 "THE 2027 Celebration EDIT"
+PASS campaign page robots "noindex, nofollow"
+PASS campaign canonical https://www.barakaevents.com/celebration-edit-2027
+PASS privileges and terms sections present
+PASS campaign WhatsApp CTAs 2, call 1
+PASS draft notice visible on preview (offers marked awaiting approval)
+PASS campaign page states no prices or discounts
+PASS bar CTA on campaign page scrolls to privileges (top 202)
+PASS dismiss removes bar; navbar 28.12339973449707 → 13.5899019241333; --promo-h 0px
+PASS dismissal remembered from first paint after reload (absent)
+PASS ?campaign=off: no bar, no festive layer (navbar top 24)
+PASS reduced motion /: 0 running campaign animations
+PASS reduced motion /celebration-edit-2027: 0 running campaign animations
+PASS WhatsApp CTA → generate_lead(whatsapp, campaign_hero) [["whatsapp","campaign_hero","/celebration-edit-2027"],["phone","campaign_final","/celebration-edit-2027"]]
+PASS call CTA → generate_lead(phone, campaign_final)
+PASS exactly 2 lead events (2)
+PASS dismissing the bar sends no lead event (0)
+
+ALL PASSED

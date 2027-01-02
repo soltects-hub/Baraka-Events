@@ -1,0 +1,62 @@
+PASS desktop /: font CSS is Raleway + EB Garamond
+PASS desktop /: H1 font "EB Garamond", Garamond, "Times New Roman", serif
+PASS desktop /: body font Raleway, "Helvetica Neue", Arial, sans-serif
+PASS desktop /: faces loaded EB Garamond,Raleway
+PASS desktop /: no horizontal scroll
+PASS desktop /: no JS errors 
+PASS desktop /about: font CSS is Raleway + EB Garamond
+PASS desktop /about: H1 font "EB Garamond", Garamond, "Times New Roman", serif
+PASS desktop /about: body font Raleway, "Helvetica Neue", Arial, sans-serif
+PASS desktop /about: faces loaded EB Garamond,Raleway
+PASS desktop /about: no horizontal scroll
+PASS desktop /about: no JS errors 
+PASS desktop /services/wedding-planning: font CSS is Raleway + EB Garamond
+PASS desktop /services/wedding-planning: H1 font "EB Garamond", Garamond, "Times New Roman", serif
+PASS desktop /services/wedding-planning: body font Raleway, "Helvetica Neue", Arial, sans-serif
+PASS desktop /services/wedding-planning: faces loaded EB Garamond,Raleway
+PASS desktop /services/wedding-planning: no horizontal scroll
+PASS desktop /services/wedding-planning: no JS errors 
+PASS desktop /contact: font CSS is Raleway + EB Garamond
+PASS desktop /contact: H1 font "EB Garamond", Garamond, "Times New Roman", serif
+PASS desktop /contact: body font Raleway, "Helvetica Neue", Arial, sans-serif
+PASS desktop /contact: faces loaded EB Garamond,Raleway
+PASS desktop /contact: no horizontal scroll
+PASS desktop /contact: no JS errors 
+PASS desktop /blog: font CSS is Raleway + EB Garamond
+PASS desktop /blog: H1 font "EB Garamond", Garamond, "Times New Roman", serif
+PASS desktop /blog: body font Raleway, "Helvetica Neue", Arial, sans-serif
+PASS desktop /blog: faces loaded EB Garamond,Raleway
+PASS desktop /blog: no horizontal scroll
+PASS desktop /blog: no JS errors 
+PASS mobile /: font CSS is Raleway + EB Garamond
+PASS mobile /: H1 font "EB Garamond", Garamond, "Times New Roman", serif
+PASS mobile /: body font Raleway, "Helvetica Neue", Arial, sans-serif
+PASS mobile /: faces loaded EB Garamond,Raleway
+PASS mobile /: no horizontal scroll
+PASS mobile /: no JS errors 
+PASS mobile /about: font CSS is Raleway + EB Garamond
+PASS mobile /about: H1 font "EB Garamond", Garamond, "Times New Roman", serif
+PASS mobile /about: body font Raleway, "Helvetica Neue", Arial, sans-serif
+PASS mobile /about: faces loaded EB Garamond,Raleway
+PASS mobile /about: no horizontal scroll
+PASS mobile /about: no JS errors 
+PASS mobile /services/wedding-planning: font CSS is Raleway + EB Garamond
+PASS mobile /services/wedding-planning: H1 font "EB Garamond", Garamond, "Times New Roman", serif
+PASS mobile /services/wedding-planning: body font Raleway, "Helvetica Neue", Arial, sans-serif
+PASS mobile /services/wedding-planning: faces loaded EB Garamond,Raleway
+PASS mobile /services/wedding-planning: no horizontal scroll
+PASS mobile /services/wedding-planning: no JS errors 
+PASS mobile /contact: font CSS is Raleway + EB Garamond
+PASS mobile /contact: H1 font "EB Garamond", Garamond, "Times New Roman", serif
+PASS mobile /contact: body font Raleway, "Helvetica Neue", Arial, sans-serif
+PASS mobile /contact: faces loaded EB Garamond,Raleway
+PASS mobile /contact: no horizontal scroll
+PASS mobile /contact: no JS errors 
+PASS mobile /blog: font CSS is Raleway + EB Garamond
+PASS mobile /blog: H1 font "EB Garamond", Garamond, "Times New Roman", serif
+PASS mobile /blog: body font Raleway, "Helvetica Neue", Arial, sans-serif
+PASS mobile /blog: faces loaded EB Garamond,Raleway
+PASS mobile /blog: no horizontal scroll
+PASS mobile /blog: no JS errors 
+
+ALL PASSED

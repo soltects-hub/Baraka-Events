@@ -1,0 +1,1272 @@
+{
+  "generatedAt": "2026-12-01T07:30:44.791Z",
+  "autocompleteRequests": 99,
+  "autocompleteErrors": 0,
+  "siteAnswerSnippets": 689,
+  "comparedWith": "2026-11-30",
+  "questions": [
+    {
+      "question": "event planner lahore price list",
+      "source": "autocomplete+search-console",
+      "impressions": 1,
+      "position": 48,
+      "category": "Pricing and budget",
+      "answered": true,
+      "answeredBy": "/blog/event-planning-cost-budget-lahore (heading: Why we do not publish an event planner price list)"
+    },
+    {
+      "question": "best event planner lahore",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Other",
+      "answered": true,
+      "answeredBy": "/ (faq: How early should I book a wedding planner in Lahore?)"
+    },
+    {
+      "question": "best event planners in lahore with price",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Pricing and budget",
+      "answered": true,
+      "answeredBy": "/blog (heading: What Event Planning in Lahore Costs, and How to Spend Less)"
+    },
+    {
+      "question": "best party planner in lahore",
+      "source": "autocomplete+search-console",
+      "impressions": 10,
+      "position": 22.8,
+      "category": "Birthday events",
+      "answered": true,
+      "answeredBy": "/experiences (heading: Private Event Planning for Birthdays, Anniversaries and Enga)"
+    },
+    {
+      "question": "best event planner in dha lahore",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Other",
+      "answered": false,
+      "answeredBy": null
+    },
+    {
+      "question": "best wedding event planner in lahore",
+      "source": "autocomplete+search-console",
+      "impressions": 2,
+      "position": 3.5,
+      "category": "Wedding planning",
+      "answered": true,
+      "answeredBy": "/ (faq: How early should I book a wedding planner in Lahore?)"
+    },
+    {
+      "question": "best birthday event planner in lahore",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Birthday events",
+      "answered": true,
+      "answeredBy": "/experiences (heading: Private Event Planning for Birthdays, Anniversaries and Enga)"
+    },
+    {
+      "question": "best corporate event planner in lahore",
+      "source": "autocomplete+search-console",
+      "impressions": 11,
+      "position": 17.4,
+      "category": "Corporate events",
+      "answered": true,
+      "answeredBy": "/experiences (heading: Corporate Event Management in Lahore)"
+    },
+    {
+      "question": "best wedding planner in lahore",
+      "source": "autocomplete+search-console",
+      "impressions": 13,
+      "position": 38.4,
+      "category": "Wedding planning",
+      "answered": true,
+      "answeredBy": "/ (faq: How early should I book a wedding planner in Lahore?)"
+    },
+    {
+      "question": "how to be the best wedding planner",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Event logistics",
+      "answered": true,
+      "answeredBy": "/ (faq: How early should I book a wedding planner in Lahore?)"
+    },
+    {
+      "question": "what is mehndi event",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Mehndi, Barat, Walima",
+      "answered": true,
+      "answeredBy": "/experiences (heading: Mehndi Planning & Decoration)"
+    },
+    {
+      "question": "what is mehndi ceremony",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Mehndi, Barat, Walima",
+      "answered": false,
+      "answeredBy": null
+    },
+    {
+      "question": "what is mehndi ceremony in pakistan",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Mehndi, Barat, Walima",
+      "answered": false,
+      "answeredBy": null
+    },
+    {
+      "question": "what is mehndi ceremony called in english",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Mehndi, Barat, Walima",
+      "answered": false,
+      "answeredBy": null
+    },
+    {
+      "question": "what is a mehndi wedding event",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Mehndi, Barat, Walima",
+      "answered": true,
+      "answeredBy": "/blog (heading: Wedding Event Timeline: From Mehndi to Walima)"
+    },
+    {
+      "question": "what is a mehndi party",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Mehndi, Barat, Walima",
+      "answered": false,
+      "answeredBy": null
+    },
+    {
+      "question": "what happens at a mehndi party",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Mehndi, Barat, Walima",
+      "answered": true,
+      "answeredBy": "/services/mehndi-events (faq: Can mehndi and baraat happen on different days?)"
+    },
+    {
+      "question": "best color for mehndi event",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Mehndi, Barat, Walima",
+      "answered": false,
+      "answeredBy": null
+    },
+    {
+      "question": "what is walima event",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Mehndi, Barat, Walima",
+      "answered": true,
+      "answeredBy": "/ (heading: The Walima Floor)"
+    },
+    {
+      "question": "why is walima celebrated",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Mehndi, Barat, Walima",
+      "answered": false,
+      "answeredBy": null
+    },
+    {
+      "question": "what is walima function",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Mehndi, Barat, Walima",
+      "answered": false,
+      "answeredBy": null
+    },
+    {
+      "question": "what is walima ceremony",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Mehndi, Barat, Walima",
+      "answered": false,
+      "answeredBy": null
+    },
+    {
+      "question": "what is the purpose of a walima",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Mehndi, Barat, Walima",
+      "answered": false,
+      "answeredBy": null
+    },
+    {
+      "question": "what is barat event",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Mehndi, Barat, Walima",
+      "answered": true,
+      "answeredBy": "/experiences (heading: Baraat (Barat) & Nikkah (Nikah) Coordination)"
+    },
+    {
+      "question": "how much is a nikkah ceremony",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Pricing and budget",
+      "answered": true,
+      "answeredBy": "/services (heading: Nikkah Ceremony Planning in Lahore)"
+    },
+    {
+      "question": "how long does a nikah ceremony take",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Mehndi, Barat, Walima",
+      "answered": true,
+      "answeredBy": "/services/nikkah-events (faq: How long does the ceremony itself take?)"
+    },
+    {
+      "question": "how much does a nikkah cost",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Pricing and budget",
+      "answered": true,
+      "answeredBy": "/services/nikkah-events (faq: How much does nikkah planning cost in Lahore?)"
+    },
+    {
+      "question": "how is a nikah ceremony performed",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Mehndi, Barat, Walima",
+      "answered": false,
+      "answeredBy": null
+    },
+    {
+      "question": "what happens in a nikah ceremony",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Mehndi, Barat, Walima",
+      "answered": false,
+      "answeredBy": null
+    },
+    {
+      "question": "what is a nikah ceremony",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Mehndi, Barat, Walima",
+      "answered": false,
+      "answeredBy": null
+    },
+    {
+      "question": "what is nikkah ceremony",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Mehndi, Barat, Walima",
+      "answered": true,
+      "answeredBy": "/services (heading: Nikkah Ceremony Planning in Lahore)"
+    },
+    {
+      "question": "what is nikah ceremony",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Mehndi, Barat, Walima",
+      "answered": false,
+      "answeredBy": null
+    },
+    {
+      "question": "what is nikah ceremony in islam",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Mehndi, Barat, Walima",
+      "answered": false,
+      "answeredBy": null
+    },
+    {
+      "question": "what is a nikkah ceremony like",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Mehndi, Barat, Walima",
+      "answered": true,
+      "answeredBy": "/services (heading: Nikkah Ceremony Planning in Lahore)"
+    },
+    {
+      "question": "what is nikkah celebration",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Mehndi, Barat, Walima",
+      "answered": false,
+      "answeredBy": null
+    },
+    {
+      "question": "what is involved in a nikkah ceremony",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Mehndi, Barat, Walima",
+      "answered": true,
+      "answeredBy": "/services (heading: Nikkah Ceremony Planning in Lahore)"
+    },
+    {
+      "question": "what is said during a nikkah ceremony",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Mehndi, Barat, Walima",
+      "answered": false,
+      "answeredBy": null
+    },
+    {
+      "question": "how to perform nikah ceremony",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Mehndi, Barat, Walima",
+      "answered": false,
+      "answeredBy": null
+    },
+    {
+      "question": "how to plan a nikkah ceremony",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Mehndi, Barat, Walima",
+      "answered": true,
+      "answeredBy": "/services (heading: Nikkah Ceremony Planning in Lahore)"
+    },
+    {
+      "question": "how does nikkah ceremony work",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Mehndi, Barat, Walima",
+      "answered": true,
+      "answeredBy": "/services (heading: Nikkah Ceremony Planning in Lahore)"
+    },
+    {
+      "question": "what to wear to nikah ceremony",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Mehndi, Barat, Walima",
+      "answered": false,
+      "answeredBy": null
+    },
+    {
+      "question": "best nikkah ceremony",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Mehndi, Barat, Walima",
+      "answered": true,
+      "answeredBy": "/services (heading: Nikkah Ceremony Planning in Lahore)"
+    },
+    {
+      "question": "best gift for nikkah ceremony",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Mehndi, Barat, Walima",
+      "answered": true,
+      "answeredBy": "/services (heading: Nikkah Ceremony Planning in Lahore)"
+    },
+    {
+      "question": "best songs for nikkah ceremony",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Mehndi, Barat, Walima",
+      "answered": true,
+      "answeredBy": "/services (heading: Nikkah Ceremony Planning in Lahore)"
+    },
+    {
+      "question": "best wishes for nikah ceremony",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Mehndi, Barat, Walima",
+      "answered": false,
+      "answeredBy": null
+    },
+    {
+      "question": "can mahr be given after nikah",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Mehndi, Barat, Walima",
+      "answered": false,
+      "answeredBy": null
+    },
+    {
+      "question": "what is a nikah wedding",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Mehndi, Barat, Walima",
+      "answered": false,
+      "answeredBy": null
+    },
+    {
+      "question": "who pays for nikkah ceremony",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Mehndi, Barat, Walima",
+      "answered": true,
+      "answeredBy": "/services (heading: Nikkah Ceremony Planning in Lahore)"
+    },
+    {
+      "question": "who does the nikkah ceremony",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Mehndi, Barat, Walima",
+      "answered": true,
+      "answeredBy": "/services (heading: Nikkah Ceremony Planning in Lahore)"
+    },
+    {
+      "question": "who can perform a nikah ceremony",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Mehndi, Barat, Walima",
+      "answered": false,
+      "answeredBy": null
+    },
+    {
+      "question": "who can perform nikah",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Mehndi, Barat, Walima",
+      "answered": false,
+      "answeredBy": null
+    },
+    {
+      "question": "best wedding catering in lahore",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Catering and menus",
+      "answered": true,
+      "answeredBy": "/blog (heading: Luxury Wedding Catering in Lahore: Menus and Live Stations)"
+    },
+    {
+      "question": "per head catering price wedding in lahore",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Pricing and budget",
+      "answered": false,
+      "answeredBy": null
+    },
+    {
+      "question": "average wedding catering cost for 150",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Pricing and budget",
+      "answered": false,
+      "answeredBy": null
+    },
+    {
+      "question": "wedding catering menu list in hindi",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Catering and menus",
+      "answered": false,
+      "answeredBy": null
+    },
+    {
+      "question": "best wedding decor in lahore",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Decoration and themes",
+      "answered": true,
+      "answeredBy": "/experiences (heading: Wedding Stage & Decor Design)"
+    },
+    {
+      "question": "what is a corporate event",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Corporate events",
+      "answered": true,
+      "answeredBy": "/ (faq: Do you plan corporate events as well as weddings?)"
+    },
+    {
+      "question": "best birthday celebration in lahore",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Birthday events",
+      "answered": true,
+      "answeredBy": "/services/event-decoration (heading: Decor for Birthdays and Private Celebrations)"
+    },
+    {
+      "question": "best birthday party places in lahore",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Birthday events",
+      "answered": false,
+      "answeredBy": null
+    },
+    {
+      "question": "how much do event management companies charge",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Pricing and budget",
+      "answered": true,
+      "answeredBy": "/blog (heading: What Event Planning in Lahore Costs, and How to Spend Less)"
+    },
+    {
+      "question": "how event management company works",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Other",
+      "answered": true,
+      "answeredBy": "/blog/how-to-choose-wedding-planner-lahore (heading: Can a wedding planner work with vendors we have already book)"
+    },
+    {
+      "question": "what is event management company",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Other",
+      "answered": true,
+      "answeredBy": "/ (faq: How early should I book a wedding planner in Lahore?)"
+    },
+    {
+      "question": "what is an event planning company",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Event logistics",
+      "answered": true,
+      "answeredBy": "/ (faq: How early should I book a wedding planner in Lahore?)"
+    },
+    {
+      "question": "what does event management company do",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Other",
+      "answered": true,
+      "answeredBy": "/ (faq: How early should I book a wedding planner in Lahore?)"
+    },
+    {
+      "question": "what is the work of event management company",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Other",
+      "answered": true,
+      "answeredBy": "/blog/how-to-choose-wedding-planner-lahore (heading: Can a wedding planner work with vendors we have already book)"
+    },
+    {
+      "question": "what do event management companies do",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Other",
+      "answered": true,
+      "answeredBy": "/ (faq: How early should I book a wedding planner in Lahore?)"
+    },
+    {
+      "question": "which event management company did ambani wedding",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Wedding planning",
+      "answered": false,
+      "answeredBy": null
+    },
+    {
+      "question": "who is event management company",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Other",
+      "answered": true,
+      "answeredBy": "/ (faq: How early should I book a wedding planner in Lahore?)"
+    },
+    {
+      "question": "best event management company",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Other",
+      "answered": true,
+      "answeredBy": "/ (faq: How early should I book a wedding planner in Lahore?)"
+    },
+    {
+      "question": "best event management company in thrissur",
+      "source": "autocomplete",
+      "impressions": null,
+      "position": null,
+      "category": "Other",
+      "answered": false,
+      "answeredBy": null
+    },
+    {
+      "question": "best event planner in lahore",
+      "source": "search-console",
+      "impressions": 76,
+      "position": 12.4,
+      "category": "Other",
+      "answered": true,
+      "answeredBy": "/ (faq: How early should I book a wedding planner in Lahore?)"
+    },
+    {
+      "question": "best birthday event planner near me",
+      "source": "search-console",
+      "impressions": 1,
+      "position": 1,
+      "category": "Birthday events",
+      "answered": true,
+      "answeredBy": "/experiences (heading: Private Event Planning for Birthdays, Anniversaries and Enga)"
+    },
+    {
+      "question": "best bridal event planner in lahore",
+      "source": "search-console",
+      "impressions": 5,
+      "position": 69.6,
+      "category": "Other",
+      "answered": false,
+      "answeredBy": null
+    },
+    {
+      "question": "best caterers in lahore",
+      "source": "search-console",
+      "impressions": 3,
+      "position": 22.7,
+      "category": "Catering and menus",
+      "answered": true,
+      "answeredBy": "/blog (heading: Luxury Wedding Catering in Lahore: Menus and Live Stations)"
+    },
+    {
+      "question": "best charity event planner in lahore",
+      "source": "search-console",
+      "impressions": 1,
+      "position": 50,
+      "category": "Other",
+      "answered": false,
+      "answeredBy": null
+    },
+    {
+      "question": "best conference hall in lahore",
+      "source": "search-console",
+      "impressions": 1,
+      "position": 6,
+      "category": "Venues",
+      "answered": false,
+      "answeredBy": null
+    },
+    {
+      "question": "best conference planner in lahore",
+      "source": "search-console",
+      "impressions": 7,
+      "position": 18,
+      "category": "Corporate events",
+      "answered": true,
+      "answeredBy": "/experiences (heading: Conference & Summit Management)"
+    },
+    {
+      "question": "best corporate dinner planner in lahore",
+      "source": "search-console",
+      "impressions": 7,
+      "position": 24.1,
+      "category": "Corporate events",
+      "answered": true,
+      "answeredBy": "/experiences (heading: Corporate Event Management in Lahore)"
+    },
+    {
+      "question": "best cultural event planner in lahore",
+      "source": "search-console",
+      "impressions": 15,
+      "position": 6.1,
+      "category": "Other",
+      "answered": false,
+      "answeredBy": null
+    },
+    {
+      "question": "best destination wedding planner in lahore",
+      "source": "search-console",
+      "impressions": 1,
+      "position": 36,
+      "category": "Wedding planning",
+      "answered": true,
+      "answeredBy": "/ (faq: How early should I book a wedding planner in Lahore?)"
+    },
+    {
+      "question": "best eid event planner in lahore",
+      "source": "search-console",
+      "impressions": 1,
+      "position": 36,
+      "category": "Other",
+      "answered": false,
+      "answeredBy": null
+    },
+    {
+      "question": "best event company in lahore",
+      "source": "search-console",
+      "impressions": 6,
+      "position": 21.5,
+      "category": "Other",
+      "answered": true,
+      "answeredBy": "/ (faq: How early should I book a wedding planner in Lahore?)"
+    },
+    {
+      "question": "best event decor in lahore",
+      "source": "search-console",
+      "impressions": 1,
+      "position": 53,
+      "category": "Decoration and themes",
+      "answered": true,
+      "answeredBy": "/experiences (heading: Walima Hosting & Decor)"
+    },
+    {
+      "question": "best event decor wale in lahore",
+      "source": "search-console",
+      "impressions": 3,
+      "position": 63.3,
+      "category": "Decoration and themes",
+      "answered": false,
+      "answeredBy": null
+    },
+    {
+      "question": "best event management companies",
+      "source": "search-console",
+      "impressions": 1,
+      "position": 2,
+      "category": "Other",
+      "answered": true,
+      "answeredBy": "/ (faq: How early should I book a wedding planner in Lahore?)"
+    },
+    {
+      "question": "best event management companies in lahore",
+      "source": "search-console",
+      "impressions": 9,
+      "position": 23.4,
+      "category": "Other",
+      "answered": true,
+      "answeredBy": "/ (faq: How early should I book a wedding planner in Lahore?)"
+    },
+    {
+      "question": "best event management companies in pakistan",
+      "source": "search-console",
+      "impressions": 1,
+      "position": 2,
+      "category": "Other",
+      "answered": true,
+      "answeredBy": "/ (faq: How early should I book a wedding planner in Lahore?)"
+    },
+    {
+      "question": "best event management company in lahore",
+      "source": "search-console",
+      "impressions": 21,
+      "position": 30.3,
+      "category": "Other",
+      "answered": true,
+      "answeredBy": "/ (faq: How early should I book a wedding planner in Lahore?)"
+    },
+    {
+      "question": "best event management company near me",
+      "source": "search-console",
+      "impressions": 2,
+      "position": 68.5,
+      "category": "Other",
+      "answered": true,
+      "answeredBy": "/ (faq: How early should I book a wedding planner in Lahore?)"
+    },
+    {
+      "question": "best event management in lahore",
+      "source": "search-console",
+      "impressions": 10,
+      "position": 16,
+      "category": "Other",
+      "answered": true,
+      "answeredBy": "/ (faq: How early should I book a wedding planner in Lahore?)"
+    },
+    {
+      "question": "best event organisers near me",
+      "source": "search-console",
+      "impressions": 1,
+      "position": 9,
+      "category": "Other",
+      "answered": true,
+      "answeredBy": "/ (faq: How early should I book a wedding planner in Lahore?)"
+    },
+    {
+      "question": "best event organizer in lahore",
+      "source": "search-console",
+      "impressions": 15,
+      "position": 18.8,
+      "category": "Other",
+      "answered": true,
+      "answeredBy": "/ (faq: How early should I book a wedding planner in Lahore?)"
+    },
+    {
+      "question": "best event organizer near me",
+      "source": "search-console",
+      "impressions": 1,
+      "position": 19,
+      "category": "Other",
+      "answered": true,
+      "answeredBy": "/ (faq: How early should I book a wedding planner in Lahore?)"
+    },
+    {
+      "question": "best event organizers in lahore",
+      "source": "search-console",
+      "impressions": 2,
+      "position": 21,
+      "category": "Other",
+      "answered": true,
+      "answeredBy": "/ (faq: How early should I book a wedding planner in Lahore?)"
+    },
+    {
+      "question": "best event planner",
+      "source": "search-console",
+      "impressions": 1,
+      "position": 57,
+      "category": "Other",
+      "answered": true,
+      "answeredBy": "/ (faq: How early should I book a wedding planner in Lahore?)"
+    },
+    {
+      "question": "best event planner near me",
+      "source": "search-console",
+      "impressions": 3,
+      "position": 45.7,
+      "category": "Other",
+      "answered": true,
+      "answeredBy": "/ (faq: How early should I book a wedding planner in Lahore?)"
+    },
+    {
+      "question": "best event planners",
+      "source": "search-console",
+      "impressions": 6,
+      "position": 67.8,
+      "category": "Other",
+      "answered": true,
+      "answeredBy": "/ (faq: How early should I book a wedding planner in Lahore?)"
+    },
+    {
+      "question": "best event planners in lahore",
+      "source": "search-console",
+      "impressions": 28,
+      "position": 7.9,
+      "category": "Other",
+      "answered": true,
+      "answeredBy": "/ (faq: How early should I book a wedding planner in Lahore?)"
+    },
+    {
+      "question": "best event planners near me",
+      "source": "search-console",
+      "impressions": 2,
+      "position": 45.5,
+      "category": "Other",
+      "answered": true,
+      "answeredBy": "/ (faq: How early should I book a wedding planner in Lahore?)"
+    },
+    {
+      "question": "best event planning company in lahore",
+      "source": "search-console",
+      "impressions": 5,
+      "position": 34,
+      "category": "Event logistics",
+      "answered": true,
+      "answeredBy": "/ (faq: How early should I book a wedding planner in Lahore?)"
+    },
+    {
+      "question": "best event planning services",
+      "source": "search-console",
+      "impressions": 1,
+      "position": 70,
+      "category": "Event logistics",
+      "answered": true,
+      "answeredBy": "/ (faq: How early should I book a wedding planner in Lahore?)"
+    },
+    {
+      "question": "best exhibition planner in lahore",
+      "source": "search-console",
+      "impressions": 7,
+      "position": 16.7,
+      "category": "Corporate events",
+      "answered": false,
+      "answeredBy": null
+    },
+    {
+      "question": "best hybrid event planner in lahore",
+      "source": "search-console",
+      "impressions": 4,
+      "position": 35.3,
+      "category": "Other",
+      "answered": false,
+      "answeredBy": null
+    },
+    {
+      "question": "best intimate wedding planner in lahore",
+      "source": "search-console",
+      "impressions": 3,
+      "position": 47.3,
+      "category": "Wedding planning",
+      "answered": true,
+      "answeredBy": "/ (faq: How early should I book a wedding planner in Lahore?)"
+    },
+    {
+      "question": "best launch event planner in lahore",
+      "source": "search-console",
+      "impressions": 8,
+      "position": 38.6,
+      "category": "Corporate events",
+      "answered": false,
+      "answeredBy": null
+    },
+    {
+      "question": "best networking event planner in lahore",
+      "source": "search-console",
+      "impressions": 7,
+      "position": 58,
+      "category": "Other",
+      "answered": false,
+      "answeredBy": null
+    },
+    {
+      "question": "best outdoor wedding planner in lahore",
+      "source": "search-console",
+      "impressions": 5,
+      "position": 38.8,
+      "category": "Wedding planning",
+      "answered": true,
+      "answeredBy": "/ (faq: How early should I book a wedding planner in Lahore?)"
+    },
+    {
+      "question": "best place for birthday celebration in lahore",
+      "source": "search-console",
+      "impressions": 1,
+      "position": 8,
+      "category": "Birthday events",
+      "answered": true,
+      "answeredBy": "/services/event-decoration (heading: Decor for Birthdays and Private Celebrations)"
+    },
+    {
+      "question": "best pop-up event planner in lahore",
+      "source": "search-console",
+      "impressions": 31,
+      "position": 24.5,
+      "category": "Other",
+      "answered": false,
+      "answeredBy": null
+    },
+    {
+      "question": "best press conference planner in lahore",
+      "source": "search-console",
+      "impressions": 3,
+      "position": 49,
+      "category": "Corporate events",
+      "answered": true,
+      "answeredBy": "/experiences (heading: Conference & Summit Management)"
+    },
+    {
+      "question": "best school event planner in lahore",
+      "source": "search-console",
+      "impressions": 2,
+      "position": 47,
+      "category": "Other",
+      "answered": false,
+      "answeredBy": null
+    },
+    {
+      "question": "best seminar planner in lahore",
+      "source": "search-console",
+      "impressions": 8,
+      "position": 17.4,
+      "category": "Corporate events",
+      "answered": true,
+      "answeredBy": "/experiences (heading: Conference & Summit Management)"
+    },
+    {
+      "question": "best sports event planner in lahore",
+      "source": "search-console",
+      "impressions": 4,
+      "position": 26.3,
+      "category": "Other",
+      "answered": false,
+      "answeredBy": null
+    },
+    {
+      "question": "best university event planner in lahore",
+      "source": "search-console",
+      "impressions": 1,
+      "position": 1,
+      "category": "Other",
+      "answered": false,
+      "answeredBy": null
+    },
+    {
+      "question": "best venue booking in lahore",
+      "source": "search-console",
+      "impressions": 10,
+      "position": 27.2,
+      "category": "Venues",
+      "answered": true,
+      "answeredBy": "/blog (heading: Baraka Events Venue Booking: How the Process Actually Works)"
+    },
+    {
+      "question": "best virtual event planner in lahore",
+      "source": "search-console",
+      "impressions": 5,
+      "position": 50.4,
+      "category": "Other",
+      "answered": false,
+      "answeredBy": null
+    },
+    {
+      "question": "best wedding halls in lahore",
+      "source": "search-console",
+      "impressions": 5,
+      "position": 68,
+      "category": "Venues",
+      "answered": true,
+      "answeredBy": "/blog (heading: How to Choose the Perfect Wedding Venue in Lahore: A Complet)"
+    },
+    {
+      "question": "corporate event planner charges in lahore",
+      "source": "search-console",
+      "impressions": 13,
+      "position": 61.6,
+      "category": "Pricing and budget",
+      "answered": true,
+      "answeredBy": "/services/corporate-events (faq: How much does a corporate event planner in Lahore cost?)"
+    },
+    {
+      "question": "corporate event planner cost in lahore",
+      "source": "search-console",
+      "impressions": 9,
+      "position": 78.4,
+      "category": "Pricing and budget",
+      "answered": true,
+      "answeredBy": "/services/corporate-events (faq: How much does a corporate event planner in Lahore cost?)"
+    },
+    {
+      "question": "event management company charges in lahore",
+      "source": "search-console",
+      "impressions": 2,
+      "position": 63.5,
+      "category": "Pricing and budget",
+      "answered": true,
+      "answeredBy": "/blog (heading: What Event Planning in Lahore Costs, and How to Spend Less)"
+    },
+    {
+      "question": "event management company charges in pakistan",
+      "source": "search-console",
+      "impressions": 3,
+      "position": 17.7,
+      "category": "Pricing and budget",
+      "answered": true,
+      "answeredBy": "/blog (heading: What Event Planning in Lahore Costs, and How to Spend Less)"
+    },
+    {
+      "question": "event management company cost in lahore",
+      "source": "search-console",
+      "impressions": 5,
+      "position": 23.2,
+      "category": "Pricing and budget",
+      "answered": true,
+      "answeredBy": "/blog (heading: What Event Planning in Lahore Costs, and How to Spend Less)"
+    },
+    {
+      "question": "event management company lahore price list",
+      "source": "search-console",
+      "impressions": 3,
+      "position": 60,
+      "category": "Pricing and budget",
+      "answered": true,
+      "answeredBy": "/blog/event-planning-cost-budget-lahore (heading: Why we do not publish an event planner price list)"
+    },
+    {
+      "question": "event management company pakistan price list",
+      "source": "search-console",
+      "impressions": 4,
+      "position": 32.5,
+      "category": "Pricing and budget",
+      "answered": true,
+      "answeredBy": "/blog/event-planning-cost-budget-lahore (heading: Why we do not publish an event planner price list)"
+    },
+    {
+      "question": "event management company price in lahore",
+      "source": "search-console",
+      "impressions": 3,
+      "position": 21.7,
+      "category": "Pricing and budget",
+      "answered": true,
+      "answeredBy": "/blog (heading: What Event Planning in Lahore Costs, and How to Spend Less)"
+    },
+    {
+      "question": "event management company price in pakistan",
+      "source": "search-console",
+      "impressions": 3,
+      "position": 29,
+      "category": "Pricing and budget",
+      "answered": true,
+      "answeredBy": "/blog (heading: What Event Planning in Lahore Costs, and How to Spend Less)"
+    },
+    {
+      "question": "event organizer charges in lahore",
+      "source": "search-console",
+      "impressions": 10,
+      "position": 65.7,
+      "category": "Pricing and budget",
+      "answered": true,
+      "answeredBy": "/blog (heading: What Event Planning in Lahore Costs, and How to Spend Less)"
+    },
+    {
+      "question": "event organizer cost in lahore",
+      "source": "search-console",
+      "impressions": 1,
+      "position": 62,
+      "category": "Pricing and budget",
+      "answered": true,
+      "answeredBy": "/blog (heading: What Event Planning in Lahore Costs, and How to Spend Less)"
+    },
+    {
+      "question": "event organizer lahore price list",
+      "source": "search-console",
+      "impressions": 2,
+      "position": 43.5,
+      "category": "Pricing and budget",
+      "answered": true,
+      "answeredBy": "/blog/event-planning-cost-budget-lahore (heading: Why we do not publish an event planner price list)"
+    },
+    {
+      "question": "event planner charges in lahore",
+      "source": "search-console",
+      "impressions": 4,
+      "position": 84.5,
+      "category": "Pricing and budget",
+      "answered": true,
+      "answeredBy": "/blog (heading: What Event Planning in Lahore Costs, and How to Spend Less)"
+    },
+    {
+      "question": "event planner cost in lahore",
+      "source": "search-console",
+      "impressions": 5,
+      "position": 36.8,
+      "category": "Pricing and budget",
+      "answered": true,
+      "answeredBy": "/blog (heading: What Event Planning in Lahore Costs, and How to Spend Less)"
+    },
+    {
+      "question": "event planning company charges in lahore",
+      "source": "search-console",
+      "impressions": 6,
+      "position": 12,
+      "category": "Pricing and budget",
+      "answered": true,
+      "answeredBy": "/blog (heading: What Event Planning in Lahore Costs, and How to Spend Less)"
+    },
+    {
+      "question": "event planning company cost in lahore",
+      "source": "search-console",
+      "impressions": 7,
+      "position": 25,
+      "category": "Pricing and budget",
+      "answered": true,
+      "answeredBy": "/blog (heading: What Event Planning in Lahore Costs, and How to Spend Less)"
+    },
+    {
+      "question": "event planning company price in lahore",
+      "source": "search-console",
+      "impressions": 3,
+      "position": 21.3,
+      "category": "Pricing and budget",
+      "answered": true,
+      "answeredBy": "/blog (heading: What Event Planning in Lahore Costs, and How to Spend Less)"
+    },
+    {
+      "question": "party planner charges in lahore",
+      "source": "search-console",
+      "impressions": 6,
+      "position": 35.8,
+      "category": "Pricing and budget",
+      "answered": true,
+      "answeredBy": "/experiences (heading: Private Event Planning for Birthdays, Anniversaries and Enga)"
+    },
+    {
+      "question": "party planner price in lahore",
+      "source": "search-console",
+      "impressions": 4,
+      "position": 14.5,
+      "category": "Pricing and budget",
+      "answered": true,
+      "answeredBy": "/experiences (heading: Private Event Planning for Birthdays, Anniversaries and Enga)"
+    },
+    {
+      "question": "wedding planner charges in lahore",
+      "source": "search-console",
+      "impressions": 7,
+      "position": 56.1,
+      "category": "Pricing and budget",
+      "answered": true,
+      "answeredBy": "/services/wedding-planning (faq: How much does a wedding planner in Lahore cost?)"
+    },
+    {
+      "question": "wedding planner cost in lahore",
+      "source": "search-console",
+      "impressions": 7,
+      "position": 42.6,
+      "category": "Pricing and budget",
+      "answered": true,
+      "answeredBy": "/services/wedding-planning (faq: How much does a wedding planner in Lahore cost?)"
+    },
+    {
+      "question": "wedding planner lahore price list",
+      "source": "search-console",
+      "impressions": 1,
+      "position": 12,
+      "category": "Pricing and budget",
+      "answered": true,
+      "answeredBy": "/blog/event-planning-cost-budget-lahore (heading: Why we do not publish an event planner price list)"
+    },
+    {
+      "question": "wedding planner price in lahore",
+      "source": "search-console",
+      "impressions": 3,
+      "position": 44,
+      "category": "Pricing and budget",
+      "answered": true,
+      "answeredBy": "/services/wedding-planning (faq: How much does a wedding planner in Lahore cost?)"
+    }
+  ],
+  "newQuestions": [
+    "best event management company in thrissur"
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "source": "GA4 property 544826662 via AdvisorPPC advisor_read ga4_run_report_tool, fetched 2026-12-01T03:59Z (daily routine collectors)",
+  "dateRange": "28daysAgo..yesterday",
+  "channels": [
+    {
+      "channel": "Direct",
+      "sessions": 6014,
+      "engagedSessions": 6014,
+      "users": 5965
+    },
+    {
+      "channel": "Paid Search",
+      "sessions": 43,
+      "engagedSessions": 43,
+      "users": 41
+    },
+    {
+      "channel": "Organic Search",
+      "sessions": 39,
+      "engagedSessions": 39,
+      "users": 34
+    },
+    {
+      "channel": "AI Assistant",
+      "sessions": 33,
+      "engagedSessions": 33,
+      "users": 22
+    },
+    {
+      "channel": "Referral",
+      "sessions": 20,
+      "engagedSessions": 20,
+      "users": 20
+    },
+    {
+      "channel": "Unassigned",
+      "sessions": 20,
+      "engagedSessions": 1,
+      "users": 20
+    },
+    {
+      "channel": "Organic Social",
+      "sessions": 13,
+      "engagedSessions": 13,
+      "users": 13
+    }
+  ],
+  "outboundClicks": [
+    {
+      "domain": "wa.me",
+      "clicks": 22
+    },
+    {
+      "domain": "instagram.com",
+      "clicks": 2
+    },
+    {
+      "domain": "linkedin.com",
+      "clicks": 2
+    },
+    {
+      "domain": "facebook.com",
+      "clicks": 1
+    }
+  ],
+  "whatsappClicksByChannel": [
+    {
+      "channel": "Paid Search",
+      "clicks": 9
+    },
+    {
+      "channel": "Organic Search",
+      "clicks": 6
+    },
+    {
+      "channel": "AI Assistant",
+      "clicks": 4
+    },
+    {
+      "channel": "Organic Social",
+      "clicks": 2
+    },
+    {
+      "channel": "Direct",
+      "clicks": 1
+    }
+  ],
+  "events": [
+    {
+      "event": "page_view",
+      "count": 15562
+    },
+    {
+      "event": "session_start",
+      "count": 6191
+    },
+    {
+      "event": "first_visit",
+      "count": 6093
+    },
+    {
+      "event": "user_engagement",
+      "count": 87
+    },
+    {
+      "event": "scroll",
+      "count": 72
+    },
+    {
+      "event": "click",
+      "count": 27
+    },
+    {
+      "event": "form_start",
+      "count": 1
+    }
+  ],
+  "notes": "Same 3 collector reports. 'click' = sum of outbound click rows (22+2+2+1). wa.me 22 (Referral now 0; AI Assistant 3 -> 4). Direct remains bot-pattern."
+}
