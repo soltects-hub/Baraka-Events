@@ -1227,3 +1227,27 @@ Fired by the one-shot scheduled task "Baraka Events — scheduled E2E test" at 1
 - **Execution:** nothing `ready` (B14 around 6 Jan; B1 step 1 is in draft PR #146). No website change.
 - **Blockers:** O28 (+ walima guide T21), O25, O4, O23, O2, O7, O11, O26, O13; Google Ads ad groups paused; competitor collector (T20); draft PRs #108, #120, #130, #132, #136 and #146.
 - **Next:** Sat 2 Jan content.
+
+## 2027-01-02 (Sat) — content (measurement-only) (scheduled run)
+
+- **Task:** Saturday content mission, then EXECUTION. Docs branch at start: `fbe5702`. Main unchanged (`3575fc5`). Draft PRs #108, #120, #130, #132, #136 and #146 are still open.
+- **Collectors: OK** (seo, keywords, site-audit, analytics).
+  - **Search Console** `seo-report/2027-01-01`:
+    - **Position 14.8 (best so far; baseline 19.2).** 29 clicks (27), 2,950 impressions. 4 cannibalised queries (6).
+    - Keyword tracker 11/38 in the top 10; 11 ranked by the wrong page.
+    - "event planner in lahore" **7.8**, "event management lahore" 4.1, "event management company in lahore" **9.8** (it was 28.8 on 31 Dec).
+    - No CTR gaps this week.
+    - Indexing: catering page (O28) and walima guide (T21, third snapshot).
+  - **GA4** (`raw-2027-01-02.json`):
+    - **`generate_lead` 23 → 25: 2 new Organic Search lead events on 1 Jan**, each with a WhatsApp click (Organic Search wa.me 5 → 7).
+    - The first `contact_click` in the window (1, Organic Search).
+    - **Probable real lead events since 2 Dec: 14** (Organic Search 8, Direct 3, AI Assistant 3).
+    - Organic Search sessions 65 → 67; Organic Social 10 → 16. Paid Search still absent.
+- **Content decision: measurement-only, no `seo/content-2027-01-02` branch.** Candidates checked (`pageQueries`, seo-report/2027-01-01):
+  - "event organizer in lahore" (39 impressions) is answered by `/` and rising without help: 21.4 (13 Dec) → 20.2 → 16.7 → 16.1. The event-management page already has an organizer/planner/company FAQ. Editing the homepage while B1 step 1 (#146) is pending would blur both readings.
+  - "best event planner in lahore" (140/mo; `/` 16.8) slipped from the 12.6 baseline. `/blog/best-event-planner-lahore-baraka-events` is indexed but gets **0 impressions for any query**. Its angle ("Why Baraka Events Is the Best…") is a superlative claim that would need review evidence (O2), so it isn't edited without the owner.
+  - `/index.html` shows up as a separate URL (14 queries, 29 impressions), but it already 301s to `/`; Google will merge it. No fix needed.
+  - The walima guide (T21) never had impressions, so re-indexing it is low value; it stays an owner request-indexing item.
+- **Execution:** nothing `ready` (B14 around 6 Jan; B1 step 1 in #146). No website change.
+- **Blockers:** O28 (+ T21), O25, O4, O23, O2, O7, O11, O26, O13; Google Ads ad groups paused; T20; draft PRs #108, #120, #130, #132, #136 and #146.
+- **Next:** Sun 3 Jan weekly report.

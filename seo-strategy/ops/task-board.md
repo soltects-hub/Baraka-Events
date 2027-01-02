@@ -1,6 +1,6 @@
 # Task board
 
-Updated: 1 Jan 2027. Status: ✅ done · 🔄 in progress · ⏳ waiting on owner · 🟠 blocked · 📋 ready for approval
+Updated: 2 Jan 2027. Status: ✅ done · 🔄 in progress · ⏳ waiting on owner · 🟠 blocked · 📋 ready for approval
 
 ## Waiting on the owner
 
@@ -86,4 +86,5 @@ Updated: 1 Jan 2027. Status: ✅ done · 🔄 in progress · ⏳ waiting on owne
 - ✅ Wed 30 Dec (AEO): 2 new questions, 0 actionable; no branch. B14 scan 6: 0 mentions, 0 prospects. Position 15.7 (best yet).
 - ✅ Thu 31 Dec: GEO 0/5 (Q02, Q04, Q05, Q13, Q16; brand query still finds no Baraka page). **28-day reading of #106 recorded** (B2 "event planner in lahore" 8.9 ✅; B5 28.8; B1 wrong-page 11; B3 not indexed). **B1 step 1 → draft PR #146** (corporate page title + homepage anchor, planner wording). New: walima guide "Crawled – not indexed" (T21). 1 new AI-assistant lead (12 since 2 Dec).
 - ✅ Fri 1 Jan (LLMO + Keyword Planner): Claude 0/20; ChatGPT UNTESTED (Cloudflare). **Keyword Planner refreshed** (`data/keywords/2027-01-01.json`): "event planner in lahore" 880 → 1,000/mo, "event management company in lahore" 140 → 170, "best event planner in lahore" 110 → 140. Position 15.0 (best yet). Walima guide still not indexed (T21).
-- Next: Sat 2 Jan content; Sun 3 Jan weekly report.
+- ✅ Sat 2 Jan (content): measurement-only. "event organizer in lahore" is rising on `/` by itself (21.4 → 16.1, 38 impressions); the "best event planner" blog post gets 0 impressions (its "best" claim needs review evidence, O2); `/index.html` already 301s to `/`. **2 new Google-search leads on 1 Jan (14 since 2 Dec).** Position 14.8 (best yet).
+- Next: Sun 3 Jan weekly report.
